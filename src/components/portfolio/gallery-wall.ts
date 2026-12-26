@@ -1,15 +1,11 @@
 const clamp = (n: number) => Math.min(1, Math.max(0, n))
 const smooth = (n: number) => n * n * (3 - 2 * n)
 
-// Measure in layout coordinates, ignoring the transform left by the last frame.
-function centre(frame: HTMLElement, plane: HTMLElement) {
-  let x = frame.offsetWidth / 2
-  let y = frame.offsetHeight / 2
-  for (let node: HTMLElement | null = frame; node && node !== plane; node = node.offsetParent as HTMLElement | null) {
-    x += node.offsetLeft
-    y += node.offsetTop
-  }
-  return { x, y }
+// Measure the unscaled grid once per resize. Summing rounded offsetLefts
+// would nudge the artwork when it arrives at its final, fractional position.
+function centre(frame: HTMLElement, origin: DOMRect) {
+  const rect = frame.getBoundingClientRect()
+  return { x: rect.left - origin.left + rect.width / 2, y: rect.top - origin.top + rect.height / 2, width: rect.width }
 }
 
 /**
@@ -35,31 +31,38 @@ export function galleryWall(path: HTMLElement, hall: HTMLElement, stage: HTMLEle
     hall.inert = false
     salon.inert = false
     hall.style.removeProperty('--rail-opacity')
-    for (const property of ['translate', 'visibility', '--reveal', '--plaster', '--panel', '--labels']) {
+    for (const property of ['visibility', '--reveal', '--panel', '--labels']) {
       salon.style.removeProperty(property)
     }
+    delete salon.dataset.pulling
     plane.style.removeProperty('transform')
     position = -1
   }
 
   const measure = (size: number) => {
-    width = stage.clientWidth
-    height = stage.clientHeight
-    wallHeight = salon.offsetHeight * 1.43
-    end = centre(anchor, plane)
-    scaleAtStart = size * .46 * 802 / 800 / Math.max(1, anchor.offsetWidth)
+    // A mobile browser can resize its toolbar mid-scroll. Restore the
+    // current pose before paint even if another camera tick is pending.
+    const pose = plane.style.transform
+    plane.style.removeProperty('transform')
+    const origin = plane.getBoundingClientRect()
+    const viewport = stage.getBoundingClientRect()
+    width = viewport.width
+    height = viewport.height
+    wallHeight = salon.getBoundingClientRect().height * 1.43
+    const finalFrame = centre(anchor, origin)
+    end = finalFrame
+    scaleAtStart = size * .46 * 802 / 800 / Math.max(1, finalFrame.width)
     // Works closer to the departing frame become visible first.
     plane.querySelectorAll<HTMLElement>('[data-mount]').forEach(mount => {
-      const pos = centre(mount, plane)
+      const pos = centre(mount, origin)
       const distance = Math.hypot((pos.x - end.x) / width, (pos.y - end.y) / height)
       mount.closest('li')?.style.setProperty('--arrival', String(.25 + .28 * Math.min(distance, 1)))
     })
+    plane.style.transform = pose
     position = -1
   }
 
-  const project = (pull: number, scroll: number, side: number, size: number, eye: number) => {
-    // Only the inside of the catalogue is pinned. Its section and hash link
-    // stay at the real document position, including on a history restoration.
+  const project = (pull: number, side: number, size: number, eye: number) => {
     const p = smooth(clamp(pull))
     const zoom = 1 + (scaleAtStart - 1) * (1 - p)
     const x = (end.x - width / 2) * p
@@ -70,7 +73,10 @@ export function galleryWall(path: HTMLElement, hall: HTMLElement, stage: HTMLEle
       hall.inert = p > .08
       salon.inert = p < .87
       hall.style.setProperty('--rail-opacity', String(1 - smooth(clamp(p * 10))))
-      salon.style.visibility = p ? 'visible' : 'hidden'
+      // Switch once, when the two projections are coincident. Fading the
+      // frame and its backing separately makes the gilt edges shimmer.
+      salon.style.visibility = p >= .08 ? 'visible' : 'hidden'
+      salon.toggleAttribute('data-pulling', p > 0 && p < 1)
       salon.style.setProperty('--reveal', String(p))
       // Start with the same physical panel as the last stop. The pilasters
       // move out to the edges as the surrounding wall comes into view.
@@ -81,17 +87,16 @@ export function galleryWall(path: HTMLElement, hall: HTMLElement, stage: HTMLEle
       const sx = 1 + (panel / width - 1) * inset
       const sy = 1 + (panel / wallHeight - 1) * inset
       salon.style.setProperty('--panel', `translate3d(${left}px,${top}px,0) scale(${sx},${sy})`)
-      salon.style.setProperty('--plaster', String(smooth(clamp((p - .06) / .035))))
       salon.style.setProperty('--labels', String(smooth(clamp((p - .54) / .44))))
       if (!p || p === 1) plane.style.removeProperty('transform')
     }
-    salon.style.translate = p && scroll < 1 ? '0 ' + ((scroll - 1) * height) + 'px' : ''
-    if (!p) return null
-
-    if (p < 1) {
+    if (p > 0 && p < 1) {
       plane.style.transform = `translate3d(${width / 2 + x - end.x * zoom}px,${height / 2 + y - end.y * zoom}px,0) scale(${zoom})`
     }
 
+    // The expanding wall now covers the whole corridor. Stop projecting
+    // geometry behind the viewer as the grid comes to rest.
+    if (!p || p >= .42) return null
     return { ratio, pan: side * x / (size * ratio), eye: -.05 - y / (size * ratio) }
   }
 

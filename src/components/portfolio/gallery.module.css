@@ -52,28 +52,33 @@
   left: calc(399px - var(--half));
   backface-visibility: hidden;
 }
+/* The same plaster, carved trim and light falloff continue onto the
+   collection wall. The top and lower coves catch very little light. */
+.wall, .salon::before, .salon::after {
+  background:
+    linear-gradient(180deg, #37170754, #4822050a 14%, transparent 28% 70%, #2b12063d 96%, #1c0b0266),
+    radial-gradient(ellipse 62% 73% at 48% 32%, #fffae863, transparent 69%, #5e2e082c),
+    url('/galeria/parede.webp') center / 100% 100%;
+}
 .wall {
   left: -1px;
   width: 802px;
   transform: translateX(calc(var(--side) * var(--half))) rotateY(calc(var(--side) * -90deg));
-  background:
-    radial-gradient(ellipse at 47% 34%, #fff8de52 5%, transparent 39%, #55270042 90%),
-    linear-gradient(#3f1d0057, transparent 18%, transparent 80%, #3019075c),
-    url('/galeria/parede.webp') center / cover;
 }
 .ceiling {
   transform: translateY(-400px) rotateX(-90deg);
   background:
-    linear-gradient(90deg, #1a0c008c, #662f0319 28%, #662f0319 72%, #1a0c008c),
+    linear-gradient(90deg, #301400a3, #431d0045 7%, transparent 29% 71%, #431d0045 93%, #301400a3),
+    linear-gradient(90deg, #ffd99018, #fff5d52e 40%, #ffe7b006),
     url('/galeria/teto.webp') center / 25% 25%;
 }
 .floor {
   transform: translateY(400px) rotateX(90deg);
   background:
-    linear-gradient(90deg, #190800a6, transparent 19%, transparent 81%, #190800a6),
-    radial-gradient(ellipse at center, #ffeaba50 1%, transparent 62%),
-    linear-gradient(117deg, transparent 32%, #ffe2a82e 33% 36%, transparent 37% 38%, #ffedc442 39% 50%, transparent 51%),
-    url('/galeria/piso.webp') center / cover;
+    linear-gradient(90deg, #1a0800b3, #29110024 20%, transparent 45% 55%, #29110024 80%, #1a0800b3),
+    radial-gradient(ellipse 50% 42% at 44% 48%, #ffefbc52, transparent),
+    linear-gradient(117deg, transparent 29%, #ffdda633 34% 37%, transparent 39% 40%, #fff0cf42 42% 49%, transparent 54%),
+    url('/galeria/parquet.webp') center / 25% 25%;
 }
 .exit {
   overflow: hidden;
@@ -98,14 +103,15 @@
   box-shadow: inset 0 12px 56px #130b06cf, 0 0 0 6px #805630, 0 0 0 11px #241807, 0 0 0 15px #966641,
     0 0 0 24px #2d1d0d, 0 0 0 27px #69472d, 0 0 0 37px #39261a, 0 0 0 40px #211004;
 }
-:global(.dark) .wall {
+:global(.dark) .wall, :global(.dark) .salon::before, :global(.dark) .salon::after {
   background:
-    radial-gradient(ellipse 58% 90% at 50% 16%, #f0bd7677, #26130282 54%, #0a0908dd),
-    #49352a url('/galeria/parede.webp') center / cover;
-  background-blend-mode: normal, multiply;
+    radial-gradient(ellipse 43% 86% at 50% 26%, #ffcf8638, transparent 76%),
+    linear-gradient(180deg, #25150966, transparent 15%, #1e0d0530 66%, #0f09069c),
+    #694733 url('/galeria/parede.webp') center / 100% 100%;
+  background-blend-mode: normal, normal, multiply;
 }
-:global(.dark) .ceiling { filter: brightness(.19) saturate(1.4); }
-:global(.dark) .floor { filter: brightness(.42) saturate(.88); }
+:global(.dark) .ceiling { filter: brightness(.28) saturate(1.2); }
+:global(.dark) .floor { filter: brightness(.54) saturate(.9); }
 .frame {
   position: absolute;
   top: 15.5%;
@@ -113,29 +119,36 @@
   width: 46%;
   height: 59%;
 }
+/* Keep identical proportions at both scales, down to the inner gold lip. */
 .frame, .mount {
-  padding: 21px;
-  background: conic-gradient(from 42deg, #7e4212, #e9bf72, #865022, #f2cc80, #61320c, #f3ce79, #7e4212);
-  border: 3px solid #633a19;
-  box-shadow:
-    inset 0 0 0 3px #e4ad55, inset 0 0 0 6px #78411a, inset 0 0 0 7px #ffd999,
-    inset 0 0 0 14px #31190566, inset 0 0 0 16px #ffdd9d, inset 0 0 0 20px #572e14,
-    2px 4px 0 #52280d, 4px 8px 6px #17060170, 5px 19px 26px #24110066;
+  background: #694019 url('/galeria/moldura.webp') center / 100% 100%;
+  box-shadow: 1px 2px 0 #48230b, 3px 6px 5px #1a0c0185, 6px 17px 25px #2411005c;
 }
-.canvas { position: relative; height: 100%; background: #251706; }
+.canvas {
+  position: absolute;
+  inset: 7.8% 9.65%;
+  background: #251706;
+}
 .canvas img { object-fit: cover; }
+.canvas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 2px 4px 10px #190a008f, inset 0 0 0 1px #30130899;
+}
 .hit {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   cursor: pointer;
-  box-shadow: inset 3px 4px 12px #090500ad;
   transition: background-color .24s;
 }
 .hit:hover { background-color: #fff0ca16; }
 .plaque {
   position: absolute;
+  opacity: var(--rail-opacity, 1);
   left: 50%;
   top: calc(100% + 13px);
   translate: -50%;
@@ -145,11 +158,13 @@
   white-space: nowrap;
   color: #29190e;
   font: 600 18px/1.2 var(--book);
-  background: linear-gradient(115deg, #af7630, #ffe5ad, #be8b43);
+  background: linear-gradient(110deg, #ba8949, #ffedbc 42%, #d3a966 76%, #bb8748),
+    var(--paper-image) center / 230px;
+  background-blend-mode: multiply;
   border: 1px solid #66411a;
   box-shadow: 1px 2px 3px #190a0366;
 }
-:global(.dark) .frame { filter: brightness(.9); }
+:global(.dark) :is(.frame, .mount) { filter: brightness(.95); }
 .rail {
   position: absolute;
   inset: 0;
@@ -247,7 +262,8 @@
 @media (max-aspect-ratio: 4/5) {
   .stage { perspective: 94vw; }
   .world { --half: 232px; transform: translateZ(94vw) translate3d(0,-92px,-704px); }
-  .ceiling { background-size: auto, 50% 25%; }
+  .ceiling { background-size: auto, auto, 50% 25%; }
+  .floor { background-size: auto, auto, auto, 50% 25%; }
 }
 @media (max-width: 835px) and (min-height: 501px) {
   .rail {
@@ -280,6 +296,7 @@
 
 /* The final wall is a regular document section and can grow with the archive. */
 .catalog {
+  display: flow-root;
   --print: clamp(9rem, min(20vw, 21.5svh), 17.5rem);
   position: relative;
   text-align: center;
@@ -290,10 +307,24 @@
 .walk[data-projection]::after {
   height: calc(var(--steps) * clamp(19rem, 61svh, 36rem) + 100dvh - var(--nav-height));
 }
+/* Pin both walls on the same compositor scroll. The negative margin starts
+   the salon at the last stop. The spacer keeps #acervo at its real position
+   and releases the wall to normal document scrolling after the pullback. */
+.walk[data-projection] + .catalog .salon {
+  position: sticky;
+  top: var(--nav-height);
+  margin-top: calc(var(--nav-height) - 100dvh);
+}
+.walk[data-projection] + .catalog::after {
+  content: '';
+  display: block;
+  height: calc(100dvh - var(--nav-height));
+}
 /* In the linear layout the wall needs its own space above the hash target,
    otherwise the last painting's controls show through the navigation. */
 .walk:not([data-projection]) + .catalog { margin-top: var(--nav-height); }
 .rail { opacity: var(--rail-opacity, 1); }
+.salon[data-pulling] .hanging { will-change: transform; }
 .salon {
   position: relative;
   isolation: isolate;
@@ -310,14 +341,8 @@
   inset: 0;
   z-index: -1;
   height: 143%;
-  opacity: var(--plaster, 1);
   transform-origin: 0 0;
   transform: var(--panel, translateY(-11.4%));
-  background:
-    radial-gradient(ellipse at 47% 34%, #fff8de52 5%, transparent 39%, #55270042 90%),
-    linear-gradient(#3f1d0057, transparent 18%, transparent 80%, #3019075c),
-    url('/galeria/parede.webp') center / 100% 100%;
-  background-color: var(--page);
 }
 /* The works enter behind the two stone pilasters. */
 .salon::after {
@@ -327,13 +352,6 @@
   mask-image: linear-gradient(to right, black var(--edge), transparent calc(var(--edge) + 1px),
     transparent calc(100% - var(--edge) - 1px), black calc(100% - var(--edge)));
 }
-:global(.dark) .salon::before, :global(.dark) .salon::after {
-  background:
-    radial-gradient(ellipse 57% 90% at 50% 20%, #e0ad593d, transparent 68%),
-    linear-gradient(90deg, #0d0906bb, #140d076e 18% 82%, #0d0906bb),
-    #483528 url('/galeria/parede.webp') center / 100% 100%;
-  background-blend-mode: normal, normal, multiply;
-}
 .hanging {
   position: relative;
   padding: clamp(2rem, 5svh, 4rem) clamp(1rem, 5vw, 5rem) 2rem;
@@ -342,7 +360,6 @@
 .catalog:first-child .hanging { padding-top: calc(var(--nav-height) + 3rem); }
 .hanging :is(h1,h2,.name,.back,.infoButton) { opacity: var(--labels, 1); }
 .grid > li { position: relative; }
-.grid > [data-slot="last"] { opacity: clamp(0, calc(var(--reveal, 1) * 18), 1); }
 .grid > [data-slot="work"] {
   opacity: clamp(0, calc((var(--reveal, 1) - var(--arrival, 0)) * 3.4), 1);
 }
@@ -379,16 +396,9 @@
   position: relative;
   width: min(100%, var(--print));
   aspect-ratio: 46/59;
-  border-width: 1px;
-  padding: 0;
-  box-shadow:
-    inset 0 0 0 2px #f2c679, inset 0 0 0 4px #76441d,
-    inset 0 0 0 7px #f5cb8242, inset 0 0 0 8px #ffdf94, inset 0 0 0 10px #572e14,
-    1px 3px 0 #52280d, 2px 5px 6px #17060138, 3px 10px 19px #24110027;
+  box-shadow: 1px 2px 0 #48230b, 2px 4px 4px #1a0c0175, 4px 10px 17px #24110042;
 }
 .mount img {
-  object-fit: cover;
-  padding: 10px;
   transition: filter .3s;
 }
 .name {

@@ -579,12 +579,12 @@
       },
       {
         "name": "frame",
-        "value": "inset 0 0 0 3px #e4ad55, inset 0 0 0 6px #78411a, inset 0 0 0 7px #ffd999, inset 0 0 0 14px #31190566, inset 0 0 0 16px #ffdd9d, inset 0 0 0 20px #572e14, 2px 4px 0 #52280d, 4px 8px 6px #17060170, 5px 19px 26px #24110066",
-        "purpose": "Filetes da moldura e sombra sobre a parede."
+        "value": "1px 2px 0 #48230b, 3px 6px 5px #1a0c0185, 6px 17px 25px #2411005c",
+        "purpose": "Sombra da moldura dourada sobre a parede."
       },
       {
         "name": "canvas",
-        "value": "inset 3px 4px 12px #090500ad",
+        "value": "inset 2px 4px 10px #190a008f, inset 0 0 0 1px #30130899",
         "purpose": "Sombra interna do quadro."
       },
       {
@@ -748,7 +748,7 @@
       "description": "Uma moldura fixa reúne a obra e a placa de identificação.",
       "refersTo": "project-card",
       "html": "<div class=\"ds-wall\"><button class=\"ds-frame\"><span class=\"ds-art\"></span><span class=\"ds-plaque\">Cashmed</span></button></div>",
-      "css": ".ds-wall{display:grid;place-items:center;background:#d3bfa6 url('/galeria/parede.webp') center/cover;padding:1rem 1rem 4rem}.ds-frame{position:relative;width:min(100%,16rem);aspect-ratio:46/59;padding:21px;background:conic-gradient(from 42deg,#7e4212,#e9bf72,#865022,#f2cc80,#61320c,#f3ce79,#7e4212);border:3px solid #633a19;box-shadow:inset 0 0 0 3px #e4ad55, inset 0 0 0 6px #78411a, inset 0 0 0 7px #ffd999, inset 0 0 0 14px #31190566, inset 0 0 0 16px #ffdd9d, inset 0 0 0 20px #572e14, 2px 4px 0 #52280d, 4px 8px 6px #17060170, 5px 19px 26px #24110066;cursor:pointer}.ds-art{display:block;height:100%;background:#251706 url('/galeria/medicina.webp') center/cover;box-shadow:inset 3px 4px 12px #090500ad}.ds-plaque{position:absolute;left:50%;top:calc(100% + 13px);translate:-50%;min-width:11rem;padding:3px 14px;color:#29190e;font:600 18px/1.2 Baskervville,Georgia,serif;background:linear-gradient(115deg,#af7630,#ffe5ad,#be8b43);border:1px solid #66411a;box-shadow:1px 2px 3px #190a0366}.ds-frame:hover .ds-art{box-shadow:inset 3px 4px 12px #090500ad,inset 0 0 0 20rem #fff0ca16}.ds-frame:focus-visible{outline:2px solid #892028;outline-offset:4px}.ds-frame:active{opacity:.82}"
+      "css": ".ds-wall{display:grid;place-items:center;background:#d3bfa6 url('/galeria/parede.webp') center/cover;padding:1rem 1rem 4rem}.ds-frame{position:relative;width:min(100%,16rem);aspect-ratio:46/59;padding:0;background:#694019 url('/galeria/moldura.webp') center/100% 100%;border:0;box-shadow:1px 2px 0 #48230b, 3px 6px 5px #1a0c0185, 6px 17px 25px #2411005c;cursor:pointer}.ds-art{position:absolute;inset:7.8% 9.65%;background:#251706 url('/galeria/medicina.webp') center/cover;box-shadow:inset 2px 4px 10px #190a008f, inset 0 0 0 1px #30130899}.ds-plaque{position:absolute;left:50%;top:calc(100% + 13px);translate:-50%;min-width:11rem;padding:3px 14px;color:#29190e;font:600 18px/1.2 Baskervville,Georgia,serif;background:linear-gradient(115deg,#af7630,#ffe5ad,#be8b43);border:1px solid #66411a;box-shadow:1px 2px 3px #190a0366}.ds-frame:hover .ds-art{box-shadow:inset 2px 4px 10px #190a008f, inset 0 0 0 1px #30130899,inset 0 0 0 20rem #fff0ca16}.ds-frame:focus-visible{outline:2px solid #892028;outline-offset:4px}.ds-frame:active{opacity:.82}"
     },
     {
       "name": "Ver projeto",
@@ -764,7 +764,7 @@
       "description": "Abre a lista de projetos para escolher uma obra.",
       "refersTo": "gallery-index",
       "html": "<div class=\"ds-floor\"><button class=\"ds-index\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/></svg>Índice</button></div>",
-      "css": ".ds-floor{padding:1.2rem;background:linear-gradient(#1409038c,#100702ed),#241100 url('/galeria/piso.webp') center/cover}.ds-index{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:44px;padding:0 1.2rem;border:1px solid #ffe6bba6;border-radius:4rem;cursor:pointer;font:550 .91rem Montserrat,sans-serif;background:#210f0657;color:#fff6e6}.ds-index:hover{background:#fff2d9;color:#291807}.ds-index:focus-visible{outline:2px solid #fff7d6;outline-offset:4px}.ds-index:active{opacity:.82}"
+      "css": ".ds-floor{padding:1.2rem;background:linear-gradient(#1409038c,#100702ed),#241100 url('/galeria/parquet.webp') center/12rem}.ds-index{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:44px;padding:0 1.2rem;border:1px solid #ffe6bba6;border-radius:4rem;cursor:pointer;font:550 .91rem Montserrat,sans-serif;background:#210f0657;color:#fff6e6}.ds-index:hover{background:#fff2d9;color:#291807}.ds-index:focus-visible{outline:2px solid #fff7d6;outline-offset:4px}.ds-index:active{opacity:.82}"
     },
     {
       "name": "Ver projeto de dia",
@@ -835,6 +835,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "ef7d68fcd6b61d5966304c3a1c81f8bd391822da787ad871729cef314e0d3b12"
+    "digest": "34baa030ce3d341260f7bcfa4a795b1f000578d583f3f237a4d72ec3fc0c4c81"
   }
 }

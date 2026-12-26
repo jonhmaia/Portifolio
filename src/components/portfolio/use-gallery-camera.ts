@@ -69,6 +69,7 @@ export function useGalleryCamera(works: GalleryWork[]) {
     let settle = 0
     let commandedY = -1
     let restingPoint = 0
+    let gridShortcut = false
 
     const measure = () => {
       const width = stage.clientWidth
@@ -77,7 +78,7 @@ export function useGalleryCamera(works: GalleryWork[]) {
       if (exitLength) path.dataset.projection = ''
       else wall?.reset()
       start = path.getBoundingClientRect().top + window.scrollY
-      stride = Math.max(1, (path.offsetHeight - hall.offsetHeight - exitLength) / count)
+      stride = Math.max(1, (path.getBoundingClientRect().height - hall.getBoundingClientRect().height - exitLength) / count)
       portrait = width < height * .9
       halfWidth = portrait ? .29 : .525
       entranceLens = Math.min(width * (portrait ? .94 : .55), height * .81)
@@ -133,10 +134,10 @@ export function useGalleryCamera(works: GalleryWork[]) {
       if (wall && exitLength) {
         const scroll = (window.scrollY - start - count * stride) / exitLength
         const amount = clamp(scroll) * clamp(1 - 3 * (count - along))
-        const pull = withdraw(amount, dt, 15)
+        const pull = withdraw(amount, dt, gridShortcut ? 6.5 : 11)
         pulling = pull !== amount
         const side = count % 2 ? 1 : -1
-        const projection = wall.project(pull, scroll, side, viewingLens / distance, eyeHeight)
+        const projection = wall.project(pull, side, viewingLens / distance, eyeHeight)
         if (projection) {
           x += side * distance * (1 / projection.ratio - 1)
           depth += projection.pan
@@ -163,6 +164,7 @@ export function useGalleryCamera(works: GalleryWork[]) {
 
     function scroll() {
       if (Math.abs(window.scrollY - commandedY) < 1) return
+      gridShortcut = false
       commandedY = -1
       window.clearTimeout(settle)
       const raw = readScroll()
@@ -181,12 +183,18 @@ export function useGalleryCamera(works: GalleryWork[]) {
 
     navigate.current = (index, relative) => {
       const next = relative ? Math.round(target) + index : index + 1
-      if (next > count) {
-        document.getElementById('acervo')?.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth' })
-        return
-      }
       if (next < 0) return
       window.clearTimeout(settle)
+      gridShortcut = next > count
+      if (gridShortcut) {
+        // Both walls are pinned here. Run just the camera animation, without
+        // a second browser scroll animation competing for the same frames.
+        document.getElementById('acervo')?.scrollIntoView({ behavior: 'instant' })
+        commandedY = window.scrollY
+        restingPoint = count
+        follow(count)
+        return
+      }
       restingPoint = next
       commandedY = Math.round(start + next * stride)
       window.scrollTo({ top: commandedY, behavior: 'instant' })

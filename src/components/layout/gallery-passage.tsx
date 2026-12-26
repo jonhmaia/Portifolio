@@ -126,7 +126,7 @@ async function enterGallery(layer: HTMLCanvasElement, brush: HTMLImageElement, n
     return roomReady(signal)
   }
 
-  for (const name of ['parede', 'teto', 'piso']) {
+  for (const name of ['parede', 'teto', 'parquet', 'moldura']) {
     const image = new Image()
     image.src = '/galeria/' + name + '.webp'
     void image.decode().catch(() => {})

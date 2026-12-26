@@ -288,7 +288,7 @@ O estudo de caso ocupa até 92rem. A capa e o resumo ficam lado a lado e se empi
 
 Na abertura, a sombra do texto (`0 1px 6px #090909, 0 0 24px #090909`) preserva a leitura sobre os respingos. No celular, a marca e o menu recebem `drop-shadow(0 1px 4px black)`. A pintura de fundo fica atrás do conteúdo. As camadas do ponteiro e da troca de página deixam os cliques passar.
 
-A perspectiva do corredor vem da posição das paredes, do piso e do teto no espaço 3D. As texturas de `parede.webp`, `piso.webp` e `teto.webp` acompanham esses planos. Ao fundo, `dia.webp` e `noite.webp` completam a vista. Cada moldura lança uma sombra na parede e recebe filetes internos de bronze e ouro. A placa projeta uma sombra curta (`1px 2px 3px #190a0366`). As áreas de clique acompanham a perspectiva das obras.
+A perspectiva do corredor vem da posição das paredes, do piso e do teto no espaço 3D. O estuque de `parede.webp`, a madeira de `parquet.webp` e o relevo de `teto.webp` acompanham esses planos. Ao fundo, `dia.webp` e `noite.webp` completam a vista. A moldura dourada de `moldura.webp` mantém a mesma proporção no corredor e na grade. A luz vem de cima e à esquerda. A placa projeta uma sombra curta (`1px 2px 3px #190a0366`). As áreas de clique acompanham a perspectiva das obras.
 
 ## Shapes
 
@@ -328,7 +328,7 @@ Selecionar um quadro leva a câmera até ele. A base da tela passa a mostrar o n
 
 Ao seguir um link de Início para Projetos, uma primeira aguada de 140 ms sinaliza o clique nos navegadores com View Transitions. A paisagem permanece visível enquanto a sala se prepara e escurece em 340 ms. Cinco pinceladas de `pincel.webp` revelam o ponto de fuga, as paredes, o piso e o teto da sala ao longo de 1.050 ms. Os quadros surgem nas paredes e os controles aparecem por último. Ao acessar a galeria diretamente, o visitante já encontra a sala pronta.
 
-Depois do último destaque, a câmera recua. O quadro permanece visível enquanto os demais surgem ao redor, atrás das colunas. A volta refaz o movimento. Com movimento reduzido, o navegador abre a galeria diretamente e a grade segue o fluxo normal da página.
+Depois do último destaque, a câmera recua. A parede permanece fixa durante o recuo. A última obra mantém a posição e o tamanho na passagem para a grade enquanto os outros quadros surgem atrás das colunas. A volta refaz o movimento. Com movimento reduzido, o navegador abre a galeria diretamente e a grade segue o fluxo normal da página.
 
 Aponte para uma obra ou use o teclado para ler a descrição sobre papel. A etiqueta fica paralela à tela e fecha com Esc. Em uma tela sensível ao toque, o botão de informação abre a mesma descrição. A imagem continua disponível para selecionar ou abrir o projeto.
 

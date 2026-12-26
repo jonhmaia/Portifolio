@@ -121,7 +121,9 @@ export async function ProjectsArchive({ params }: ProjectsArchiveProps) {
                     <ProjectHint work={work}>
                       <Link href={projectHref(work)} className={styles.print} aria-label={work.title}>
                         <span data-mount="" className={styles.mount}>
-                          <Image src={work.artwork} fill unoptimized alt="" />
+                          <span className={styles.canvas}>
+                            <Image src={work.artwork} fill unoptimized alt="" />
+                          </span>
                         </span>
                         <span className={styles.name}>{work.label} <ArrowUpRight size={16} aria-hidden /></span>
                       </Link>
