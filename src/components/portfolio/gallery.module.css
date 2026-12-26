@@ -16,7 +16,9 @@
 .stage {
   position: absolute;
   inset: var(--nav-height) 0 0;
-  overflow: hidden;
+  /* The hall clips the projected ceiling at the viewport. Keep the camera
+     centred on the usable area below the navigation. */
+  overflow: visible;
   perspective: min(55vw, 74svh);
   user-select: none;
   touch-action: pan-y pinch-zoom;
@@ -150,7 +152,7 @@
 :global(.dark) .frame { filter: brightness(.9); }
 .rail {
   position: absolute;
-  inset: var(--nav-height) 0 0;
+  inset: 0;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   grid-template-areas: 'controls info index';
@@ -288,12 +290,19 @@
 .walk[data-projection]::after {
   height: calc(var(--steps) * clamp(19rem, 61svh, 36rem) + 100dvh - var(--nav-height));
 }
+/* In the linear layout the wall needs its own space above the hash target,
+   otherwise the last painting's controls show through the navigation. */
+.walk:not([data-projection]) + .catalog { margin-top: var(--nav-height); }
 .rail { opacity: var(--rail-opacity, 1); }
 .salon {
   position: relative;
   isolation: isolate;
   min-height: calc(100dvh - var(--nav-height));
   overflow: clip;
+}
+.walk + .catalog .salon {
+  overflow: visible;
+  clip-path: inset(calc(-1 * var(--nav-height)) 0 0);
 }
 .salon::before, .salon::after {
   content: '';

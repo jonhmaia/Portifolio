@@ -344,7 +344,9 @@ A capa mostra a interface inteira em uma moldura de 16 por 9. O resumo acompanha
 
 ### Navegação e iluminação
 
-Até 900 px, o menu abre em tela cheia. Na galeria e nos estudos de caso, o botão de 44 × 44 px exibe a lua para mudar para a noite e o sol para voltar ao dia. A primeira visita começa no tema claro. O navegador guarda a escolha em `maia-gallery`. O papel texturizado acompanha o cabeçalho, os diálogos, os estudos de caso e o rodapé.
+Até 900 px, o menu abre em tela cheia. Na galeria e nos estudos de caso, o botão de 44 × 44 px exibe a lua para mudar para a noite e o sol para voltar ao dia. A primeira visita começa no tema claro. O navegador guarda a escolha em `maia-gallery`.
+
+Na galeria, o teto e as paredes passam por trás do cabeçalho transparente até a grade final. Uma luz suave no topo acompanha o tema e mantém os links legíveis. A linha de progresso fica na borda superior da tela. O papel texturizado permanece no menu aberto, nos diálogos, nos estudos de caso e no rodapé.
 
 Nas páginas em nanquim, a barra fixa se reduz a 4,2rem após 36 px de rolagem. A pincelada destaca a página atual, o foco e o link sob o ponteiro. O link “Contato” inverte preto e marfim ao passar o ponteiro.
 

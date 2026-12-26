@@ -44,7 +44,8 @@ html:has(.gallery-lamp) body {
   background-color: var(--page);
   color: var(--type);
 }
-html:has(.gallery-lamp) :is(#top, .jm-nav, .jm-menu-panel, .gallery-foot, .museum-paper) {
+html:has(.gallery-lamp) .jm-nav,
+html:has(.gallery-lamp) :is(#top, .jm-menu-panel, .gallery-foot, .museum-paper) {
   background: var(--page) var(--paper-image) repeat center / 680px;
   background-blend-mode: multiply;
   color: var(--type);
@@ -123,6 +124,26 @@ footer.gallery-foot a:hover { color: var(--ruby); }
 }
 
 html:has(.gallery-lamp) .jm-nav::after { height: 1px; bottom: -1px; mask: none; background: var(--ruby); }
+
+/* The room continues behind the navigation, including during the pullback.
+   Keep the paper header on the separate case studies. */
+html:has([data-exhibit]) .jm-nav {
+  background: none;
+  border-bottom: 0;
+}
+html:has([data-exhibit]) .jm-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -65%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--page) 93%, transparent),
+    color-mix(in srgb, var(--page) 78%, transparent) 33%,
+    color-mix(in srgb, var(--page) 48%, transparent) 55%,
+    transparent);
+}
+html:has([data-exhibit]) .jm-nav::after { inset: 0 0 auto; }
 
 .gallery-passage:not([hidden]) {
   display: block;
