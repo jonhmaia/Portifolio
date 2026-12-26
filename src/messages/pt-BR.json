@@ -49,17 +49,18 @@
       "title": "João Marcos",
       "location": "Goiânia, GO, Brasil",
       "cta": "Ver Projetos",
-      "role": "DESENVOLVEDOR FULL-STACK"
+      "role": "Tech Lead · Especialista em IA · Forward Deployed Engineer",
+      "tagline": "Lidero equipes e desenvolvo apps do zero à produção."
     },
     "about": {
       "title": "SOBRE",
-      "subtitle": "Um pouco sobre mim"
+      "subtitle": "Sobre mim",
+      "introduction": "Sou o João. Gosto de entender como as pessoas trabalham e criar software que simplifique a rotina delas."
     },
     "bio": {
-      "p1": "Apaixonado por tecnologia, atuando há 6 anos na área de desenvolvimento de software com o objetivo de solucionar problemas e oferecer produtos de tecnologia que satisfaçam a jornada dos clientes, onde o <emphasis>código se encontra com a criatividade</emphasis>.",
-      "p2": "Como Desenvolvedor, não entrego apenas código; entrego a solução de um problema. Durante minha carreira construí plataformas de alta performance para diversos modelos de negócios, unindo a robustez que grandes operações exigem com a velocidade explosiva de uma Startup. O objetivo? Escalar rápido, com segurança e foco absoluto na <emphasis>Solução</emphasis>.",
-      "p3": "No fim das contas, a eficaz engenharia se traduz em eficiência e escala. Tenho a bagagem de quem pesquisa a <emphasis>Inteligência Artificial</emphasis> na teoria com o pragmatismo de quem precisa gerar impacto no dia a dia. Menos promessa, mais velocidade e resultado.",
-      "p4": "Não importa quão sofisticada a engenharia é; sem criatividade tudo é um problema impossível."
+      "p1": "Quando crio um **app do zero**, quero ver alguém usando a primeira versão o quanto antes. Cada pausa, dúvida ou atalho improvisado me dá uma pista do que posso melhorar.",
+      "p2": "Como **líder técnico**, escrevo código junto com o time. Gosto de discutir ideias, ouvir opiniões diferentes e ver cada pessoa ganhar autonomia para tomar decisões.",
+      "p3": "O que mais me interessa em **IA** é poupar as pessoas de tarefas repetitivas. Penso em **segurança e compliance** desde o início, ao decidir quais dados a IA pode acessar e quando alguém precisa revisar o resultado."
     },
     "techSkills": {
       "title": "Habilidades Técnicas",

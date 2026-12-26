@@ -1,6 +1,7 @@
 'use client'
 
 import { useTransition } from 'react'
+import { ChevronDown } from 'lucide-react'
 import { useParams } from 'next/navigation'
 import { useLocale } from 'next-intl'
 import { usePathname, useRouter } from '@/navigation'
@@ -121,10 +122,11 @@ export function LanguageSelector({
   const currentLanguage = languages.find((l) => l.code === locale)
 
   const isPanel = variant === 'panel'
+  const triggerId = `language-${variant}`
 
   return (
     <DropdownMenu modal={modal}>
-      <DropdownMenuTrigger asChild>
+      <DropdownMenuTrigger asChild id={triggerId}>
         <Button
           variant="ghost"
           size="sm"
@@ -133,17 +135,15 @@ export function LanguageSelector({
             isPanel ? 'jm-menu-panel__lang hover:bg-black/10' : 'jm-nav__lang-btn',
             className,
           )}
+          aria-label={locale === 'en' ? 'Language: English' : 'Idioma: Português'}
           disabled={isPending}
         >
-          {currentLanguage && (
-            <currentLanguage.flag className="w-5 h-3.5 rounded-[2px] object-cover shadow-sm border border-border/10" />
-          )}
-          <span className={cn(showLabel ? 'inline' : 'hidden sm:inline', 'font-medium')}>
-            {currentLanguage?.name}
-          </span>
+          <span>{showLabel ? currentLanguage?.name : locale === 'en' ? 'EN' : 'PT'}</span>
+          <ChevronDown size={15} aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
+        aria-labelledby={triggerId}
         align="end"
         className={cn('w-48 jm-nav__lang-menu', contentClassName)}
       >

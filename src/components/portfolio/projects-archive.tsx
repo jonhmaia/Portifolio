@@ -62,16 +62,10 @@ export async function ProjectsArchive({ params }: ProjectsArchiveProps) {
     } as ProjectWithRelations
   })
 
-  const activeFilter = isEnglish ? 'Selected work / 2026' : 'Trabalho selecionado / 2026'
-
   return (
     <main className={styles.blogPage}>
       <div className={styles.shell}>
         <header className={styles.masthead}>
-          <div className={styles.kicker}>
-            {isEnglish ? 'Independent engineering' : 'Engenharia independente'}
-          </div>
-
           <div className={styles.titleBlock}>
             <h1 className={`${styles.title} ${styles.titleWithGhost}`} aria-label={`${t('title')} — ${isEnglish ? 'Archive' : 'Arquivo'}`}>
               <span>{isEnglish ? 'Projects' : 'Projetos'}</span>
@@ -82,9 +76,9 @@ export async function ProjectsArchive({ params }: ProjectsArchiveProps) {
           </div>
 
           <div className={styles.mastheadMeta} aria-label={isEnglish ? 'Practice' : 'Prática'}>
-            <span className={styles.feedCount}>PRODUCT / AI</span>
+            <span className={styles.feedCount}>{isEnglish ? 'Product / AI' : 'Produto / IA'}</span>
             <span className={styles.mastheadMetaLine} aria-hidden="true" />
-            <span className={styles.feedCount}>SYSTEMS / AUTOMATION</span>
+            <span className={styles.feedCount}>{isEnglish ? 'Systems / Automation' : 'Sistemas / Automação'}</span>
           </div>
 
           <p className={styles.mastheadAside}>
@@ -100,9 +94,8 @@ export async function ProjectsArchive({ params }: ProjectsArchiveProps) {
               {isEnglish ? 'Selected work' : 'Trabalho selecionado'}
             </h2>
             <div className={styles.feedTools}>
-              <span className={styles.feedCount}>{activeFilter}</span>
               <span className={styles.filterChip}>
-                {String(projects.length).padStart(2, '0')} / CASES
+                {projects.length} {isEnglish ? 'projects' : 'projetos'}
               </span>
             </div>
           </div>

@@ -3,46 +3,55 @@
 import { useRef } from 'react'
 import Image from 'next/image'
 import ReactMarkdown from 'react-markdown'
-import { ArrowUpRight, Github, Linkedin, Mail, MapPin } from 'lucide-react'
+import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react'
 import { Link } from '@/navigation'
-import editorial from '@/components/blog/editorial.module.css'
-import { SkillIcon } from '@/components/home/skill-icon'
+import { SkillIcon } from './skill-icon'
+import { groupSkills, type HomeSkill } from './skills'
 import { gsap, useGSAP } from '@/lib/gsap/register'
 import { setupHomeScroll } from './home-scroll'
 import styles from './home-experience.module.css'
-
-interface SkillInput {
-  id?: number | string
-  name: string
-  icon_type?: 'url' | 'embed' | 'upload' | null
-  icon_value?: string | null
-}
 
 interface HomeExperienceProps {
   locale: string
   name: string
   aboutTitle: string
-  aboutSubtitle: string
-  bioMarkdown?: string | null
+  introduction: string
+  bioMarkdown: string
   avatarUrl: string
   email: string
   githubUrl: string
   linkedinUrl: string
-  location: string
-  skills: SkillInput[]
+  skills: HomeSkill[]
+}
+
+function SectionIntro({ headingId, title, introduction, image, alt = '' }: {
+  headingId: string
+  title: string
+  introduction: string
+  image: string
+  alt?: string
+}) {
+  return (
+    <>
+      <div className={styles.illustration} data-scroll="painting">
+        <Image src={image} alt={alt} fill sizes="(max-width: 480px) 65vw, 320px" />
+      </div>
+      <h2 id={headingId} data-scroll="heading">{title}</h2>
+      <p className={styles.introduction} data-scroll="intro">{introduction}</p>
+    </>
+  )
 }
 
 export function HomeExperience({
   locale,
   name,
   aboutTitle,
-  aboutSubtitle,
+  introduction,
   bioMarkdown,
   avatarUrl,
   email,
   githubUrl,
   linkedinUrl,
-  location,
   skills,
 }: HomeExperienceProps) {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -52,150 +61,82 @@ export function HomeExperience({
     const root = rootRef.current
     if (!root) return
 
-    const mm = gsap.matchMedia()
-    let cancelled = false
-
-    const run = () => {
-      if (cancelled || !root.isConnected) return
-      mm.add(
-        {
-          reduceMotion: '(prefers-reduced-motion: reduce)',
-          isMobile: '(max-width: 780px)',
-          isDesktop: '(min-width: 781px)',
-        },
-        (context) => {
-          setupHomeScroll(root, {
-            reduceMotion: Boolean(context.conditions?.reduceMotion),
-            isMobile: Boolean(context.conditions?.isMobile),
-          })
-        },
-        root,
-      )
-    }
-
-    const fontsReady = document.fonts?.ready
-    if (fontsReady) {
-      void fontsReady.then(run)
-    } else {
-      run()
-    }
-
-    return () => {
-      cancelled = true
-      mm.revert()
-    }
+    const motion = gsap.matchMedia()
+    motion.add('(prefers-reduced-motion: no-preference)', () => setupHomeScroll(root))
+    return () => motion.revert()
   }, {
     scope: rootRef,
-    dependencies: [locale, aboutSubtitle, bioMarkdown, skills.length],
+    dependencies: [locale, introduction, bioMarkdown, skills.length],
     revertOnUpdate: true,
   })
 
   const copy = isEnglish
     ? {
-        expertiseLabel: 'Capabilities',
-        expertiseMeta: 'to create what deserves to exist',
+        expertiseLabel: 'What I do',
+        expertiseIntro: 'I work with the people who run the operation, from the first prototype through rollout and support.',
         services: [
-          ['01', 'Digital products', 'Scalable SaaS, internal platforms and web experiences designed around real operations.', ['Full-stack', 'SaaS', 'UX / UI']],
-          ['02', 'Applied AI', 'LLMs, conversational agents and intelligent pipelines that turn context into action.', ['Agents', 'NLP', 'RAG']],
-          ['03', 'Automation', 'Resilient n8n and RPA ecosystems that remove friction from critical processes.', ['n8n', 'RPA', 'Integrations']],
-          ['04', 'Revenue engineering', 'Systems, data and observability working together to accelerate commercial operations.', ['Data', 'Funnel', 'Observability']],
-        ],
-        defaultBio: 'Passionate about technology, I have been working in software development for 6 years with one goal: solve problems and deliver products that serve the customer journey — where code meets creativity.',
-        stackLabel: 'Stack',
-        stackMeta: 'Tools change, reasoning remains',
-        contactLabel: 'Have an ambitious problem?',
-        contactTitle: 'Let’s build something that earns its place in the world.',
-        contactCta: 'Start the conversation',
-        location: 'Goiânia · Brazil · Remote worldwide',
+          ['Technical leadership', 'I work with product and engineering teams to set priorities, review code and decide how the architecture should evolve.', ['Tech Lead', 'Architecture', 'Code review']],
+          ['Forward Deployed Engineering', 'I follow a task from start to finish with the people who do it. Together we test a prototype, then I connect it to the systems they already use.', ['Prototyping', 'APIs', 'Automation']],
+          ['Applied AI', 'I build agents that retrieve information from internal sources, use tools and flag exceptions for human review.', ['Agents', 'RAG', 'LLMs']],
+          ['Apps from scratch', 'I build the interface, APIs and database, automate deployment and monitor the app once people start using it.', ['Full Stack', 'Cloud', 'DevOps']],
+        ] as const,
+        stackLabel: 'My tech stack',
+        stackIntro: 'The tools and practices I use to build software, run AI systems and lead engineering teams.',
+        contactTitle: 'Let’s talk',
+        contactIntro: 'Tell me about your project. I’m based in Goiânia, Brazil, and work remotely with teams around the world.',
+        contactCta: 'Get in touch',
       }
     : {
-        expertiseLabel: 'Competências',
-        expertiseMeta: 'para criar o que merece existir',
+        expertiseLabel: 'O que faço',
+        expertiseIntro: 'Trabalho com as equipes que conhecem a operação, do primeiro protótipo à implantação e ao suporte.',
         services: [
-          ['01', 'Produtos digitais', 'SaaS, plataformas internas e experiências web escaláveis, desenhadas a partir da operação real.', ['Full-stack', 'SaaS', 'UX / UI']],
-          ['02', 'IA aplicada', 'LLMs, agentes conversacionais e pipelines inteligentes que transformam contexto em ação.', ['Agentes', 'NLP', 'RAG']],
-          ['03', 'Automação', 'Ecossistemas resilientes em n8n e RPA que eliminam atrito de processos críticos.', ['n8n', 'RPA', 'Integrações']],
-          ['04', 'Engenharia de receita', 'Sistemas, dados e observabilidade trabalhando juntos para acelerar operações comerciais.', ['Dados', 'Funil', 'Observabilidade']],
-        ],
-        defaultBio: 'Apaixonado por tecnologia, atuando há 6 anos na área de desenvolvimento de software com o objetivo de solucionar problemas e oferecer produtos de tecnologia que satisfaçam a jornada dos clientes, onde o código se encontra com a criatividade.',
-        stackLabel: 'Stack',
-        stackMeta: 'As ferramentas mudam, o raciocínio fica',
-        contactLabel: 'Tem um problema ambicioso?',
-        contactTitle: 'Vamos construir algo que mereça existir.',
-        contactCta: 'Começar a conversa',
-        location: 'Goiânia · Brasil · Remoto para o mundo',
+          ['Liderança técnica', 'Alinho prioridades com produto e engenharia, reviso código e ajudo o time a decidir como a arquitetura deve evoluir.', ['Tech Lead', 'Arquitetura', 'Revisão de código']],
+          ['Forward Deployed Engineering', 'Acompanho uma tarefa de ponta a ponta com quem a executa. Testamos um protótipo juntos e eu o integro aos sistemas que a equipe já usa.', ['Prototipagem', 'APIs', 'Automação']],
+          ['IA aplicada', 'Desenvolvo agentes que consultam documentos internos, usam ferramentas e sinalizam exceções para revisão humana.', ['Agentes', 'RAG', 'LLMs']],
+          ['Apps do zero', 'Desenvolvo a interface, as APIs e o banco de dados. Automatizo a publicação e monitoro o app depois que ele entra no ar.', ['Full Stack', 'Cloud', 'DevOps']],
+        ] as const,
+        stackLabel: 'Minha stack',
+        stackIntro: 'Ferramentas e práticas que uso para criar produtos, operar sistemas de IA e liderar equipes de engenharia.',
+        contactTitle: 'Vamos conversar?',
+        contactIntro: 'Estou em Goiânia e trabalho com equipes do mundo todo. Me conte sobre o seu projeto.',
+        contactCta: 'Entrar em contato',
       }
 
   return (
     <div className={styles.root} ref={rootRef}>
-      <section id="sobre" className={styles.section} aria-labelledby="about-title">
-        <div className={editorial.feedHeader} data-scroll="feed-header">
-          <h2 className={editorial.sectionLabel} id="about-title">
-            {aboutTitle} / João Marcos
-          </h2>
-          <span className={editorial.feedCount}>JM / GOIÂNIA / 2026</span>
+      <section id="sobre" className={`${styles.section} ${styles.about}`} aria-labelledby="about-title">
+        <SectionIntro headingId="about-title" title={aboutTitle} introduction={introduction} image={avatarUrl} alt={name} />
+        <div className={styles.bio}>
+          <ReactMarkdown>{bioMarkdown}</ReactMarkdown>
         </div>
 
-        <div className={styles.aboutPanel}>
-          <div className={styles.aboutImageWrap}>
-            <div className={styles.aboutImage} data-scroll="about-image">
-              <Image src={avatarUrl} alt={name} fill sizes="(max-width: 760px) 100vw, 28vw" className={styles.aboutImageElement} />
-            </div>
-            <p className={styles.aboutLocation}>
-              <MapPin aria-hidden="true" size={14} />
-              <span>{location.split(',')[0]}</span>
-            </p>
-            <div className={styles.aboutLinks}>
-              <a href={githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub">
-                <Github aria-hidden="true" size={16} />
-              </a>
-              <a href={linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                <Linkedin aria-hidden="true" size={16} />
-              </a>
-              <a href={`mailto:${email}`} aria-label="E-mail">
-                <Mail aria-hidden="true" size={16} />
-              </a>
-            </div>
-          </div>
-
-          <div className={styles.aboutCopy}>
-            <h3 data-scroll="about-heading">{aboutSubtitle}</h3>
-            <div className={styles.bio} data-scroll="bio">
-              {bioMarkdown ? (
-                <ReactMarkdown
-                  components={{
-                    p: ({ children }) => <p>{children}</p>,
-                    strong: ({ children }) => <strong>{children}</strong>,
-                  }}
-                >
-                  {bioMarkdown}
-                </ReactMarkdown>
-              ) : (
-                <p>{copy.defaultBio}</p>
-              )}
-            </div>
-          </div>
+        <div className={styles.aboutLinks}>
+          <a href={githubUrl} target="_blank" rel="noreferrer">
+            <Github aria-hidden="true" size={17} /> GitHub
+          </a>
+          <a href={linkedinUrl} target="_blank" rel="noreferrer">
+            <Linkedin aria-hidden="true" size={17} /> LinkedIn
+          </a>
+          <a href={`mailto:${email}`}>
+            <Mail aria-hidden="true" size={17} /> E-mail
+          </a>
         </div>
       </section>
 
       <section className={styles.section} aria-labelledby="capabilities">
-        <div className={editorial.feedHeader} data-scroll="feed-header">
-          <h2 className={editorial.sectionLabel} id="capabilities">
-            {copy.expertiseLabel}
-          </h2>
-          <span className={editorial.feedCount}>{copy.expertiseMeta}</span>
-        </div>
-
-        <div className={styles.capabilityGrid}>
-          {copy.services.map(([index, title, description, tags]) => (
-            <article key={String(index)} className={styles.capabilityCard} data-scroll="capability-card">
-              <span className={styles.capabilityIndex}>{index as string}</span>
-              <h3>{title as string}</h3>
-              <p>{description as string}</p>
+        <SectionIntro
+          headingId="capabilities"
+          title={copy.expertiseLabel}
+          introduction={copy.expertiseIntro}
+          image="/nanquim/oficio.webp"
+        />
+        <div className={styles.services}>
+          {copy.services.map(([title, description, tags]) => (
+            <article key={title}>
+              <h3>{title}</h3>
+              <p>{description}</p>
               <ul>
-                {(tags as string[]).map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
+                {tags.map((tag) => <li key={tag}>{tag}</li>)}
               </ul>
             </article>
           ))}
@@ -203,41 +144,37 @@ export function HomeExperience({
       </section>
 
       <section className={styles.section} aria-labelledby="stack-title">
-        <div className={editorial.feedHeader} data-scroll="feed-header">
-          <h2 className={editorial.sectionLabel} id="stack-title">
-            {copy.stackLabel}
-          </h2>
-          <span className={editorial.feedCount}>
-            {copy.stackMeta} · {String(skills.length).padStart(2, '0')}
-          </span>
-        </div>
-
-        <div className={styles.stackList}>
-          {skills.map((skill) => (
-            <span key={skill.id || skill.name} className={styles.stackItem} data-scroll="stack-item">
-              <SkillIcon name={skill.name} icon_type={skill.icon_type} icon_value={skill.icon_value} />
-              {skill.name}
-            </span>
-          ))}
-        </div>
+        <SectionIntro
+          headingId="stack-title"
+          title={copy.stackLabel}
+          introduction={copy.stackIntro}
+          image="/nanquim/ferramentas.webp"
+        />
+        {groupSkills(skills, isEnglish).map(({ heading, items }) => (
+          <div className={styles.skillGroup} key={heading}>
+            <h3>{heading}</h3>
+            <ul className={styles.stackList} aria-label={heading}>
+              {items.map(skill => (
+                <li key={skill.id || skill.name} className={styles.stackItem}>
+                  <SkillIcon {...skill} />
+                  <span>{skill.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
 
-      <section className={styles.section} aria-labelledby="home-contact">
-        <div className={editorial.feedHeader} data-scroll="feed-header">
-          <h2 className={editorial.sectionLabel} id="home-contact">
-            {copy.contactLabel}
-          </h2>
-          <span className={editorial.feedCount}>{copy.location}</span>
-        </div>
-
-        <Link href="/contact" className={`${editorial.ctaCard} ${editorial.ctaFlush} ${styles.glassCta}`} data-scroll="cta">
-          <div>
-            <span className={editorial.ctaOverline}>{copy.contactCta} / 2026</span>
-            <h2 className={editorial.ctaTitle}>{copy.contactTitle}</h2>
-          </div>
-          <span className={editorial.readArrow} aria-hidden="true">
-            <ArrowUpRight size={18} strokeWidth={1.7} />
-          </span>
+      <section className={`${styles.section} ${styles.contact}`} aria-labelledby="home-contact">
+        <SectionIntro
+          headingId="home-contact"
+          title={copy.contactTitle}
+          introduction={copy.contactIntro}
+          image="/nanquim/carta.webp"
+        />
+        <Link href="/contact" className={styles.action}>
+          {copy.contactCta}
+          <ArrowUpRight size={18} strokeWidth={1.7} aria-hidden="true" />
         </Link>
       </section>
     </div>

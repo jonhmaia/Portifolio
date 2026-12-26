@@ -49,17 +49,18 @@
       "title": "João Marcos",
       "location": "Goiânia, GO, Brazil",
       "cta": "View Projects",
-      "role": "FULL-STACK DEVELOPER"
+      "role": "Tech Lead · AI Specialist · Forward Deployed Engineer",
+      "tagline": "I lead teams and take apps from the first line of code to production."
     },
     "about": {
       "title": "ABOUT",
-      "subtitle": "A bit about me"
+      "subtitle": "About me",
+      "introduction": "I’m João. I like getting to know how people work and building software that makes their day easier."
     },
     "bio": {
-      "p1": "Passionate about technology, I have been working in software development for 6 years with the goal of solving problems and delivering products that serve the customer journey, where <emphasis>code meets creativity</emphasis>.",
-      "p2": "As a developer, I don't just ship code; I deliver the solution to a problem. Throughout my career I have built high-performance platforms for different business models, combining the robustness large operations demand with the explosive speed of a startup. The goal? Scale fast, with security and absolute focus on the <emphasis>solution</emphasis>.",
-      "p3": "In the end, effective engineering becomes efficiency and scale. I bring the background of someone who researches <emphasis>Artificial Intelligence</emphasis> in theory and the pragmatism of someone who needs to generate impact every day. Less promise, more speed and results.",
-      "p4": "It doesn't matter how sophisticated the engineering is; without creativity, everything is an impossible problem."
+      "p1": "When I build an **app from scratch**, I want to see someone use the first version as soon as possible. Every pause, question or improvised workaround gives me a clue about what to improve.",
+      "p2": "As a **tech lead**, I write code alongside my team. I enjoy talking through ideas, hearing different perspectives and watching people grow confident in their own decisions.",
+      "p3": "What draws me to **AI** is the chance to take repetitive work off people’s plates. I consider **security and compliance** from the start, when deciding what data the AI can access and when someone needs to review the result."
     },
     "techSkills": {
       "title": "Technical Skills",

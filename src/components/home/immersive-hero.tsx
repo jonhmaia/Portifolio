@@ -1,73 +1,86 @@
 'use client'
 
 import { useRef } from 'react'
-import { HeroTypewriter } from '@/components/home/hero-typewriter'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { Link } from '@/navigation'
 import { gsap, useGSAP } from '@/lib/gsap/register'
-import { setupHeroScroll } from './home-scroll'
-import styles from '@/components/blog/editorial.module.css'
-
-const brandLetters = ['M', 'a', 'i', 'a'] as const
+import styles from './immersive-hero.module.css'
 
 interface ImmersiveHeroProps {
   locale: string
   name: string
   role: string
+  tagline: string
   location: string
 }
 
-export function ImmersiveHero({ locale, name, role, location }: ImmersiveHeroProps) {
-  const rootRef = useRef<HTMLElement>(null)
+export function ImmersiveHero({ locale, name, role, tagline, location }: ImmersiveHeroProps) {
   const isEnglish = locale === 'en'
-  const firstName = name.split(' ')[0] || name
+  const root = useRef<HTMLElement>(null)
 
   useGSAP(() => {
-    const root = rootRef.current
-    if (!root) return
+    const hero = root.current
+    if (!hero) return
+    const motion = gsap.matchMedia()
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      const scrollTrigger = {
+        trigger: hero, start: 'top top', end: 'bottom top', scrub: .45,
+        onUpdate: ({ progress }: { progress: number }) => {
+          hero.toggleAttribute('data-outside', progress >= 1)
+        },
+      }
+      gsap.to('[data-flock]', { xPercent: 60, yPercent: -65, ease: 'none', scrollTrigger })
+    })
+    return () => motion.revert()
+  }, { scope: root })
 
-    const mm = gsap.matchMedia()
-    mm.add(
-      {
-        reduceMotion: '(prefers-reduced-motion: reduce)',
-        allowMotion: '(prefers-reduced-motion: no-preference)',
-      },
-      (context) => {
-        setupHeroScroll(root, {
-          reduceMotion: Boolean(context.conditions?.reduceMotion),
-        })
-      },
-      root,
-    )
+  const firstName = name.trim().split(/\s+/)[0]
+  const specialty = role === role.toUpperCase()
+    ? role.toLowerCase().replace(/(^|[ -])\p{L}/gu, letter => letter.toUpperCase())
+    : role
 
-    return () => mm.revert()
-  }, { scope: rootRef, dependencies: [locale] })
+  const projectsLabel = (
+    <>
+      {isEnglish ? 'View projects' : 'Ver projetos'}
+      <ArrowUpRight aria-hidden="true" strokeWidth={2.25} />
+    </>
+  )
 
   return (
-    <header ref={rootRef} className={`${styles.masthead} ${styles.mastheadHome}`} data-scroll="hero">
-      <div className={styles.heroRole} data-scroll="hero-role">{role}</div>
-
-      <div className={styles.titleBlock} data-scroll="hero-title">
-        <h1
-          className={`${styles.title} ${styles.titleInline}`}
-          id="hero-title"
-          aria-label={`${firstName} Maia`}
-        >
-          <span className={styles.titleName}>{firstName}</span>
-          <span className={styles.titleBrand} aria-hidden="true">
-            {brandLetters.map((letter, index) => (
-              <span className={styles.titleBrandLetter} key={`${letter}-${index}`}>
-                {letter}
+    <header ref={root} className={styles.hero} aria-labelledby="hero-title">
+      <div className={styles.art} aria-hidden="true">
+        <div className={styles.flock} data-flock="">
+          {[0, 1, 2, 3].map(bird => (
+            <svg key={bird} viewBox="0 0 42 22" fill="currentColor">
+              <path d="M0 4Q12 1 21 12Q30 3 42 5Q27 7 22 17L19 16Q13 7 0 4Z" />
+            </svg>
+          ))}
+        </div>
+      </div>
+      <div className={styles.intro}>
+        <h1 id="hero-title" className={styles.name}>{firstName} Maia</h1>
+        <div className={styles.specialty}>
+          <p className={styles.role}>
+            {specialty.split(' · ').map((part, index) => (
+              <span key={part}>
+                {index > 0 && <span className={styles.separator}> · </span>}
+                {part}
               </span>
             ))}
-          </span>
-        </h1>
+          </p>
+          <p className={styles.tagline}>{tagline}</p>
+        </div>
+        <Link href="/projetos" prefetch className={styles.projects} data-ink-target="">
+          {projectsLabel}
+          <span className={styles.pigment} aria-hidden="true">{projectsLabel}</span>
+        </Link>
       </div>
-
-      <div className={styles.mastheadCluster} data-scroll="hero-cluster">
-        <HeroTypewriter locale={locale} />
-      </div>
-
-      <div className={styles.mastheadMeta} data-scroll="hero-meta" aria-label={isEnglish ? 'Location' : 'Local'}>
-        <span className={styles.feedCount}>{location}</span>
+      <div className={styles.foot}>
+        <p>{location}</p>
+        <a href="#sobre" className={styles.about}>
+          <ArrowDown aria-hidden="true" />
+          {isEnglish ? 'About me' : 'Sobre mim'}
+        </a>
       </div>
     </header>
   )

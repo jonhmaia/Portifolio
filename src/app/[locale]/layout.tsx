@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Comfortaa, JetBrains_Mono, Montserrat, Orbitron } from 'next/font/google'
+import { Comfortaa, DM_Serif_Display, JetBrains_Mono, Montserrat, Orbitron } from 'next/font/google'
 import '../globals.css'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
@@ -12,6 +12,13 @@ const montserrat = Montserrat({
   variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
+})
+
+const landscape = DM_Serif_Display({
+  variable: '--font-landscape',
+  subsets: ['latin'],
+  weight: '400',
+  display: 'swap',
 })
 
 const comfortaa = Comfortaa({
@@ -43,11 +50,11 @@ export async function generateMetadata({
   )
   const isEnglish = locale === 'en'
   const title = isEnglish
-    ? 'João Marcos — Software, AI & Automation'
-    : 'João Marcos — Software, IA & Automação'
+    ? 'João Maia — Tech Lead, Forward Deployed Engineer & AI Specialist'
+    : 'João Maia — Tech Lead, Forward Deployed Engineer e especialista em IA'
   const description = isEnglish
-    ? 'Digital engineer building software, applied AI and intelligent automation for ambitious operations.'
-    : 'Engenheiro digital construindo software, IA aplicada e automações inteligentes para operações ambiciosas.'
+    ? 'I lead engineering teams and build apps from scratch to production, from AI agents to financial automation across five countries.'
+    : 'Lidero equipes e desenvolvo apps do zero à produção, de agentes de IA à automação da conciliação financeira em cinco países.'
   const socialImage = new URL('/og.png', metadataBase).toString()
 
   return {
@@ -61,7 +68,7 @@ export async function generateMetadata({
       type: 'website',
       locale: isEnglish ? 'en_US' : 'pt_BR',
       alternateLocale: isEnglish ? 'pt_BR' : 'en_US',
-      siteName: 'João Marcos — Digital Engineer',
+      siteName: 'João Maia',
       title,
       description,
       images: [{ url: socialImage, width: 1734, height: 909, alt: 'Software que move negócios — João Marcos' }],
@@ -96,9 +103,9 @@ export default async function RootLayout({
   const messages = await getMessages()
 
   return (
-    <html lang={resolvedLocale} suppressHydrationWarning>
+    <html lang={resolvedLocale} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
-        className={`${montserrat.variable} ${comfortaa.variable} ${jetbrainsMono.variable} ${orbitron.variable} font-sans antialiased min-h-screen bg-background`}
+        className={`${montserrat.variable} ${landscape.variable} ${comfortaa.variable} ${jetbrainsMono.variable} ${orbitron.variable} font-sans antialiased min-h-screen bg-background`}
       >
         <NextIntlClientProvider locale={resolvedLocale} messages={messages}>
           <ThemeProvider

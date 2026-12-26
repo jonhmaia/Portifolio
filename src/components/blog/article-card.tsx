@@ -40,7 +40,7 @@ export function ArticleCard({ article, index = 0, locale = 'pt-BR' }: ArticleCar
         className={styles.mediaLink}
         aria-label={`${isEnglish ? 'Read' : 'Ler'}: ${article.title}`}
       >
-        <div className={styles.media}>
+        <div className={styles.media} data-ink-cover="">
           {article.cover_image_url ? (
             <Image
               src={article.cover_image_url}

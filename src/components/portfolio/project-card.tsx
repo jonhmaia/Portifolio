@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import { ArrowUpRight, Eye, ExternalLink, Github } from 'lucide-react'
 import { Link } from '@/navigation'
@@ -51,13 +50,11 @@ export function ProjectCard({ project, index = 0, count, locale = 'pt-BR' }: Pro
   const statusLabel = project.status
     ? STATUS_COPY[project.status]?.[isEnglish ? 'en' : 'pt']
     : null
-  const accent = primaryTech?.color_hex || '#4da3ff'
   const visibleTech = technologies.slice(0, 4)
 
   return (
     <article
       className={styles.card}
-      style={{ '--card-accent': accent } as CSSProperties}
       data-gallery-card=""
       aria-roledescription="slide"
       aria-label={
@@ -71,7 +68,7 @@ export function ProjectCard({ project, index = 0, count, locale = 'pt-BR' }: Pro
         className={styles.cardLink}
         aria-label={`${isEnglish ? 'Open case' : 'Abrir case'}: ${project.title}`}
       >
-        <div className={styles.media}>
+        <div className={styles.media} data-ink-cover="">
           {project.cover_image_url ? (
             <Image
               src={project.cover_image_url}
@@ -125,7 +122,6 @@ export function ProjectCard({ project, index = 0, count, locale = 'pt-BR' }: Pro
                 <li
                   className={styles.tech}
                   key={technology.id || technology.name}
-                  style={{ '--tech-color': technology.color_hex || accent } as CSSProperties}
                 >
                   <span className={styles.techDot} aria-hidden="true" />
                   {technology.name}

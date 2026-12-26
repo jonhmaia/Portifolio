@@ -120,10 +120,6 @@ export default async function BlogPage({ params, searchParams }: BlogPageProps) 
     <main className={styles.blogPage}>
       <div className={styles.shell}>
         <header className={styles.masthead}>
-          <div className={styles.kicker}>
-            {isEnglish ? 'Independent field notes' : 'Caderno independente'}
-          </div>
-
           <div className={styles.titleBlock}>
             <h1 className={styles.title} aria-label={`${t('title')} — ${isEnglish ? 'Field notes' : 'Notas de campo'}`}>
               <span>{t('title')}</span>

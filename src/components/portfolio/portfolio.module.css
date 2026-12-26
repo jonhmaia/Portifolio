@@ -1,14 +1,14 @@
 .archive,
 .caseStudy {
-  --portfolio-ink: #090a09;
+  --portfolio-ink: var(--ink);
   --portfolio-ink-soft: #11130f;
-  --portfolio-paper: #efeee7;
+  --portfolio-paper: var(--ivory);
   --portfolio-paper-muted: #b6b6ac;
-  --portfolio-acid: #4da3ff;
-  --portfolio-secondary: #4da3ff;
+  --portfolio-acid: var(--ivory);
+  --portfolio-secondary: var(--ivory);
   --portfolio-line: rgba(239, 238, 231, 0.2);
   --portfolio-display: var(--font-montserrat, "Montserrat", var(--font-sans), Arial, sans-serif);
-  --portfolio-mono: var(--font-mono, "JetBrains Mono", monospace);
+  --portfolio-mono: var(--font-sans), sans-serif;
   position: relative;
   isolation: isolate;
   min-height: 100svh;
@@ -18,34 +18,17 @@
   font-family: var(--portfolio-display);
 }
 
-.archive::before,
 .caseStudy::before {
+  content: '';
   position: absolute;
-  z-index: -2;
-  inset: 0;
-  background-image:
-    radial-gradient(circle at 12% 18%, rgba(77, 163, 255, 0.1), transparent 22rem),
-    linear-gradient(rgba(239, 238, 231, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(239, 238, 231, 0.035) 1px, transparent 1px);
-  background-size: auto, 4rem 4rem, 4rem 4rem;
-  content: "";
-  mask-image: linear-gradient(to bottom, black, transparent 42rem);
-}
-
-.archive::after,
-.caseStudy::after {
-  position: absolute;
+  inset: 0 0 auto auto;
+  width: min(65%, 52rem);
+  height: clamp(25rem, 52vw, 48rem);
+  background: url('/nanquim/margem.webp') right -3vw top 6rem / 120% auto no-repeat;
+  mix-blend-mode: screen;
+  opacity: .26;
+  mask-image: linear-gradient(120deg, transparent 32%, black);
   z-index: -1;
-  top: -22rem;
-  right: -22rem;
-  width: 52rem;
-  height: 52rem;
-  border: 1px solid rgba(77, 163, 255, 0.2);
-  border-radius: 999px;
-  box-shadow:
-    0 0 0 6rem rgba(77, 163, 255, 0.015),
-    0 0 0 12rem rgba(77, 163, 255, 0.012);
-  content: "";
 }
 
 .shell {
@@ -97,7 +80,7 @@
   align-items: center;
   gap: 0.65rem;
   color: var(--portfolio-paper-muted);
-  font-size: 0.68rem;
+  font-size: .75rem;
   line-height: 1.4;
 }
 
@@ -108,14 +91,14 @@
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--portfolio-acid);
-  box-shadow: 0 0 1rem rgba(77, 163, 255, 0.55);
+  box-shadow: 0 0 1rem rgba(224, 196, 164, 0.55);
   content: "";
 }
 
 .archiveCoordinates {
   color: rgba(239, 238, 231, 0.46);
   font-family: var(--portfolio-mono);
-  font-size: 0.62rem;
+  font-size: .75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -128,7 +111,7 @@
   font-size: clamp(4.4rem, 15.6vw, 16rem);
   font-stretch: condensed;
   font-weight: 900;
-  letter-spacing: -0.095em;
+  letter-spacing: -.04em;
   line-height: 0.69;
   text-wrap: balance;
   text-transform: uppercase;
@@ -154,7 +137,7 @@
   color: var(--portfolio-paper);
   font-size: clamp(1.25rem, 2.4vw, 2.35rem);
   font-weight: 550;
-  letter-spacing: -0.045em;
+  letter-spacing: -.04em;
   line-height: 1.08;
 }
 
@@ -185,13 +168,13 @@
   color: var(--portfolio-paper);
   font-size: clamp(2rem, 4vw, 3.5rem);
   font-weight: 850;
-  letter-spacing: -0.075em;
+  letter-spacing: -.04em;
   line-height: 0.9;
 }
 
 .archiveStatLabel {
   color: var(--portfolio-paper-muted);
-  font-size: 0.58rem;
+  font-size: .75rem;
 }
 
 .scrollCue {
@@ -230,7 +213,7 @@
   color: var(--portfolio-paper);
   font-size: clamp(2.5rem, 6.7vw, 7rem);
   font-weight: 850;
-  letter-spacing: -0.075em;
+  letter-spacing: -.04em;
   line-height: 0.83;
   text-transform: uppercase;
 }
@@ -278,7 +261,7 @@
 .projectIndex,
 .projectYear {
   color: rgba(239, 238, 231, 0.54);
-  font-size: 0.62rem;
+  font-size: .75rem;
 }
 
 .projectHeaderMeta {
@@ -289,10 +272,10 @@
 
 .featureBadge {
   padding: 0.35rem 0.55rem;
-  border: 1px solid rgba(77, 163, 255, 0.38);
-  background: rgba(77, 163, 255, 0.08);
+  border: 1px solid rgba(224, 196, 164, 0.38);
+  background: rgba(224, 196, 164, 0.08);
   color: var(--portfolio-acid);
-  font-size: 0.53rem;
+  font-size: .75rem;
 }
 
 .projectMedia {
@@ -332,7 +315,7 @@
   inset: 0;
   place-items: center;
   background:
-    radial-gradient(circle at 70% 20%, rgba(77, 163, 255, 0.17), transparent 34%),
+    radial-gradient(circle at 70% 20%, rgba(224, 196, 164, 0.17), transparent 34%),
     linear-gradient(145deg, #20231b, #0e0f0d);
   color: rgba(239, 238, 231, 0.14);
   font-size: clamp(7rem, 18vw, 16rem);
@@ -346,7 +329,7 @@
   inset: 0;
   background:
     linear-gradient(to top, rgba(9, 10, 9, 0.72), transparent 46%),
-    linear-gradient(115deg, transparent 48%, rgba(77, 163, 255, 0.16));
+    linear-gradient(115deg, transparent 48%, rgba(224, 196, 164, 0.16));
   content: "";
   opacity: 0.7;
   pointer-events: none;
@@ -371,7 +354,7 @@
   left: 1rem;
   color: var(--portfolio-paper);
   font-family: var(--portfolio-mono);
-  font-size: 0.62rem;
+  font-size: .75rem;
   letter-spacing: 0.14em;
 }
 
@@ -388,7 +371,7 @@
   background: var(--portfolio-acid);
   color: var(--portfolio-ink);
   transform: scale(0) rotate(35deg);
-  transition: transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 520ms var(--ink-ease);
 }
 
 .projectMedia:hover .projectImage,
@@ -453,7 +436,7 @@
   color: var(--portfolio-paper);
   font-size: clamp(2rem, 4vw, 4.8rem);
   font-weight: 800;
-  letter-spacing: -0.068em;
+  letter-spacing: -.04em;
   line-height: 0.88;
   text-transform: uppercase;
   transition: color 250ms ease;
@@ -511,7 +494,7 @@
 .tech,
 .moreTech {
   color: rgba(239, 238, 231, 0.62);
-  font-size: 0.55rem;
+  font-size: .75rem;
 }
 
 .tech::before {
@@ -527,7 +510,7 @@
   flex: 0 0 auto;
   color: rgba(239, 238, 231, 0.44);
   font-family: var(--portfolio-mono);
-  font-size: 0.58rem;
+  font-size: .75rem;
 }
 
 .emptyState {
@@ -553,7 +536,7 @@
   color: var(--portfolio-paper);
   font-size: clamp(1.6rem, 4vw, 3.4rem);
   font-weight: 800;
-  letter-spacing: -0.055em;
+  letter-spacing: -.04em;
   text-transform: uppercase;
 }
 
@@ -583,7 +566,7 @@
   display: block;
   margin-bottom: 1.5rem;
   font-family: var(--portfolio-mono);
-  font-size: 0.67rem;
+  font-size: .75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -592,7 +575,7 @@
   max-width: 80rem;
   font-size: clamp(3.2rem, 10.5vw, 11rem);
   font-weight: 900;
-  letter-spacing: -0.09em;
+  letter-spacing: -.04em;
   line-height: 0.75;
   text-transform: uppercase;
 }
@@ -625,7 +608,7 @@
   gap: 0.65rem;
   color: var(--portfolio-paper-muted);
   font-family: var(--portfolio-mono);
-  font-size: 0.63rem;
+  font-size: .75rem;
   letter-spacing: 0.11em;
   text-transform: uppercase;
   transition: color 220ms ease;
@@ -645,7 +628,7 @@
 
 .detailIndex {
   color: rgba(239, 238, 231, 0.44);
-  font-size: 0.61rem;
+  font-size: .75rem;
 }
 
 .detailHero {
@@ -653,16 +636,16 @@
 }
 
 .detailTitle {
+  font-family: var(--font-brand), sans-serif;
   max-width: 54rem;
   margin-top: clamp(1.6rem, 3.2vw, 2.8rem);
   color: var(--portfolio-paper);
   font-size: clamp(2.15rem, 4.4vw, 4.35rem);
-  font-weight: 850;
-  letter-spacing: -0.055em;
-  line-height: 0.94;
+  font-weight: 520;
+  letter-spacing: -.04em;
+  line-height: 1.08;
   overflow-wrap: break-word;
   text-wrap: balance;
-  text-transform: uppercase;
 }
 
 .detailIntro {
@@ -721,7 +704,7 @@
   margin-bottom: 1rem;
   color: var(--portfolio-acid);
   font-family: var(--portfolio-mono);
-  font-size: 0.65rem;
+  font-size: .75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -730,7 +713,7 @@
   color: var(--portfolio-paper);
   font-size: clamp(1.25rem, 2.55vw, 2.65rem);
   font-weight: 550;
-  letter-spacing: -0.045em;
+  letter-spacing: -.04em;
   line-height: 1.08;
 }
 
@@ -759,7 +742,7 @@
   padding: 0.8rem 1.25rem;
   border: 1px solid var(--portfolio-line);
   font-family: var(--portfolio-mono);
-  font-size: 0.62rem;
+  font-size: .75rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -816,7 +799,7 @@
   display: block;
   margin-bottom: 1.4rem;
   color: rgba(239, 238, 231, 0.42);
-  font-size: 0.55rem;
+  font-size: .75rem;
 }
 
 .factValue {
@@ -835,7 +818,7 @@
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--portfolio-acid);
-  box-shadow: 0 0 0.8rem rgba(77, 163, 255, 0.55);
+  box-shadow: 0 0 0.8rem rgba(224, 196, 164, 0.55);
 }
 
 .taxonomyBand {
@@ -850,7 +833,7 @@
   display: block;
   margin-bottom: 0.75rem;
   color: rgba(239, 238, 231, 0.4);
-  font-size: 0.55rem;
+  font-size: .75rem;
 }
 
 .taxonomyList {
@@ -870,7 +853,7 @@
   background: rgba(239, 238, 231, 0.035);
   color: rgba(239, 238, 231, 0.75);
   font-family: var(--portfolio-mono);
-  font-size: 0.58rem;
+  font-size: .75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1006,7 +989,7 @@
   display: block;
   margin-bottom: 1rem;
   color: rgba(9, 10, 9, 0.4);
-  font-size: 0.57rem;
+  font-size: .75rem;
 }
 
 .sectionTitle {
@@ -1014,7 +997,7 @@
   color: var(--portfolio-ink);
   font-size: clamp(1.6rem, 3.2vw, 3.2rem);
   font-weight: 850;
-  letter-spacing: -0.06em;
+  letter-spacing: -.04em;
   line-height: 0.91;
   text-transform: uppercase;
 }
@@ -1025,7 +1008,7 @@
   gap: 0.55rem;
   margin-bottom: 1rem;
   color: rgba(9, 10, 9, 0.52);
-  font-size: 0.55rem;
+  font-size: .75rem;
 }
 
 .detailProse {
@@ -1046,7 +1029,7 @@
   color: var(--portfolio-ink);
   font-family: var(--portfolio-display);
   font-weight: 850;
-  letter-spacing: -0.055em;
+  letter-spacing: -.04em;
   line-height: 0.98;
 }
 
@@ -1163,7 +1146,7 @@
 .diagramNumber {
   color: var(--portfolio-acid);
   font-family: var(--portfolio-mono);
-  font-size: 0.58rem;
+  font-size: .75rem;
 }
 
 .downloadGrid {
@@ -1195,7 +1178,7 @@
 
 .downloadType {
   color: rgba(9, 10, 9, 0.52);
-  font-size: 0.57rem;
+  font-size: .75rem;
 }
 
 .downloadCard:hover .downloadType {
@@ -1207,7 +1190,7 @@
   margin-top: 3rem;
   font-size: clamp(1.4rem, 2.6vw, 2.6rem);
   font-weight: 800;
-  letter-spacing: -0.055em;
+  letter-spacing: -.04em;
   line-height: 0.98;
   text-transform: uppercase;
 }
@@ -1232,7 +1215,7 @@
   padding-top: 1rem;
   border-top: 1px solid currentColor;
   font-family: var(--portfolio-mono);
-  font-size: 0.56rem;
+  font-size: .75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -1262,7 +1245,7 @@
 .galleryCount {
   color: var(--portfolio-acid);
   font-family: var(--portfolio-mono);
-  font-size: 0.58rem;
+  font-size: .75rem;
 }
 
 .galleryCarousel {
@@ -1289,7 +1272,7 @@
   margin-bottom: 1.25rem;
   color: var(--portfolio-acid);
   font-family: var(--portfolio-mono);
-  font-size: 0.6rem;
+  font-size: .75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -1298,7 +1281,7 @@
   max-width: 70rem;
   font-size: clamp(3rem, 8.5vw, 8.5rem);
   font-weight: 900;
-  letter-spacing: -0.085em;
+  letter-spacing: -.04em;
   line-height: 0.77;
   text-transform: uppercase;
 }
@@ -1341,7 +1324,7 @@
   border: 1px solid var(--portfolio-line);
   background: transparent;
   color: var(--portfolio-paper-muted);
-  font-size: 0.57rem;
+  font-size: .75rem;
   cursor: pointer;
   transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
 }
@@ -1473,7 +1456,7 @@
 
   .archiveTitle {
     font-size: clamp(4.05rem, 23vw, 7rem);
-    letter-spacing: -0.085em;
+    letter-spacing: -.04em;
   }
 
   .heroTopline,
@@ -1528,7 +1511,7 @@
   .detailTitle {
     max-width: none;
     font-size: clamp(1.9rem, 8.4vw, 2.7rem);
-    letter-spacing: -0.045em;
+    letter-spacing: -.04em;
     line-height: 1;
   }
 

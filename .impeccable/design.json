@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T21:44:20.474Z",
+  "title": "Design System: Portfólio de João Maia",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Preto nanquim",
+        "canonical": "#090909",
+        "tonalRamp": [
+          "#262626",
+          "#414141",
+          "#5e5e5e",
+          "#797979",
+          "#979797",
+          "#b5b5b5",
+          "#d5d5d5",
+          "#f2f2f2"
+        ]
+      },
+      "ink-raised": {
+        "role": "neutral",
+        "displayName": "Preto quente",
+        "canonical": "#171614",
+        "tonalRamp": [
+          "#272625",
+          "#424140",
+          "#5f5e5c",
+          "#7a7977",
+          "#989795",
+          "#b6b5b4",
+          "#d6d5d4",
+          "#f2f2f2"
+        ]
+      },
+      "ivory": {
+        "role": "primary",
+        "displayName": "Marfim",
+        "canonical": "#faf2e7",
+        "tonalRamp": [
+          "#2a2621",
+          "#47423a",
+          "#665f55",
+          "#827a6f",
+          "#a0988d",
+          "#bcb6ad",
+          "#d9d5d0",
+          "#f3f2f0"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Aguada",
+        "canonical": "#c2b6a7",
+        "tonalRamp": [
+          "#2c2620",
+          "#4a4237",
+          "#6a5f51",
+          "#867a6b",
+          "#a3988a",
+          "#bfb6aa",
+          "#dbd5ce",
+          "#f4f2f0"
+        ]
+      },
+      "vermilion": {
+        "role": "secondary",
+        "displayName": "Vermelhão",
+        "canonical": "#ef674a",
+        "tonalRamp": [
+          "#531609",
+          "#892713",
+          "#ba3d23",
+          "#dd5539",
+          "#f77559",
+          "#ff9982",
+          "#ffc3b5",
+          "#ffece8"
+        ]
+      },
+      "seal-ink": {
+        "role": "secondary",
+        "displayName": "Vermelho escuro",
+        "canonical": "#a23823",
+        "tonalRamp": [
+          "#491910",
+          "#792d1e",
+          "#a54431",
+          "#c65d48",
+          "#e17c68",
+          "#f29f8e",
+          "#fbc7bd",
+          "#feedea"
+        ]
+      },
+      "bio": {
+        "role": "neutral",
+        "displayName": "Texto da biografia",
+        "canonical": "#d0c9bf",
+        "tonalRamp": [
+          "#2a2622",
+          "#47423b",
+          "#655f56",
+          "#817a70",
+          "#9f988e",
+          "#bbb6ae",
+          "#d9d5d1",
+          "#f3f2f1"
+        ]
+      },
+      "contact-muted-light": {
+        "role": "neutral",
+        "displayName": "Texto de apoio do formulário",
+        "canonical": "#5d6057",
+        "tonalRamp": [
+          "#262824",
+          "#42443d",
+          "#5f6259",
+          "#7a7d74",
+          "#989b92",
+          "#b6b8b1",
+          "#d5d7d3",
+          "#f2f3f1"
+        ]
+      },
+      "contact-error": {
+        "role": "neutral",
+        "displayName": "Erro de preenchimento",
+        "canonical": "#b42318",
+        "tonalRamp": [
+          "#53120d",
+          "#892119",
+          "#ba352b",
+          "#dd4c42",
+          "#f76c62",
+          "#ff9289",
+          "#ffbfb9",
+          "#ffebe9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Nome da abertura",
+        "purpose": "Nome da abertura"
+      },
+      "role": {
+        "displayName": "Especialidade",
+        "purpose": "Especialidade"
+      },
+      "headline": {
+        "displayName": "Títulos das seções",
+        "purpose": "Títulos das seções"
+      },
+      "title": {
+        "displayName": "Títulos dos artigos",
+        "purpose": "Títulos dos artigos"
+      },
+      "body": {
+        "displayName": "Biografia e texto corrido",
+        "purpose": "Biografia e texto corrido"
+      },
+      "label": {
+        "displayName": "Informação complementar",
+        "purpose": "Informação complementar"
+      },
+      "nav": {
+        "displayName": "Navegação",
+        "purpose": "Navegação"
+      },
+      "projects": {
+        "displayName": "Acesso aos projetos",
+        "purpose": "Acesso aos projetos"
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ink-ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Entrada dos elementos e resposta dos links."
+      },
+      {
+        "name": "ink-trail",
+        "value": "670ms",
+        "purpose": "Dissipação da pincelada."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-nav",
+        "value": "900px"
+      },
+      {
+        "name": "mobile-about",
+        "value": "780px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ver projetos",
+      "kind": "button",
+      "description": "Abre a galeria.",
+      "refersTo": "projects",
+      "html": "<button class=\"ds-projects\">Ver projetos</button>",
+      "css": ".ds-projects{display:inline-grid;place-items:center;border:0;background:transparent;font:500 16px Montserrat,sans-serif;color:#090909;background:url(/nanquim/pincel.webp) center/100% 100% no-repeat;padding:1.7em 3.6em;font-weight:700}.ds-projects:hover{background-color:#a23823;color:#faf2e7;background-image:none}.ds-projects:focus-visible{outline:2px solid currentColor;outline-offset:4px}.ds-projects:active{opacity:.82}"
+    },
+    {
+      "name": "Início",
+      "kind": "nav",
+      "description": "Indica a página ativa.",
+      "refersTo": "nav-link",
+      "html": "<button class=\"ds-nav-link\">Início</button>",
+      "css": ".ds-nav-link{display:inline-grid;place-items:center;border:0;background:transparent;font:500 16px Montserrat,sans-serif;color:#faf2e7;padding:.7rem 0;border-bottom:2px solid currentColor}.ds-nav-link:hover{color:#c2b6a7}.ds-nav-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}.ds-nav-link:active{opacity:.82}"
+    },
+    {
+      "name": "Contato",
+      "kind": "button",
+      "description": "Abre a página de contato.",
+      "refersTo": "nav-contact",
+      "html": "<button class=\"ds-nav-contact\">Contato</button>",
+      "css": ".ds-nav-contact{display:inline-grid;place-items:center;border:0;background:transparent;font:500 16px Montserrat,sans-serif;border:1.5px solid;border-radius:2em;padding:.33em 1em;color:#faf2e7}.ds-nav-contact:hover{color:#090909;background:#faf2e7}.ds-nav-contact:focus-visible{outline:2px solid currentColor;outline-offset:4px}.ds-nav-contact:active{opacity:.82}"
+    },
+    {
+      "name": "6 projetos",
+      "kind": "chip",
+      "description": "Total de projetos no arquivo.",
+      "refersTo": "archive-chip",
+      "html": "<span class=\"ds-archive-chip\">6 projetos</span>",
+      "css": ".ds-archive-chip{display:inline-grid;place-items:center;border:0;background:transparent;font:500 16px Montserrat,sans-serif;border-radius:999px;padding:.55rem .8rem;color:#090909;background:#faf2e7;text-transform:uppercase;font-size:.75rem}.ds-archive-chip:hover{color:#090909}.ds-archive-chip:focus-visible{outline:2px solid currentColor;outline-offset:4px}.ds-archive-chip:active{opacity:.82}"
+    },
+    {
+      "name": "Enviar mensagem",
+      "kind": "button",
+      "description": "Envia o formulário.",
+      "refersTo": "contact-submit",
+      "html": "<button class=\"ds-contact-submit\">Enviar mensagem</button>",
+      "css": ".ds-contact-submit{display:inline-grid;place-items:center;border:0;background:transparent;font:500 16px Montserrat,sans-serif;border-radius:999px;background:#090909;color:#faf2e7;padding:.65rem 1.45rem}.ds-contact-submit:hover{background:#a23823}.ds-contact-submit:focus-visible{outline:2px solid currentColor;outline-offset:4px}.ds-contact-submit:active{opacity:.82}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Nanquim sobre preto",
+    "overview": "A lua ilumina uma árvore na serra. O espaço livre no céu recebe o nome João Maia, a especialidade e o acesso aos projetos. Abaixo, o rio surge entre as montanhas.\n\nA câmera parte da árvore iluminada pela lua e acompanha o rio em tela cheia. Entre as competências e as tecnologias, o texto sai da tela para a passagem por baixo da ponte de madeira. Ao sair, a câmera faz a curva e se aproxima da varanda iluminada. Os links do rodapé aparecem sobre os reflexos na água.",
+    "keyCharacteristics": [
+      "Preto predominante, letras em marfim e pequenos sinais em vermelho.",
+      "Margens contínuas, reflexos discretos e pinceladas de cerdas secas.",
+      "Nome, especialidade e acesso aos projetos juntos na primeira tela."
+    ],
+    "rules": [],
+    "dos": [
+      "Mantenha o nome em uma linha e deixe a especialidade se ajustar ao espaço disponível.",
+      "Use as três marcas de tracos.png para preservar a textura e a direção das cerdas.",
+      "Mantenha o acesso aos projetos e o foco do teclado visíveis com movimento reduzido."
+    ],
+    "donts": [
+      "Evite peixes, linhas sobre as montanhas e mudanças bruscas entre margens.",
+      "Evite sobrepor o rastro à edição de texto ou à pintura do link de projetos.",
+      "Evite cobrir a casa com a navegação do rodapé."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "8698c89472b957e160f4fac123ab6c067732f9701fdfa879ec759accd87fea62"
+  }
+}

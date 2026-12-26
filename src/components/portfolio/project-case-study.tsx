@@ -304,7 +304,7 @@ export async function ProjectCaseStudy({ params }: ProjectPageProps) {
                     <span key={technology.id} className={styles.taxonomyItem}>
                       <span
                         className={styles.taxonomyDot}
-                        style={{ '--item-color': technology.color_hex || '#4da3ff' } as CSSProperties}
+                        style={{ '--item-color': technology.color_hex || 'var(--vermilion)' } as CSSProperties}
                         aria-hidden="true"
                       />
                       {technology.name}
@@ -322,7 +322,7 @@ export async function ProjectCaseStudy({ params }: ProjectPageProps) {
                     <span key={tag.id} className={styles.taxonomyItem}>
                       <span
                         className={styles.taxonomyDot}
-                        style={{ '--item-color': tag.color_hex || '#4da3ff' } as CSSProperties}
+                        style={{ '--item-color': tag.color_hex || 'var(--vermilion)' } as CSSProperties}
                         aria-hidden="true"
                       />
                       {tag.name}

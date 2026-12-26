@@ -19,7 +19,7 @@ export const getCachedHomepageData = unstable_cache(
     if (error) throw error
     return data
   },
-  ['homepage_data'],
+  ['homepage_data', 'profile-v2'],
   { revalidate: CACHE_REVALIDATE_TIME, tags: ['homepage_data'] }
 )
 
@@ -28,12 +28,12 @@ export const getCachedSkills = unstable_cache(
     const supabase = createPublicClient()
     const { data, error } = await supabase
       .from('skills')
-      .select('*')
+      .select('id, name, color, icon_type, icon_value')
       .order('display_order', { ascending: true })
     if (error) throw error
     return data || []
   },
-  ['skills'],
+  ['skills', 'catalog-v2'],
   { revalidate: CACHE_REVALIDATE_TIME, tags: ['skills'] }
 )
 

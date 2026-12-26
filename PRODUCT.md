@@ -1,0 +1,27 @@
+# Portfólio de João Maia
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Pessoas que querem conhecer o trabalho de João Maia, consultar projetos e avaliar a experiência dele em desenvolvimento de software.
+
+## Product Purpose
+
+Apresentar João Maia como Tech Lead, especialista em IA e Forward Deployed Engineer. O visitante deve encontrar o nome, a especialidade e o acesso aos projetos já na abertura.
+
+## Capabilities and Constraints
+
+O site oferece projetos, artigos, currículo e contato em português e inglês. A apresentação inclui desenvolvimento de produtos digitais, IA aplicada e automação.
+
+## Brand Commitments
+
+A marca usa o nome Maia e a abertura traz João Maia em Comfortaa. A direção escolhida para o rebranding é nanquim com predominância de preto. A paisagem ocupa a tela inteira. Quem rola a página desce o rio, atravessa a ponte por baixo e chega a uma casa na margem. A água continua em movimento sob os links do rodapé. O ponteiro deixa pinceladas brancas de cerdas secas, conforme a referência enviada.
+
+## Evidence on Hand
+
+A foto de João está em `public/joao-maia.jpg` e a marca em `public/logo.png`. A página inicial mostra o nome João Maia, sua atuação em liderança técnica e IA e a localização em Goiânia, GO, Brasil. O currículo fornecido por João documenta a implantação de clientes em 56 segundos na Watrix, a conciliação em cinco países na Ship Smart Global e a pesquisa apresentada no WebMedia 2025.

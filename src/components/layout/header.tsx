@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
@@ -12,6 +12,7 @@ import { useLocale, useTranslations } from 'next-intl'
 
 function HeaderContent() {
   const pathname = usePathname()
+  const header = useRef<HTMLElement>(null)
   const [open, setOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const tNav = useTranslations('nav')
@@ -20,14 +21,23 @@ function HeaderContent() {
   const isEnglish = locale === 'en'
 
   useEffect(() => {
-    const update = () => setIsScrolled(window.scrollY > 36)
+    const update = () => {
+      const travel = document.documentElement.scrollHeight - window.innerHeight
+      const position = travel > 0 ? Math.max(0, Math.min(1, window.scrollY / travel)) : 0
+      header.current?.style.setProperty('--progress', String(position))
+      setIsScrolled(window.scrollY > 36)
+    }
     update()
     window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
-  }, [])
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [pathname])
 
   const navigation = [
-    { index: '01', name: tNav('home'), href: '/' },
+    { index: '01', name: isEnglish ? 'Home' : 'Início', href: '/' },
     { index: '02', name: tNav('projects'), href: '/projetos' },
     { index: '03', name: tNav('blog'), href: '/blog' },
     { index: '04', name: tNav('resume'), href: '/curriculo' },
@@ -36,7 +46,7 @@ function HeaderContent() {
   const isResume = pathname === '/curriculo'
 
   return (
-    <header className={cn(
+    <header ref={header} className={cn(
       'jm-nav',
       isResume && 'jm-nav--solid',
       isScrolled && 'jm-nav--scrolled',
@@ -49,14 +59,14 @@ function HeaderContent() {
 
         <nav className="jm-nav__links" aria-label={tA11y('navigationMenu')}>
           {navigation.map((item) => {
-            const isActive = pathname === item.href
+            const isActive = pathname === item.href || pathname.startsWith(item.href + '/')
             return (
               <Link
                 key={item.href}
                 href={item.href as never}
+                aria-current={isActive ? 'page' : undefined}
                 className={cn('jm-nav__link', isActive && 'jm-nav__link--active')}
               >
-                <span>{item.index}</span>
                 {item.name}
               </Link>
             )
@@ -64,6 +74,7 @@ function HeaderContent() {
         </nav>
 
         <div className="jm-nav__actions">
+          {pathname === '/' && <div className="jm-nav__motion" id="river-controls" />}
           <div className="jm-nav__lang">
             <LanguageSelector />
           </div>
@@ -73,12 +84,14 @@ function HeaderContent() {
           </Link>
 
           <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger asChild>
+            <SheetTrigger asChild aria-controls="site-navigation">
               <Button variant="ghost" size="icon" className="jm-nav__menu" aria-label={tA11y('navigationMenu')}>
                 <Menu aria-hidden="true" />
               </Button>
             </SheetTrigger>
             <SheetContent
+              id="site-navigation"
+              aria-describedby={undefined}
               side="right"
               showCloseButton={false}
               overlayClassName="z-[70] bg-transparent"

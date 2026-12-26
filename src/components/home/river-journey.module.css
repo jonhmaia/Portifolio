@@ -1,0 +1,44 @@
+.scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: clip;
+  pointer-events: none;
+  background: var(--ink) url('/nanquim/nascente.webp') 18% center / cover no-repeat;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .4s;
+}
+
+.scene[data-still] { background-position: center; }
+.scene[data-still="nascente"] { background-position: 18% center; }
+.scene[data-still="varanda"] { background-image: url('/nanquim/varanda.webp'); background-position: 56% center; }
+.scene[data-still="corrente"] { background-image: url('/nanquim/corrente.webp'); background-position: 63% center; }
+.scene[data-still="ponte"] { background-image: url('/nanquim/ponte.webp'); }
+.scene[data-still="vigas"] { background-image: url('/nanquim/vigas.webp'); }
+.scene[data-still="curva"] { background-image: url('/nanquim/curva.webp'); }
+.scene[data-still="casa"] { background-image: url('/nanquim/casa.webp'); background-position: 69% center; }
+
+.scene[data-live] .frame { opacity: 1; }
+
+.motion {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ivory);
+  cursor: pointer;
+  border-radius: 50%;
+  transition: color .25s, background-color .25s;
+}
+.motion:is(:hover, :focus-visible) { background: var(--ivory); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .frame { display: none; }
+}

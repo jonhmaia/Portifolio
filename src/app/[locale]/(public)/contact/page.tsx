@@ -129,10 +129,6 @@ export default function ContactPage() {
     <main className={styles.page}>
       <div className={styles.shell}>
         <header className={styles.hero}>
-          <div className={styles.eyebrow}>
-            {isEnglish ? 'Direct channel / No middlemen' : 'Canal direto / Sem intermediários'}
-          </div>
-
           <h1 className={styles.heroTitle} aria-label={`${t('title')} — ${isEnglish ? 'Start something real' : 'Comece algo real'}`}>
             <span>{t('title')}</span>
             <span className={styles.heroTitleOutline} aria-hidden="true">

@@ -3,22 +3,23 @@
 import { ArrowUpRight } from 'lucide-react'
 import { useLocale } from 'next-intl'
 import { BrandLogo } from '@/components/brand/logo'
-import { Link } from '@/navigation'
+import { Link, usePathname } from '@/navigation'
 import styles from './footer.module.css'
 
 export function Footer() {
+  const onRiver = usePathname() === '/'
   const locale = useLocale()
   const isEnglish = locale === 'en'
   const year = new Date().getFullYear()
 
   const copy = isEnglish
     ? {
-        label: 'Independent digital engineer',
-        intro: 'Building software, AI and automation for ambitious operations.',
+        label: 'Tech Lead and AI specialist',
+        intro: 'I build apps with the teams who use them.',
         navigation: 'Navigation',
         home: 'Home',
         projects: 'Projects',
-        blog: 'Notes',
+        blog: 'Blog',
         resume: 'Resume',
         contact: 'Contact',
         social: 'Elsewhere',
@@ -27,12 +28,12 @@ export function Footer() {
         top: 'Back to top',
       }
     : {
-        label: 'Engenheiro digital independente',
-        intro: 'Construindo software, IA e automações para operações ambiciosas.',
+        label: 'Tech Lead e especialista em IA',
+        intro: 'Crio apps com as equipes que vão usá-los.',
         navigation: 'Navegação',
         home: 'Início',
         projects: 'Projetos',
-        blog: 'Notas',
+        blog: 'Blog',
         resume: 'Currículo',
         contact: 'Contato',
         social: 'Outros lugares',
@@ -42,11 +43,11 @@ export function Footer() {
       }
 
   return (
-    <footer className={styles.footer}>
+    <footer className={onRiver ? `${styles.footer} ${styles.river}` : styles.footer}>
       <div className={styles.inner}>
         <div className={styles.top}>
           <div className={styles.statement}>
-            <p className={styles.label}>{copy.label}</p>
+            {!onRiver && <p className={styles.label}>{copy.label}</p>}
             <h2>{copy.intro}</h2>
             <a href="#top" className={styles.wordmark} aria-label={copy.top}>
               <BrandLogo className={styles.wordmarkLogo} />
@@ -55,7 +56,7 @@ export function Footer() {
 
           <div className={styles.columns}>
             <nav className={styles.column} aria-label={copy.navigation}>
-              <p className={styles.label}>01 / {copy.navigation}</p>
+              <p className={styles.label}>{!onRiver && '01 / '}{copy.navigation}</p>
               <Link href="/">{copy.home}</Link>
               <Link href="/projetos">{copy.projects}</Link>
               <Link href="/blog">{copy.blog}</Link>
@@ -64,7 +65,7 @@ export function Footer() {
             </nav>
 
             <div className={styles.column}>
-              <p className={styles.label}>02 / {copy.social}</p>
+              <p className={styles.label}>{!onRiver && '02 / '}{copy.social}</p>
               <a href="https://github.com/jonhmaia" target="_blank" rel="noreferrer">GitHub <ArrowUpRight aria-hidden="true" /></a>
               <a href="https://www.linkedin.com/in/joaomarcosmaia" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight aria-hidden="true" /></a>
               <a href="mailto:contato@maiainteligencia.com">E-mail <ArrowUpRight aria-hidden="true" /></a>

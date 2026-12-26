@@ -1,8 +1,8 @@
 .resumeRoot {
-  --resume-paper: #efeee7;
-  --resume-ink: #090a09;
-  --resume-accent: #4da3ff;
-  --resume-secondary: #4da3ff;
+  --resume-paper: var(--ivory);
+  --resume-ink: var(--ink);
+  --resume-accent: var(--vermilion);
+  --resume-secondary: var(--vermilion);
   --resume-muted: #66665f;
   --resume-line-light: rgba(9, 10, 9, 0.18);
   --resume-line-dark: rgba(239, 238, 231, 0.2);
@@ -26,6 +26,8 @@
 }
 
 .paperPanel {
+  --resume-accent: var(--seal-ink);
+  --resume-secondary: var(--seal-ink);
   background: var(--resume-paper);
   color: var(--resume-ink);
 }
@@ -49,15 +51,13 @@
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
-.hero::before {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, transparent calc(100% - 1px), rgba(9, 10, 9, 0.055) 1px),
-    linear-gradient(to bottom, transparent calc(100% - 1px), rgba(9, 10, 9, 0.035) 1px);
-  background-size: clamp(4.5rem, 8vw, 8rem) clamp(4.5rem, 8vw, 8rem);
-  content: '';
-  pointer-events: none;
+.hero {
+  --resume-paper: var(--ink);
+  --resume-ink: var(--ivory);
+  --resume-muted: var(--wash);
+  --resume-line-light: var(--resume-line-dark);
+  --resume-accent: var(--vermilion);
+  --resume-secondary: var(--ivory);
 }
 
 .hero .frame {
@@ -77,7 +77,7 @@
 .languagesHeading span,
 .ctaEyebrow,
 .ctaFooter {
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-family: var(--font-sans), sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
@@ -89,7 +89,7 @@
   gap: 2rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--resume-line-light);
-  font-size: 0.68rem;
+  font-size: .75rem;
   font-weight: 700;
 }
 
@@ -106,8 +106,8 @@
   height: 0.55rem;
   border-radius: 999px;
   background: var(--resume-accent);
-  box-shadow: 0 0 0 0 rgba(77, 163, 255, 0.45);
-  animation: statusPulse 2.2s ease-out infinite;
+
+
 }
 
 .heroGrid {
@@ -136,9 +136,10 @@
   margin: 0;
   font-size: clamp(4.15rem, 10.4vw, 10.75rem);
   font-weight: 560;
-  line-height: 0.77;
-  letter-spacing: -0.085em;
-  text-transform: uppercase;
+  line-height: 1.03;
+  letter-spacing: -.04em;
+  font-family: var(--font-brand), sans-serif;
+  overflow-wrap: anywhere;
 }
 
 .heroName span {
@@ -153,14 +154,13 @@
 }
 
 .heroNameAccent {
-  color: transparent;
-  -webkit-text-stroke: clamp(1px, 0.12vw, 2px) var(--resume-ink);
+  color: var(--wash);
 }
 
 .heroRole {
   max-width: 56rem;
   margin: clamp(2rem, 4vw, 3.5rem) 0 0;
-  color: #30312e;
+  color: var(--resume-muted);
   font-size: clamp(1rem, 1.55vw, 1.45rem);
   font-weight: 600;
   line-height: 1.45;
@@ -184,7 +184,7 @@
   gap: 0.75rem;
   padding: 0.85rem 1.25rem;
   border: 1px solid var(--resume-ink);
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.09em;
@@ -207,7 +207,7 @@
 .primaryAction:focus-visible {
   border-color: var(--resume-accent);
   background: var(--resume-accent);
-  color: var(--resume-ink);
+  color: var(--ink);
   transform: translateY(-3px);
 }
 
@@ -215,7 +215,7 @@
 .secondaryAction:focus-visible {
   border-color: var(--resume-secondary);
   background: var(--resume-secondary);
-  color: var(--resume-ink);
+  color: var(--ink);
   transform: translateY(-3px);
 }
 
@@ -238,7 +238,8 @@
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: #d4d3cc;
-  clip-path: polygon(0 0, 100% 0, 100% 89%, 84% 100%, 0 100%);
+  border-radius: 48% 48% 1rem 1rem;
+  mask-image: linear-gradient(black 83%, transparent);
 }
 
 .portraitFrame::after {
@@ -251,7 +252,7 @@
 
 .portraitImage {
   object-fit: cover;
-  filter: saturate(0.78) contrast(1.04);
+  filter: grayscale(100%) sepia(16%) contrast(1.12);
   transition: filter 450ms ease, transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
@@ -267,7 +268,7 @@
   padding-top: 0.9rem;
   border-top: 1px solid var(--resume-line-light);
   color: var(--resume-muted);
-  font-size: 0.58rem;
+  font-size: .75rem;
   font-weight: 700;
 }
 
@@ -309,8 +310,8 @@
   display: block;
   margin-bottom: 0.25rem;
   color: var(--resume-muted);
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
-  font-size: 0.54rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: .75rem;
   font-weight: 700;
   letter-spacing: 0.11em;
   text-transform: uppercase;
@@ -333,7 +334,7 @@ a.contactItem:focus-visible {
   gap: 0.8rem;
   margin-bottom: 1.15rem;
   color: var(--resume-muted);
-  font-size: 0.62rem;
+  font-size: .75rem;
   font-weight: 700;
 }
 
@@ -349,7 +350,7 @@ a.contactItem:focus-visible {
   font-size: clamp(3.3rem, 7.3vw, 7.4rem);
   font-weight: 520;
   line-height: 0.86;
-  letter-spacing: -0.075em;
+  letter-spacing: -.04em;
 }
 
 .sectionHeadingInverse .sectionMeta {
@@ -362,7 +363,7 @@ a.contactItem:focus-visible {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 82% 5%, rgba(77, 163, 255, 0.14), transparent 25%),
+    radial-gradient(circle at 82% 5%, rgba(224, 196, 164, 0.14), transparent 25%),
     linear-gradient(110deg, transparent 0 49.9%, rgba(239, 238, 231, 0.035) 50%, transparent 50.1%);
   content: '';
   pointer-events: none;
@@ -381,7 +382,7 @@ a.contactItem:focus-visible {
   font-size: clamp(2.15rem, 4.1vw, 4.6rem);
   font-weight: 700;
   line-height: 0.98;
-  letter-spacing: -0.055em;
+  letter-spacing: -.04em;
 }
 
 .summaryContent {
@@ -473,8 +474,8 @@ a.contactItem:focus-visible {
 
 .timelineIndex span {
   color: var(--resume-muted);
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
-  font-size: 0.65rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: .75rem;
   font-weight: 700;
 }
 
@@ -485,7 +486,7 @@ a.contactItem:focus-visible {
 .timelineMeta time {
   display: block;
   color: var(--resume-muted);
-  font-size: 0.62rem;
+  font-size: .75rem;
   font-weight: 700;
 }
 
@@ -508,7 +509,7 @@ a.contactItem:focus-visible {
   font-size: clamp(1.85rem, 3.5vw, 3.75rem);
   font-weight: 700;
   line-height: 0.96;
-  letter-spacing: -0.06em;
+  letter-spacing: -.04em;
 }
 
 .timelineBody ul {
@@ -561,7 +562,7 @@ a.contactItem:focus-visible {
 .projectCard:hover {
   z-index: 1;
   background: var(--resume-accent);
-  color: var(--resume-ink);
+  color: var(--ink);
   transform: translateY(-0.65rem);
 }
 
@@ -569,7 +570,7 @@ a.contactItem:focus-visible {
   display: flex;
   justify-content: space-between;
   color: rgba(239, 238, 231, 0.48);
-  font-size: 0.62rem;
+  font-size: .75rem;
   font-weight: 700;
 }
 
@@ -587,7 +588,7 @@ a.contactItem:focus-visible {
   font-size: clamp(1.8rem, 2.75vw, 3.15rem);
   font-weight: 700;
   line-height: 0.98;
-  letter-spacing: -0.055em;
+  letter-spacing: -.04em;
 }
 
 .projectSubtitle {
@@ -625,8 +626,8 @@ a.contactItem:focus-visible {
 .techList li {
   padding: 0.4rem 0.55rem;
   border: 1px solid var(--resume-line-dark);
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
-  font-size: 0.54rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: .75rem;
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -664,7 +665,7 @@ a.contactItem:focus-visible {
   justify-content: space-between;
   gap: 1rem;
   color: var(--resume-muted);
-  font-size: 0.58rem;
+  font-size: .75rem;
   font-weight: 700;
 }
 
@@ -673,7 +674,7 @@ a.contactItem:focus-visible {
   font-size: clamp(1.45rem, 2.6vw, 2.65rem);
   font-weight: 700;
   line-height: 1.05;
-  letter-spacing: -0.045em;
+  letter-spacing: -.04em;
 }
 
 .educationItem h3 a {
@@ -725,7 +726,7 @@ a.contactItem:focus-visible {
 
 .skillHeading span {
   color: var(--resume-accent);
-  font-size: 0.58rem;
+  font-size: .75rem;
   font-weight: 700;
 }
 
@@ -749,8 +750,8 @@ a.contactItem:focus-visible {
   padding: 0.42rem 0.56rem;
   border: 1px solid var(--resume-line-light);
   color: #454540;
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
-  font-size: 0.55rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: .75rem;
   font-weight: 650;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -774,7 +775,7 @@ a.contactItem:focus-visible {
 
 .languagesHeading span {
   color: var(--resume-muted);
-  font-size: 0.58rem;
+  font-size: .75rem;
   font-weight: 700;
 }
 
@@ -783,7 +784,7 @@ a.contactItem:focus-visible {
   font-size: clamp(2.5rem, 5vw, 5rem);
   font-weight: 700;
   line-height: 0.9;
-  letter-spacing: -0.065em;
+  letter-spacing: -.04em;
 }
 
 .languagesGrid {
@@ -812,8 +813,8 @@ a.contactItem:focus-visible {
   border-radius: 999px;
   background: var(--resume-ink);
   color: var(--resume-paper);
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
-  font-size: 0.62rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: .75rem;
   font-weight: 700;
 }
 
@@ -836,7 +837,7 @@ a.contactItem:focus-visible {
 .ctaEyebrow {
   margin: 0 0 clamp(2rem, 5vw, 4rem);
   color: var(--resume-accent);
-  font-size: 0.68rem;
+  font-size: .75rem;
   font-weight: 700;
 }
 
@@ -853,7 +854,7 @@ a.contactItem:focus-visible {
   font-size: clamp(3.7rem, 8.7vw, 9rem);
   font-weight: 520;
   line-height: 0.83;
-  letter-spacing: -0.085em;
+  letter-spacing: -.04em;
 }
 
 .ctaAside > p {
@@ -901,8 +902,8 @@ a.contactItem:focus-visible {
   align-items: center;
   gap: 0.4rem;
   color: rgba(239, 238, 231, 0.6);
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
-  font-size: 0.58rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: .75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -927,7 +928,7 @@ a.contactItem:focus-visible {
   padding-top: 1rem;
   border-top: 1px solid var(--resume-line-dark);
   color: rgba(239, 238, 231, 0.4);
-  font-size: 0.55rem;
+  font-size: .75rem;
   font-weight: 700;
 }
 
@@ -961,8 +962,8 @@ a.contactItem:focus-visible {
 }
 
 @keyframes statusPulse {
-  70% { box-shadow: 0 0 0 0.55rem rgba(77, 163, 255, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(77, 163, 255, 0); }
+  70% { box-shadow: 0 0 0 0.55rem rgba(224, 196, 164, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(224, 196, 164, 0); }
 }
 
 @media (max-width: 68rem) {
@@ -1090,7 +1091,7 @@ a.contactItem:focus-visible {
   .heroTopline,
   .portraitCaption,
   .ctaFooter {
-    font-size: 0.5rem;
+    font-size: .75rem;
   }
 
   .heroName {
@@ -1143,6 +1144,10 @@ a.contactItem:focus-visible {
   }
 
   .hero {
+    --resume-paper: white;
+    --resume-ink: black;
+    --resume-muted: #444;
+    --wash: #333;
     min-height: 255mm;
   }
 

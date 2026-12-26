@@ -1,11 +1,11 @@
 .section,
 .carousel,
 .grid {
-  --gallery-ink: #090a09;
-  --gallery-paper: #efeee7;
+  --gallery-ink: var(--ink);
+  --gallery-paper: var(--ivory);
   --gallery-paper-muted: rgba(239, 238, 231, 0.62);
   --gallery-line: rgba(239, 238, 231, 0.14);
-  --gallery-acid: #4da3ff;
+  --gallery-acid: var(--ivory);
   --gallery-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --gallery-gutter: clamp(1.25rem, 4.2vw, 4.5rem);
   --gallery-max: 1600px;
@@ -89,8 +89,8 @@
 
 .counter {
   color: var(--gallery-paper-muted);
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
-  font-size: 0.68rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: .75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -164,12 +164,8 @@
   scroll-snap-align: start;
   scroll-snap-stop: always;
   border: 1px solid var(--gallery-line);
-  border-radius: clamp(1.25rem, 2.3vw, 2rem);
-  background:
-    linear-gradient(165deg, rgba(255, 255, 255, 0.05) 0%, rgba(17, 18, 16, 0.88) 46%, #0c0d0b 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 24px 64px rgba(0, 0, 0, 0.28);
+  border-radius: .85rem;
+  background: var(--ink-raised);
   color: var(--gallery-paper);
   transform: translateZ(0);
   animation: galleryRise 0.9s var(--gallery-ease) both;
@@ -189,11 +185,7 @@
 .card:hover,
 .card:focus-within {
   border-color: color-mix(in srgb, var(--card-accent) 58%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 34px 80px rgba(0, 0, 0, 0.42),
-    0 0 48px color-mix(in srgb, var(--card-accent) 16%, transparent);
-  transform: translateY(-0.32rem);
+
 }
 
 .card:has(.cardLink:focus-visible) {
@@ -219,7 +211,7 @@
   overflow: hidden;
   position: relative;
   aspect-ratio: 16 / 10;
-  background: #151714;
+  background: var(--ink-raised);
 }
 
 .coverImage,
@@ -249,7 +241,7 @@
   color: rgba(239, 238, 231, 0.16);
   font-size: clamp(5rem, 12vw, 11rem);
   font-weight: 250;
-  letter-spacing: -0.08em;
+  letter-spacing: -.04em;
 }
 
 .card:hover .coverImage,
@@ -268,17 +260,6 @@
   inset: 0;
 }
 
-.media::before {
-  z-index: 2;
-  background: linear-gradient(108deg, transparent 28%, rgba(255, 255, 255, 0.16) 48%, transparent 64%);
-  content: '';
-  opacity: 0;
-  transform: translateX(-42%);
-  transition:
-    opacity 0.45s ease,
-    transform 0.9s var(--gallery-ease);
-}
-
 .media::after {
   z-index: 1;
   background:
@@ -287,12 +268,6 @@
   content: '';
   opacity: 0.78;
   transition: opacity 0.45s ease;
-}
-
-.card:hover .media::before,
-.card:focus-within .media::before {
-  opacity: 1;
-  transform: translateX(38%);
 }
 
 .card:hover .media::after,
@@ -335,8 +310,8 @@
   border-radius: 999px;
   background: var(--card-accent);
   color: var(--gallery-ink);
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
-  font-size: 0.68rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: .75rem;
   letter-spacing: 0.08em;
 }
 
@@ -352,7 +327,7 @@
   transform: scale(0.55) rotate(28deg);
   transition:
     opacity 0.35s ease,
-    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.5s var(--ink-ease),
     background-color 0.3s ease,
     color 0.3s ease;
 }
@@ -390,9 +365,8 @@
   place-items: center;
   border: 1px solid rgba(239, 238, 231, 0.22);
   border-radius: 999px;
-  background: rgba(9, 10, 9, 0.72);
+  background: var(--ink);
   color: var(--gallery-paper);
-  backdrop-filter: blur(12px);
   transition:
     background-color 0.22s ease,
     color 0.22s ease,
@@ -418,18 +392,7 @@
   min-width: 0;
   flex: 1;
   flex-direction: column;
-  margin: -4.35rem 0.85rem 0.85rem;
-  padding: 1.15rem 1.2rem 1.1rem;
-  border: 1px solid rgba(239, 238, 231, 0.12);
-  border-radius: 1.15rem;
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(17, 18, 16, 0.55) 42%, rgba(9, 10, 9, 0.78)),
-    rgba(17, 18, 16, 0.62);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 18px 40px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(22px) saturate(1.45);
-  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  padding: clamp(1.1rem, 2vw, 1.8rem);
 }
 
 .meta {
@@ -439,8 +402,8 @@
   gap: 0.45rem 0.7rem;
   margin-bottom: 0.85rem;
   color: var(--gallery-paper-muted);
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
-  font-size: 0.62rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: .75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -462,8 +425,7 @@
   height: 0.42rem;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: var(--card-accent);
-  box-shadow: 0 0 0.7rem color-mix(in srgb, var(--card-accent) 55%, transparent);
+  background: var(--vermilion);
 }
 
 .featuredBadge {
@@ -475,11 +437,12 @@
 }
 
 .title {
+  font-family: var(--font-brand), sans-serif;
   margin: 0;
   font-size: clamp(1.55rem, 2.5vw, 2.2rem);
   font-weight: 480;
-  letter-spacing: -0.052em;
-  line-height: 0.98;
+  letter-spacing: -.04em;
+  line-height: 1.12;
   text-wrap: balance;
   transition: color 0.3s ease;
 }
@@ -519,8 +482,8 @@
   border-radius: 999px;
   background: rgba(239, 238, 231, 0.05);
   color: rgba(239, 238, 231, 0.82);
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
-  font-size: 0.6rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: .75rem;
   letter-spacing: 0.04em;
 }
 
@@ -576,8 +539,8 @@
   align-items: center;
   gap: 0.35rem;
   color: rgba(239, 238, 231, 0.48);
-  font-family: var(--font-mono), "JetBrains Mono", monospace;
-  font-size: 0.62rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: .75rem;
   letter-spacing: 0.08em;
 }
 
@@ -585,7 +548,7 @@
   min-height: 28rem;
   pointer-events: none;
   background:
-    linear-gradient(110deg, #141613 8%, #1c1d1a 18%, #141613 33%);
+    linear-gradient(110deg, var(--ink-raised) 8%, #1c1d1a 18%, var(--ink-raised) 33%);
   background-size: 200% 100%;
   animation: galleryShimmer 1.5s linear infinite;
 }
@@ -627,10 +590,6 @@
     min-width: min(36.5rem, 82vw);
   }
 
-  .body {
-    margin: -3.6rem 0.75rem 0.75rem;
-  }
-
   .controls {
     grid-template-columns: auto auto;
     gap: 0.85rem;
@@ -649,7 +608,6 @@
   .card,
   .coverImage,
   .coverFallback,
-  .media::before,
   .media::after,
   .frame,
   .mediaArrow,
