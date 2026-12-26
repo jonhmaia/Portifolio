@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-26T19:32:21.430Z",
+  "generatedAt": "2026-12-26T20:09:05.912Z",
   "title": "Design System: Portfólio de João Maia",
   "extensions": {
     "colorMeta": {
@@ -229,9 +229,54 @@
           "#fbeae9"
         ]
       },
-      "action-text": {
+      "bio": {
         "role": "neutral",
-        "displayName": "Creme dos botões",
+        "displayName": "Texto da biografia",
+        "canonical": "color-mix(in srgb, var(--wash), var(--ivory) 30%)",
+        "tonalRamp": [
+          "#0e0b07",
+          "#29231b",
+          "#494136",
+          "#685f52",
+          "#8b8275",
+          "#aba399",
+          "#cfcac3",
+          "#f0eeec"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Fundo da obra",
+        "canonical": "#251706",
+        "tonalRamp": [
+          "#100a05",
+          "#2c2216",
+          "#4e3f2f",
+          "#6e5d4a",
+          "#91806d",
+          "#b0a292",
+          "#d2c9bf",
+          "#f1eeea"
+        ]
+      },
+      "plaque-text": {
+        "role": "neutral",
+        "displayName": "Inscrição na placa",
+        "canonical": "#29190e",
+        "tonalRamp": [
+          "#100a06",
+          "#2d2119",
+          "#4f3e33",
+          "#6f5c4f",
+          "#927f72",
+          "#b2a196",
+          "#d3c8c1",
+          "#f1eeeb"
+        ]
+      },
+      "rail-text": {
+        "role": "neutral",
+        "displayName": "Creme dos controles",
         "canonical": "#fff6e6",
         "tonalRamp": [
           "#0d0b07",
@@ -244,49 +289,94 @@
           "#f0eeec"
         ]
       },
-      "canvas": {
+      "rail-caption": {
         "role": "neutral",
-        "displayName": "Fundo da obra",
-        "canonical": "#271a12",
+        "displayName": "Legenda da obra",
+        "canonical": "#ffe4bd",
         "tonalRamp": [
-          "#0f0a07",
-          "#2b221c",
-          "#4d3f37",
-          "#6d5d53",
-          "#8f8076",
-          "#afa29a",
-          "#d1c8c3",
-          "#f1eeec"
+          "#110901",
+          "#302109",
+          "#533e1f",
+          "#735c39",
+          "#967f5e",
+          "#b5a185",
+          "#d5c9b7",
+          "#f2eee8"
         ]
       },
-      "canvas-title": {
+      "rail-control": {
         "role": "neutral",
-        "displayName": "Título da obra",
-        "canonical": "#fff6e3",
+        "displayName": "Fundo dos controles",
+        "canonical": "#210f0657",
         "tonalRamp": [
-          "#0d0b06",
-          "#282319",
-          "#484233",
-          "#67604f",
-          "#8a8272",
-          "#aaa496",
-          "#cecac1",
-          "#f0eeeb"
+          "#110906",
+          "#2f2019",
+          "#513d33",
+          "#725b4f",
+          "#957e72",
+          "#b4a096",
+          "#d4c7c1",
+          "#f2edeb"
         ]
       },
-      "canvas-focus": {
+      "rail-focus": {
         "role": "neutral",
-        "displayName": "Foco na moldura",
-        "canonical": "#fff1b8",
+        "displayName": "Foco dos controles",
+        "canonical": "#fff7d6",
         "tonalRamp": [
-          "#0f0b01",
-          "#2b2403",
-          "#4d420f",
-          "#6d602b",
-          "#908352",
-          "#afa57c",
-          "#d1cbb1",
-          "#f1efe6"
+          "#0e0b03",
+          "#292411",
+          "#494229",
+          "#686144",
+          "#8a8367",
+          "#aba58d",
+          "#cecbbc",
+          "#f0eee9"
+        ]
+      },
+      "visit": {
+        "role": "neutral",
+        "displayName": "Creme do botão",
+        "canonical": "#fff2d9",
+        "tonalRamp": [
+          "#0e0b04",
+          "#2a2315",
+          "#4b412e",
+          "#6a5f49",
+          "#8d826d",
+          "#ada492",
+          "#d0cabe",
+          "#f0eeea"
+        ]
+      },
+      "visit-text": {
+        "role": "neutral",
+        "displayName": "Texto do botão",
+        "canonical": "#291807",
+        "tonalRamp": [
+          "#100a04",
+          "#2e2115",
+          "#503e2e",
+          "#715c49",
+          "#937f6d",
+          "#b3a191",
+          "#d4c8be",
+          "#f1eeea"
+        ]
+      },
+      "visit-hover": {
+        "role": "neutral",
+        "displayName": "Dourado do botão sob o ponteiro",
+        "canonical": "#ffdda0",
+        "tonalRamp": [
+          "#110a00",
+          "#312100",
+          "#563e08",
+          "#795b1e",
+          "#9c7e48",
+          "#baa175",
+          "#d8c8ad",
+          "#f3eee5"
         ]
       },
       "ink": {
@@ -413,23 +503,31 @@
     "typographyMeta": {
       "display": {
         "displayName": "Nome na abertura",
-        "purpose": "João Maia sob a gravura da biblioteca."
+        "purpose": "João Maia em uma linha, sobre a paisagem em nanquim."
       },
       "role": {
         "displayName": "Especialidades",
-        "purpose": "Termos em itálico separados por losangos."
+        "purpose": "Atuação de João sob o nome na abertura."
       },
       "headline": {
         "displayName": "Títulos das seções",
         "purpose": "Biografia, competências, tecnologias e contato na página inicial."
       },
       "gallery-heading": {
-        "displayName": "Título da sala",
-        "purpose": "Identifica a galeria na página inicial e no arquivo de projetos."
+        "displayName": "Título do corredor",
+        "purpose": "Entrada da galeria de projetos."
       },
       "work-title": {
         "displayName": "Título da obra",
-        "purpose": "Nome do projeto acima da legenda dourada."
+        "purpose": "Nome da obra selecionada acima da legenda na base da tela."
+      },
+      "plaque": {
+        "displayName": "Placa da obra",
+        "purpose": "Nome do projeto sob a moldura na parede."
+      },
+      "rail-control": {
+        "displayName": "Controles do corredor",
+        "purpose": "Ações da galeria na base da tela."
       },
       "case-title": {
         "displayName": "Estudo de caso",
@@ -444,8 +542,12 @@
         "purpose": "Links da barra superior sobre papel."
       },
       "projects": {
-        "displayName": "Ações principais",
-        "purpose": "Acesso aos projetos e ao formulário de contato."
+        "displayName": "Acesso aos projetos",
+        "purpose": "Link sobre a pincelada na página inicial."
+      },
+      "gallery-action": {
+        "displayName": "Acesso ao estudo de caso",
+        "purpose": "Botão do diálogo de ampliação."
       },
       "title": {
         "displayName": "Título do artigo",
@@ -466,29 +568,39 @@
     },
     "shadows": [
       {
-        "name": "gallery-action",
-        "value": "0 3px 8px #34130821",
-        "purpose": "Ações em vinho."
+        "name": "ink-opening",
+        "value": "0 1px 6px #090909, 0 0 24px #090909",
+        "purpose": "Sombra do texto na abertura da página inicial."
+      },
+      {
+        "name": "ink-sections",
+        "value": "0 1px 5px #090909, 0 0 16px #090909",
+        "purpose": "Sombra do texto sobre o rio."
+      },
+      {
+        "name": "frame",
+        "value": "inset 0 0 0 3px #e4ad55, inset 0 0 0 6px #78411a, inset 0 0 0 7px #ffd999, inset 0 0 0 14px #31190566, inset 0 0 0 16px #ffdd9d, inset 0 0 0 20px #572e14, 2px 4px 0 #52280d, 4px 8px 6px #17060170, 5px 19px 26px #24110066",
+        "purpose": "Filetes da moldura e sombra sobre a parede."
       },
       {
         "name": "canvas",
-        "value": "0 20px 42px #1c0e0469, 0 4px 8px #12060142",
-        "purpose": "Moldura da obra."
+        "value": "inset 3px 4px 12px #090500ad",
+        "purpose": "Sombra interna do quadro."
       },
       {
-        "name": "canvas-inset",
-        "value": "inset 0 0 0 1.5px #ffe3b7ce, inset 0 0 0 4px #57351655",
-        "purpose": "Filetes da moldura."
+        "name": "plaque",
+        "value": "1px 2px 3px #190a0366",
+        "purpose": "Placa sob a obra."
       },
       {
         "name": "gallery-rail",
-        "value": "0 6px 20px #2714063d, inset 0 0 0 1px var(--line)",
-        "purpose": "Controles da galeria e índice."
+        "value": "0 2px 10px #17080088",
+        "purpose": "Texto sobre o piso."
       },
       {
-        "name": "illustration",
-        "value": "0 9px 22px #260f0129",
-        "purpose": "Retrato e ilustrações das seções."
+        "name": "gallery-action",
+        "value": "0 3px 8px #34130821",
+        "purpose": "Ações em vinho."
       },
       {
         "name": "detail-cover",
@@ -498,24 +610,9 @@
     ],
     "motion": [
       {
-        "name": "gallery-frame",
-        "value": ".74s cubic-bezier(.2,.76,.2,1)",
-        "purpose": "Deslocamento e rotação dos quadros."
-      },
-      {
-        "name": "gallery-drag",
-        "value": ".32s ease-out",
-        "purpose": "Retorno da sala ao soltar o arraste."
-      },
-      {
         "name": "gallery-action",
         "value": ".3s",
         "purpose": "Mudança de cor e movimento da seta."
-      },
-      {
-        "name": "illustration",
-        "value": ".9s power3.out",
-        "purpose": "Entrada das ilustrações uma vez por seção."
       },
       {
         "name": "ink-ease",
@@ -526,13 +623,34 @@
         "name": "ink-trail",
         "value": "670ms",
         "purpose": "Dissipação da pincelada."
+      },
+      {
+        "name": "signature",
+        "value": ".7s cubic-bezier(.58,0,.2,1)",
+        "purpose": "Revelação do nome na página inicial."
+      },
+      {
+        "name": "pigment",
+        "value": ".38s cubic-bezier(.45, 0, .2, 1)",
+        "purpose": "Tinta sobre o link de projetos na abertura."
+      },
+      {
+        "name": "gallery-settle",
+        "value": "180ms",
+        "purpose": "Espera após a rolagem para alinhar a câmera com a obra mais próxima."
+      },
+      {
+        "name": "gallery-hit",
+        "value": ".24s",
+        "purpose": "Luz sobre a obra sob o ponteiro."
+      },
+      {
+        "name": "gallery-controls",
+        "value": ".2s",
+        "purpose": "Mudança de cor dos controles no corredor."
       }
     ],
     "breakpoints": [
-      {
-        "name": "gallery-tablet",
-        "value": "980px"
-      },
       {
         "name": "mobile-nav",
         "value": "900px"
@@ -540,6 +658,10 @@
       {
         "name": "case-stack",
         "value": "56rem"
+      },
+      {
+        "name": "gallery-controls",
+        "value": "835px"
       },
       {
         "name": "contact-stack",
@@ -550,32 +672,32 @@
         "value": "780px"
       },
       {
+        "name": "mobile-about",
+        "value": "780px"
+      },
+      {
         "name": "case-mobile",
         "value": "760px"
       },
       {
-        "name": "mobile-home",
+        "name": "mobile-role",
+        "value": "760px"
+      },
+      {
+        "name": "mobile-stack",
         "value": "720px"
       },
       {
-        "name": "gallery-mobile",
+        "name": "gallery-dialog",
         "value": "655px"
-      },
-      {
-        "name": "gallery-short-height",
-        "value": "640px"
-      },
-      {
-        "name": "entrance-short-height",
-        "value": "599px"
-      },
-      {
-        "name": "gallery-labels",
-        "value": "580px"
       },
       {
         "name": "contact-fields",
         "value": "560px"
+      },
+      {
+        "name": "gallery-short-height",
+        "value": "500px"
       },
       {
         "name": "stack-compact",
@@ -585,20 +707,12 @@
   },
   "components": [
     {
-      "name": "Ver projetos de dia",
+      "name": "Ver projetos",
       "kind": "button",
-      "description": "Abre a galeria na página de projetos.",
+      "description": "Na página inicial, a pincelada leva à galeria.",
       "refersTo": "projects",
-      "html": "<button class=\"ds-projects\">Ver projetos<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
-      "css": ".ds-projects{display:inline-flex;align-items:center;justify-content:center;gap:1.1rem;min-height:3.25rem;padding:.8rem 1.55rem;border:0;border-radius:.5rem;background:#84212a;color:#fff6e6;font:600 .94rem Montserrat,sans-serif;box-shadow:0 3px 8px #34130821;cursor:pointer}.ds-projects:hover{background:#67141b}.ds-projects:hover svg{transform:translate(2px,-2px)}@media(prefers-reduced-motion:no-preference){.ds-projects{transition:background-color .3s}.ds-projects svg{transition:transform .3s}}.ds-projects:focus-visible{outline:2px solid #892028;outline-offset:4px}.ds-projects:active{opacity:.82}"
-    },
-    {
-      "name": "Ver projetos à noite",
-      "kind": "button",
-      "description": "Abre a galeria na página de projetos.",
-      "refersTo": "projects-night",
-      "html": "<button class=\"ds-projects\">Ver projetos<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
-      "css": ".ds-projects{display:inline-flex;align-items:center;justify-content:center;gap:1.1rem;min-height:3.25rem;padding:.8rem 1.55rem;border:0;border-radius:.5rem;background:#972c33;color:#fff6e6;font:600 .94rem Montserrat,sans-serif;box-shadow:0 3px 8px #34130821;cursor:pointer}.ds-projects:hover{background:#67141b}.ds-projects:hover svg{transform:translate(2px,-2px)}@media(prefers-reduced-motion:no-preference){.ds-projects{transition:background-color .3s}.ds-projects svg{transition:transform .3s}}.ds-projects:focus-visible{outline:2px solid #ffc28c;outline-offset:4px}.ds-projects:active{opacity:.82}"
+      "html": "<button class=\"ds-projects\">Ver projetos<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
+      "css": ".ds-projects{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:3.12em;width:13.1em;max-width:100%;font:700 1rem Montserrat,Arial,sans-serif;letter-spacing:-.035em;color:var(--ink,#090909);border:0;background:transparent;cursor:pointer}.ds-projects:before{content:'';position:absolute;inset:-20% -2%;z-index:-1;background:var(--ivory,#faf2e7);mask:var(--brush,url('/nanquim/pincel.webp')) center/100% 100% no-repeat}.ds-projects:is(:hover,:focus-visible){color:var(--ivory,#faf2e7)}.ds-projects:is(:hover,:focus-visible):before{background:var(--seal-ink,#a23823)}@media(prefers-reduced-motion:no-preference){.ds-projects:is(:hover,:focus-visible) svg{transform:translate(12%,-12%)}}.ds-projects:focus-visible{outline:2px solid #faf2e7;outline-offset:4px}.ds-projects:active{opacity:.82}"
     },
     {
       "name": "Iluminação",
@@ -609,44 +723,52 @@
       "css": ".ds-lamp{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#f9f1e4;color:#2c1c13;cursor:pointer}.ds-lamp:hover{background:#e9e0d3}.ds-lamp:focus-visible{outline:2px solid #892028;outline-offset:4px}.ds-lamp:active{opacity:.82}"
     },
     {
-      "name": "Obra central",
+      "name": "Quadro na parede",
       "kind": "card",
-      "description": "O título aparece acima da legenda. A obra central abre o estudo de caso.",
+      "description": "Uma moldura fixa reúne a obra e a placa de identificação.",
       "refersTo": "project-card",
-      "html": "<button class=\"ds-frame\"><strong>Cashmed</strong><span>Finanças para a saúde</span><span class=\"ds-view\">Ver projeto <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></span></button>",
-      "css": ".ds-frame{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:min(100%,18rem);aspect-ratio:.747;padding:1.5rem .8rem;border:0;border-radius:16px;background:linear-gradient(transparent 38%,#150903db 68%,#190d08fa 98%),#271a12 url('/galeria/medicina.webp') center top/cover;color:#fff6e3;box-shadow:inset 0 0 0 1.5px #ffe3b7ce,inset 0 0 0 4px #57351655,0 20px 42px #1c0e0469,0 4px 8px #12060142;cursor:pointer;font:500 .86rem Montserrat,sans-serif}.ds-frame strong{font:500 1.65rem/1.08 Baskervville,Georgia,serif;letter-spacing:-.03em}.ds-frame strong+span{color:#ffdfad}.ds-frame strong+span:before{content:'';display:block;width:2rem;height:1px;background:#fad198;margin:.64rem auto .54rem}.ds-view{display:inline-flex;align-items:center;gap:.68rem;height:42px;padding:0 1.1rem;border:1px solid #ffedc9a8;border-radius:.46rem;margin-top:1.05rem}.ds-frame:hover .ds-view{background:#fff1da;color:#29180f}.ds-frame:focus-visible{outline:3px solid #fff1b8;outline-offset:-7px}.ds-frame:active .ds-view{background:#fff1da;color:#29180f}"
+      "html": "<div class=\"ds-wall\"><button class=\"ds-frame\"><span class=\"ds-art\"></span><span class=\"ds-plaque\">Cashmed</span></button></div>",
+      "css": ".ds-wall{display:grid;place-items:center;background:#d3bfa6 url('/galeria/parede.webp') center/cover;padding:1rem 1rem 4rem}.ds-frame{position:relative;width:min(100%,16rem);aspect-ratio:46/59;padding:21px;background:conic-gradient(from 42deg,#7e4212,#e9bf72,#865022,#f2cc80,#61320c,#f3ce79,#7e4212);border:3px solid #633a19;box-shadow:inset 0 0 0 3px #e4ad55, inset 0 0 0 6px #78411a, inset 0 0 0 7px #ffd999, inset 0 0 0 14px #31190566, inset 0 0 0 16px #ffdd9d, inset 0 0 0 20px #572e14, 2px 4px 0 #52280d, 4px 8px 6px #17060170, 5px 19px 26px #24110066;cursor:pointer}.ds-art{display:block;height:100%;background:#251706 url('/galeria/medicina.webp') center/cover;box-shadow:inset 3px 4px 12px #090500ad}.ds-plaque{position:absolute;left:50%;top:calc(100% + 13px);translate:-50%;min-width:11rem;padding:3px 14px;color:#29190e;font:600 18px/1.2 Baskervville,Georgia,serif;background:linear-gradient(115deg,#af7630,#ffe5ad,#be8b43);border:1px solid #66411a;box-shadow:1px 2px 3px #190a0366}.ds-frame:hover .ds-art{box-shadow:inset 3px 4px 12px #090500ad,inset 0 0 0 20rem #fff0ca16}.ds-frame:focus-visible{outline:2px solid #892028;outline-offset:4px}.ds-frame:active{opacity:.82}"
+    },
+    {
+      "name": "Ver projeto",
+      "kind": "button",
+      "description": "Abre o estudo de caso da obra em foco no corredor.",
+      "refersTo": "gallery-visit",
+      "html": "<button class=\"ds-visit\">Ver projeto<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
+      "css": ".ds-visit{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:44px;padding:0 1.2rem;border:1px solid #ffe6bba6;border-radius:4rem;cursor:pointer;font:550 .91rem Montserrat,sans-serif;color:#291807;background:#fff2d9}.ds-visit:hover{background:#ffdda0}.ds-visit:focus-visible{outline:2px solid #fff7d6;outline-offset:4px}.ds-visit:active{opacity:.82}"
     },
     {
       "name": "Índice",
       "kind": "button",
-      "description": "Abre a lista de projetos.",
+      "description": "Abre a lista de projetos para escolher uma obra.",
       "refersTo": "gallery-index",
-      "html": "<button class=\"ds-index\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/></svg>Índice</button>",
-      "css": ".ds-index{display:inline-flex;align-items:center;gap:.62rem;height:3.6rem;padding:0 1.35rem;border:0;border-radius:3rem;background:#f9f1e4 url('/galeria/papel.webp') center/630px;background-blend-mode:multiply;color:#2c1c13;box-shadow:0 6px 20px #2714063d,inset 0 0 0 1px #7c572f50;cursor:pointer;font:550 .9rem Montserrat,sans-serif}.ds-index:hover{background:#84212a;color:#fff7ed}.ds-index:focus-visible{outline:2px solid #892028;outline-offset:4px}.ds-index:active{opacity:.82}"
+      "html": "<div class=\"ds-floor\"><button class=\"ds-index\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/></svg>Índice</button></div>",
+      "css": ".ds-floor{padding:1.2rem;background:linear-gradient(#1409038c,#100702ed),#241100 url('/galeria/piso.webp') center/cover}.ds-index{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:44px;padding:0 1.2rem;border:1px solid #ffe6bba6;border-radius:4rem;cursor:pointer;font:550 .91rem Montserrat,sans-serif;background:#210f0657;color:#fff6e6}.ds-index:hover{background:#fff2d9;color:#291807}.ds-index:focus-visible{outline:2px solid #fff7d6;outline-offset:4px}.ds-index:active{opacity:.82}"
+    },
+    {
+      "name": "Ver projeto de dia",
+      "kind": "button",
+      "description": "Abre o estudo de caso pelo diálogo de ampliação.",
+      "refersTo": "gallery-action",
+      "html": "<button class=\"ds-action\">Ver projeto<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
+      "css": ".ds-action{display:inline-flex;align-items:center;justify-content:center;gap:1.1rem;min-height:3.25rem;padding:.8rem 1.55rem;border:0;border-radius:.5rem;background:#84212a;color:#fff6e6;font:600 .94rem Montserrat,sans-serif;box-shadow:0 3px 8px #34130821;cursor:pointer}.ds-action:hover{background:#67141b}.ds-action:hover svg{transform:translate(2px,-2px)}@media(prefers-reduced-motion:no-preference){.ds-action{transition:background-color .3s}.ds-action svg{transition:transform .3s}}.ds-action:focus-visible{outline:2px solid #892028;outline-offset:4px}.ds-action:active{opacity:.82}"
+    },
+    {
+      "name": "Ver projeto à noite",
+      "kind": "button",
+      "description": "Abre o estudo de caso pelo diálogo de ampliação.",
+      "refersTo": "gallery-action-night",
+      "html": "<button class=\"ds-action\">Ver projeto<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
+      "css": ".ds-action{display:inline-flex;align-items:center;justify-content:center;gap:1.1rem;min-height:3.25rem;padding:.8rem 1.55rem;border:0;border-radius:.5rem;background:#972c33;color:#fff6e6;font:600 .94rem Montserrat,sans-serif;box-shadow:0 3px 8px #34130821;cursor:pointer}.ds-action:hover{background:#67141b}.ds-action:hover svg{transform:translate(2px,-2px)}@media(prefers-reduced-motion:no-preference){.ds-action{transition:background-color .3s}.ds-action svg{transition:transform .3s}}.ds-action:focus-visible{outline:2px solid #ffc28c;outline-offset:4px}.ds-action:active{opacity:.82}"
     },
     {
       "name": "Início em nanquim",
       "kind": "nav",
-      "description": "Indica a página ativa na navegação em nanquim.",
+      "description": "Indica a página inicial na navegação sobre o rio.",
       "refersTo": "nav-link",
       "html": "<a class=\"ds-nav-link\" href=\"/\" aria-current=\"page\">Início</a>",
       "css": ".ds-nav-link{position:relative;display:inline-block;padding:.7rem 0;background:var(--ink,#090909);color:var(--ivory,#faf2e7);font:500 1rem Montserrat,sans-serif;text-decoration:none}.ds-nav-link:after{content:'';position:absolute;inset:auto -.2em -.05em;height:.32em;background:url('/nanquim/pincel.webp') center/100% 100%}.ds-nav-link:hover:after{transform:scaleX(1)}.ds-nav-link:focus-visible{outline:2px solid #faf2e7;outline-offset:4px}.ds-nav-link:active{opacity:.82}"
-    },
-    {
-      "name": "Contato em nanquim",
-      "kind": "button",
-      "description": "Abre a página de contato.",
-      "refersTo": "nav-contact",
-      "html": "<button class=\"ds-nav-contact\">Contato<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
-      "css": ".ds-nav-contact{display:inline-flex;align-items:center;gap:.4em;font:500 1rem Montserrat,sans-serif;border:1.5px solid;border-radius:2em;padding:.33em 1em;color:var(--ivory,#faf2e7);background:var(--ink,#090909);cursor:pointer}.ds-nav-contact:hover{color:#090909;background:#faf2e7}.ds-nav-contact:focus-visible{outline:2px solid #faf2e7;outline-offset:4px}.ds-nav-contact:active{opacity:.82}"
-    },
-    {
-      "name": "Filtro do blog",
-      "kind": "chip",
-      "description": "Identifica o filtro de artigos.",
-      "refersTo": "archive-chip",
-      "html": "<span class=\"ds-filter\">IA</span>",
-      "css": ".ds-filter{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;background:var(--ivory,#faf2e7);color:var(--ink,#090909);padding:.55rem .8rem;font:.75rem Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.09em}.ds-filter:hover,.ds-filter:active{color:#090909}.ds-filter:focus-visible{outline:2px solid #faf2e7;outline-offset:4px}"
     },
     {
       "name": "Campo de contato",
@@ -666,29 +788,33 @@
     }
   ],
   "narrative": {
-    "northStar": "Da biblioteca à galeria",
-    "overview": "Uma gravura de biblioteca ocupa a abertura da página inicial. Ao rolar, o visitante atravessa o arco da gravura e chega à sala de arte. A peça central apresenta um projeto. O estudo de caso mostra a interface e conta como a equipe desenvolveu o produto.\n\nA página inicial, a página de projetos e os estudos de caso compartilham o papel texturizado e a iluminação escolhida pelo visitante. O blog, o currículo e o contato preservam o nanquim sobre preto. A marca Maia e a navegação ligam as duas partes do portfólio em português e inglês.",
+    "northStar": "O rio em nanquim e a galeria de projetos",
+    "overview": "A lua ilumina uma árvore na serra. O espaço livre no céu recebe o nome João Maia, a especialidade e o acesso aos projetos. Abaixo, o rio surge entre as montanhas.\n\nA câmera parte da árvore iluminada pela lua e acompanha o rio em tela cheia. Entre as competências e as tecnologias, o texto sai da tela para a passagem por baixo da ponte de madeira. Ao sair, a câmera faz a curva e se aproxima da varanda iluminada. Os links do rodapé aparecem sobre os reflexos na água.\n\n“Ver projetos” abre o corredor da galeria em outra página. Os quadros ficam nas paredes, aos pares. Ao rolar, o visitante avança pelo corredor e a câmera se volta para cada obra. A escolha entre dia e noite vale para a galeria e os estudos de caso. A página inicial, o blog, o currículo e o contato mantêm o nanquim sobre preto.",
     "keyCharacteristics": [
       "Nome, especialidades e acesso aos projetos juntos na primeira tela.",
-      "Luz de janela sobre pergaminho durante o dia e focos quentes sobre bronze à noite.",
-      "Uma obra de frente, com até duas peças em perspectiva de cada lado.",
-      "Letras em marfim e pinceladas de cerdas secas nas páginas em nanquim."
+      "Margens contínuas, reflexos discretos e pinceladas de cerdas secas na descida do rio.",
+      "Quadros em molduras douradas com placas de identificação nas duas paredes do corredor.",
+      "Luz natural sobre o piso de madeira durante o dia e focos quentes nas obras à noite."
     ],
     "rules": [],
     "dos": [
-      "Mantenha o acesso aos projetos e o foco do teclado visíveis nas duas iluminações.",
-      "Preserve a posição da obra ao voltar do estudo de caso.",
-      "Use as três marcas de tracos.png para preservar a textura e a direção das cerdas nas páginas em nanquim."
+      "Mantenha o nome em uma linha e deixe a especialidade se ajustar ao espaço disponível.",
+      "Use as três marcas de tracos.png para preservar a textura e a direção das cerdas.",
+      "Mantenha o acesso aos projetos e o foco do teclado visíveis com movimento reduzido.",
+      "Mantenha as obras fixas nas paredes. Use a rolagem para deslocar a câmera pelo corredor.",
+      "Preserve a posição da obra ao voltar do estudo de caso."
     ],
     "donts": [
+      "Evite peixes, linhas sobre as montanhas e mudanças bruscas entre margens.",
+      "Evite sobrepor o rastro à edição de texto ou à pintura do link de projetos.",
+      "Evite cobrir a casa com a navegação do rodapé.",
       "Evite recortar capturas de interface na ampliação e no estudo de caso.",
-      "Evite sobrepor o rastro de tinta às obras ou aos campos editáveis.",
-      "Evite animar a entrada na sala, a troca de quadros e as pinceladas com movimento reduzido."
+      "Evite bloquear o acesso ao rodapé depois da última obra."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "50cbf1648d67d41a128c407932b47c60d61eae734949178fb449cc9e79289c57"
+    "digest": "e4dbacf5d5fabb660b41f91501856e5d7749bf37f463133790254e718fdfde2c"
   }
 }

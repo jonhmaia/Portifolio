@@ -1,4 +1,4 @@
-/* A reading room on the home, portfolio and case study routes. */
+/* A reading room on the project gallery and case study routes. */
 html:has(.gallery-lamp) {
   --page: #f9f1e4;
   --type: #2c1c13;

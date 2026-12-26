@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type PointerEvent } from 'react'
 import Image from 'next/image'
-import { ArrowLeft, ArrowRight, ArrowUpRight, List, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, List, Maximize2, X } from 'lucide-react'
 import { Link } from '@/navigation'
 import { ProjectCard, projectHref, type GalleryWork } from './project-card'
+import { useGalleryCamera } from './use-gallery-camera'
 import styles from './gallery.module.css'
 
 interface Props {
@@ -14,33 +15,28 @@ interface Props {
   children: ReactNode
 }
 
-function position(index: number, active: number, size: number) {
-  const half = Math.floor(size / 2)
-  return (index - active + half + size) % size - half
-}
-
 export function ProjectGrid({ works, en, failed, children }: Props) {
-  const [positionIndex, setCurrent] = useState(0)
+  const { walk, world, current, navigate } = useGalleryCamera(works)
   const [view, setView] = useState<'art' | 'screen' | 'index'>('art')
   const stage = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const gesture = useRef({ id: -1, start: 0, top: 0, delta: 0, moved: false })
   const count = works.length
-  const current = positionIndex < count ? positionIndex : 0
   const active = works[current]
+  const bays = Math.ceil(count / 2)
   const pad = (n: number) => String(n).padStart(2, '0')
   const open = (mode: typeof view) => {
     setView(mode)
     dialog.current?.showModal()
   }
   const step = (n: number) => {
-    if (count > 1) setCurrent(i => (i + n + count) % count)
+    navigate.current(n, true)
   }
 
   useEffect(() => {
     const track = stage.current
-    if (!track || count < 2) return
-    const move = (direction: number) => setCurrent(i => (i + direction + count) % count)
+    if (!track || !count) return
+    const move = (direction: number) => navigate.current(direction, true)
     const key = (e: KeyboardEvent) => {
       if (dialog.current?.open || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return
       const bounds = track.getBoundingClientRect()
@@ -67,22 +63,11 @@ export function ProjectGrid({ works, en, failed, children }: Props) {
       window.removeEventListener('keydown', key)
       track.removeEventListener('wheel', wheel)
     }
-  }, [count])
-
-  useEffect(() => {
-    try {
-      const selected = sessionStorage.getItem('maia:art')
-      const index = works.findIndex(work => work.slug === selected)
-      if (index >= 0) {
-        const frame = requestAnimationFrame(() => setCurrent(index))
-        return () => cancelAnimationFrame(frame)
-      }
-    } catch { /* Private browsing may block storage. */ }
-  }, [works])
+  }, [count, navigate])
 
   function drag(e: PointerEvent<HTMLDivElement>) {
     const g = gesture.current
-    if (!e.buttons || e.pointerId !== g.id || count < 2) return
+    if (!e.buttons || e.pointerId !== g.id || !count) return
     const distance = e.clientX - g.start
     if (!g.moved) {
       if (Math.abs(distance) < 8 || Math.abs(distance) < Math.abs(e.clientY - g.top)) return
@@ -91,7 +76,6 @@ export function ProjectGrid({ works, en, failed, children }: Props) {
       e.currentTarget.dataset.drag = 'true'
     }
     g.delta = distance
-    e.currentTarget.style.setProperty('--drag', Math.min(80, Math.max(-80, distance * .45)) + 'px')
   }
 
   function release(e: PointerEvent<HTMLDivElement>) {
@@ -100,36 +84,18 @@ export function ProjectGrid({ works, en, failed, children }: Props) {
     if (e.type !== 'pointercancel' && Math.abs(g.delta) > 38) step(-Math.sign(g.delta))
     g.id = -1
     delete e.currentTarget.dataset.drag
-    e.currentTarget.style.removeProperty('--drag')
   }
 
-  const controls = count > 1 && (
-    <div className={styles.controls}>
-      <button type="button" onClick={() => step(-1)} aria-label={en ? 'Previous project' : 'Projeto anterior'}>
-        <ArrowLeft size={20} aria-hidden />
-      </button>
-      <span className={styles.counter} aria-live="polite" aria-atomic>
-        <strong>{pad(current + 1)}</strong> / {pad(count)}
-        <span className="sr-only">{active.title}</span>
-      </span>
-      <button type="button" onClick={() => step(1)} aria-label={en ? 'Next project' : 'Próximo projeto'}>
-        <ArrowRight size={20} aria-hidden />
-      </button>
-    </div>
-  )
-
   return (
-    <section className={styles.hall} data-exhibit="" id="galeria" aria-label={en ? 'Project gallery' : 'Galeria de projetos'}
-      onClick={event => {
-        if (active && (event.target as Element).closest('a[data-study]')) {
-          try { sessionStorage.setItem('maia:art', active.slug) } catch { /* Optional. */ }
-        }
-      }}>
-      <div className={styles.room} data-room="" aria-hidden />
-      <div className={styles.mast} data-gallery-label="">{children}</div>
-      {active ? <>
-        <div data-works="" className={styles.collection}>
-          <div className={styles.stage} ref={stage} tabIndex={-1}
+    <div ref={walk} id="galeria" className={styles.walk} style={{ '--steps': count } as CSSProperties}>
+      <section className={styles.hall} data-exhibit="" aria-label={en ? 'Project gallery' : 'Galeria de projetos'}
+        onClick={event => {
+          if (active && (event.target as Element).closest('a[data-study]')) {
+            try { sessionStorage.setItem('maia:art', active.slug) } catch { /* Optional. */ }
+          }
+        }}>
+        {count ? <>
+          <div data-room="" data-works="" className={styles.stage} ref={stage} tabIndex={-1}
             onPointerDown={e => {
               if (!e.isPrimary || e.button !== 0) return
               gesture.current = { id:e.pointerId, start:e.clientX, top:e.clientY, delta:0, moved:false }
@@ -141,66 +107,112 @@ export function ProjectGrid({ works, en, failed, children }: Props) {
                 e.stopPropagation()
               }
             }}>
-            {works.map((work, i) => {
-              const offset = position(i, current, count)
-              return Math.abs(offset) <= 3 && (
-                <ProjectCard key={work.slug} work={work} offset={offset} en={en}
-                  select={() => setCurrent(i)} expand={() => open('art')} />
-              )
-            })}
-          </div>
-        </div>
-        <div className={styles.rail} data-gallery-label="">
-          <div>{controls}</div>
-          <button className={styles.indexButton} onClick={() => open('index')}>
-            <List size={18} aria-hidden />{en ? 'Index' : 'Índice'}
-          </button>
-        </div>
-        <dialog ref={dialog} className={styles.dialog} aria-labelledby="work-title"
-          onClick={e => { if (e.target === e.currentTarget) dialog.current?.close() }}>
-          <div className={styles.inner}>
-            <button type="button" className={styles.close} aria-label={en ? 'Close' : 'Fechar'} onClick={() => dialog.current?.close()}>
-              <X size={21} aria-hidden />
-            </button>
-            {view === 'index' ? (
-              <>
-                <h2 id="work-title">{en ? 'Project index' : 'Índice de projetos'}</h2>
-                <ol className={styles.indexList}>
-                  {works.map((work, i) => (
-                    <li key={work.slug}>
-                      <button aria-current={i === current} onClick={() => { setCurrent(i); dialog.current?.close() }}>
-                        <span>{pad(i+1)}</span>
-                        <Image src={work.artwork} width={42} height={50} alt="" unoptimized />
-                        {work.title} <ArrowRight size={16} aria-hidden />
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-              </>
-            ) : (
-              <>
-                <h2 id="work-title">{active.label}</h2>
-                <Image className={styles.preview} alt={active.title} width={1200} height={800} unoptimized
-                  src={view === 'screen' && active.screenshot ? active.screenshot : active.artwork} />
-                <div className={styles.options}>
-                  {active.screenshot && <button onClick={() => setView(view === 'art' ? 'screen' : 'art')}>
-                    {view === 'art' ? (en ? 'Show interface' : 'Ver interface') : (en ? 'Show artwork' : 'Ver obra')}
-                  </button>}
-                  <Link data-study="" className="gallery-action" href={projectHref(active)}>
-                    {en ? 'View project' : 'Ver projeto'} <ArrowUpRight size={17} aria-hidden />
-                  </Link>
+            <div className={styles.world} ref={world}>
+              {Array.from({ length: bays + 1 }, (_, row) => (
+                <div key={row} className={styles.bay} style={{ '--row': row - 1 } as CSSProperties}>
+                  <div className={styles.ceiling} aria-hidden />
+                  <div className={styles.floor} aria-hidden />
+                  {[-1, 1].map((side, column) => {
+                    const index = (row - 1) * 2 + column
+                    const work = works[index]
+                    return (
+                      <div key={side} className={styles.wall} style={{ '--side': side } as CSSProperties}>
+                        {work && <ProjectCard work={work} index={index} current={current} en={en}
+                          select={() => navigate.current(index, false)} />}
+                      </div>
+                    )
+                  })}
                 </div>
-              </>
-            )}
+              ))}
+              <div className={styles.exit} aria-hidden style={{ '--rows': bays } as CSSProperties} />
+            </div>
           </div>
-        </dialog>
-      </> : (
-        <div className={styles.empty} data-empty="">
-          {failed ? <><p>{en ? 'Could not load projects.' : 'Não foi possível carregar os projetos.'}</p>
-            <button onClick={() => location.reload()}>{en ? 'Try again' : 'Tentar novamente'}</button></>
-            : <p>{en ? 'The next exhibition is in preparation.' : 'A próxima exposição está em preparação.'}</p>}
-        </div>
-      )}
-    </section>
+          <div className={styles.rail} data-gallery-label="">
+            <div className={styles.info} aria-live="polite" aria-atomic>
+              <div className={active ? 'sr-only' : undefined}>{children}</div>
+              {active ? (
+                <div key={active.slug} className={styles.details}>
+                  <h2>{active.label}</h2>
+                  <p>{active.caption}</p>
+                  <div className={styles.actions}>
+                    <Link data-study="" className={styles.visit} href={projectHref(active)}>
+                      {en ? 'View project' : 'Ver projeto'} <ArrowUpRight size={18} aria-hidden />
+                    </Link>
+                    <button className={styles.expand} onClick={() => open('art')}
+                      aria-label={en ? 'Enlarge artwork' : 'Ampliar obra'}>
+                      <Maximize2 size={17} aria-hidden />
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button type="button" className={styles.cue} onClick={() => step(1)}>
+                  <ChevronDown size={18} aria-hidden />
+                  {en ? 'Scroll to explore' : 'Role para explorar'}
+                </button>
+              )}
+            </div>
+            <div className={styles.controls}>
+              <button type="button" onClick={() => step(-1)} aria-label={en ? 'Previous project' : 'Projeto anterior'} disabled={!active}>
+                <ArrowLeft size={20} aria-hidden />
+              </button>
+              <span className={styles.counter} aria-live="polite">
+                {active && <><strong>{pad(current + 1)}</strong> / </>}{pad(count)}
+                {!active && (en ? ' projects' : ' projetos')}
+              </span>
+              <button type="button" onClick={() => step(1)} aria-label={en ? 'Next project' : 'Próximo projeto'} disabled={current === count - 1}>
+                <ArrowRight size={20} aria-hidden />
+              </button>
+            </div>
+            <button className={styles.indexButton} onClick={() => open('index')}>
+              <List size={18} aria-hidden />{en ? 'Index' : 'Índice'}
+            </button>
+          </div>
+          <dialog ref={dialog} className={styles.dialog} aria-labelledby="work-title"
+            onClick={e => { if (e.target === e.currentTarget) dialog.current?.close() }}>
+            <div className={styles.inner}>
+              <button type="button" className={styles.close} aria-label={en ? 'Close' : 'Fechar'} onClick={() => dialog.current?.close()}>
+                <X size={21} aria-hidden />
+              </button>
+              {view === 'index' ? (
+                <>
+                  <h2 id="work-title">{en ? 'Project index' : 'Índice de projetos'}</h2>
+                  <ol className={styles.indexList}>
+                    {works.map((work, i) => (
+                      <li key={work.slug}>
+                        <button aria-current={i === current} onClick={() => { dialog.current?.close(); navigate.current(i, false) }}>
+                          <span>{pad(i+1)}</span>
+                          <Image src={work.artwork} width={42} height={50} alt="" unoptimized />
+                          {work.title} <ArrowRight size={16} aria-hidden />
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              ) : active && (
+                <>
+                  <h2 id="work-title">{active.label}</h2>
+                  <Image className={styles.preview} alt={active.title} width={1200} height={800} unoptimized
+                    src={view === 'screen' && active.screenshot ? active.screenshot : active.artwork} />
+                  <div className={styles.options}>
+                    {active.screenshot && <button onClick={() => setView(view === 'art' ? 'screen' : 'art')}>
+                      {view === 'art' ? (en ? 'Show interface' : 'Ver interface') : (en ? 'Show artwork' : 'Ver obra')}
+                    </button>}
+                    <Link data-study="" className="gallery-action" href={projectHref(active)}>
+                      {en ? 'View project' : 'Ver projeto'} <ArrowUpRight size={17} aria-hidden />
+                    </Link>
+                  </div>
+                </>
+              )}
+            </div>
+          </dialog>
+        </> : (
+          <div className={styles.empty} data-empty="">
+            {failed ? <><p>{en ? 'Could not load projects.' : 'Não foi possível carregar os projetos.'}</p>
+              <button onClick={() => location.reload()}>{en ? 'Try again' : 'Tentar novamente'}</button></>
+              : <p>{en ? 'The next exhibition is in preparation.' : 'A próxima exposição está em preparação.'}</p>}
+          </div>
+        )}
+      </section>
+    </div>
   )
 }

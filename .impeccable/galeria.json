@@ -49,6 +49,21 @@
       "origin": "image_gen",
       "prompt": "A single square scan of faint warm ivory antique cotton rag book paper. Large-scale seamless even flat light from above, feels like the empty page of a luxury rare book, fine softly mottled subtle cloudy tooth texture with a few minuscule darker fibers, gentle warm variation. Very light pale creamy white overall, not brown, minimal wear. Uninterrupted paper surface fills frame, edges just like middle. Pure material texture only. No vignette, no shadow, no borders, no folds, no foxing or large stains, no drawings or text.",
       "usage": "papel"
+    },
+    "public/galeria/parede.webp": {
+      "origin": "image_gen",
+      "prompt": "Create a single 1:1 full-bleed square orthographic photograph of ONE BAY of a magnificent royal neoclassical fine arts museum WALL as an architectural texture asset. Camera exactly perpendicular to the wall, dead straight from directly in front, no depth perspective, NO floor, NO ceiling, NO sky, no corners of room. Entire image is wall. French Louvre palace gallery luminous soft pale ivory stucco wall with antique pale limestone fluted pilasters with ornate Corinthian capitals occupying only 10 percent at each extreme left and right edge, narrow gilded details, carved ivory egg and dart frieze and layered projecting upper cornice against very top edge. Low elegant paneled limestone plinth wainscot on lower 16%, dark baseboard just along very bottom edge. The central field (middle 76% width and middle 68% height) must be COMPLETELY EMPTY with creamy warm finely mottled antique ivory plaster, to later place a separate framed art painting onto the wall. Faint sunlight from the top left, soft diffuse museum lighting, subtle ambient occlusion, luminous realistic European craftsmanship, restrained golden accents on trim. High-end hyperreal architectural photography with fine surface texture, tactile, elegant, NOT cartoon. No frames, no pictures, no paintings, no mural, no windows, no text, no people, no furniture, no floor, no shadow cast from other objects. Left and right edges match so this repeats side by side seamlessly.",
+      "usage": "parede"
+    },
+    "public/galeria/teto.webp": {
+      "origin": "image_gen",
+      "prompt": "A square 1:1 seamless repeatable texture for a 3D environment. Look precisely straight up, flat orthographic close photograph, at a single ornate SQUARE ceiling coffer from a prestigious French neoclassical Louvre palace gallery. The whole image is one large recessed square ceiling panel with a restrained highly detailed carved acanthus leaf flower rosette in the center. A few fine antique gold molding trims, carved beads, pale warm ivory stucco and cream limestone. Strong realistic depth ambient occlusion underneath the decorative moldings. All four sides match, symmetric square perimeter, all edges run parallel to the image edges, filled edge to edge. Soft diffuse ambient light. High-end photorealistic architecture, no perspective or tilt, material tile. French classical, not modern. Absolutely no walls, no text, no chandelier, no people. The pattern must tile seamlessly like a grid of ceiling coffers.",
+      "usage": "teto"
+    },
+    "public/galeria/piso.webp": {
+      "origin": "image_gen",
+      "prompt": "A square 1:1 seamless tileable material texture for a high-end 3D environment. A perfectly overhead view of a beautifully aged dark golden smoked walnut and honey oak fine herringbone parquet floor of an opulent French museum. Exactly parallel orthographic photograph pointing straight down at the floor. No perspective. Hand laid contrasting medium-dark brown tones, rich wood grain visible, elegant subtle imperfections and faint satin sheen. Finely detailed with many planks of real wood, 5 full V chevron rows horizontally in this tile. The floor fills the entire image from edge to edge. No vignetting, NO visible reflections, NO light spots or sunlight, no cast shadows or objects only neutral diffuse uniform lighting as a realistic 3D texture map. No text, no borders. Pattern matches at all edges for seamless repeat.",
+      "usage": "piso"
     }
   }
 }
