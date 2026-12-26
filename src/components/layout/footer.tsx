@@ -8,7 +8,9 @@ import { Link, usePathname } from '@/navigation'
 import styles from './footer.module.css'
 
 export function Footer() {
-  const gallery = isGalleryPath(usePathname())
+  const pathname = usePathname()
+  const gallery = isGalleryPath(pathname)
+  const onRiver = pathname === '/'
   const locale = useLocale()
   const isEnglish = locale === 'en'
   const year = new Date().getFullYear()
@@ -44,11 +46,11 @@ export function Footer() {
       }
 
   return (
-    <footer className={gallery ? `${styles.footer} gallery-foot` : styles.footer}>
+    <footer className={onRiver ? `${styles.footer} ${styles.river}` : gallery ? `${styles.footer} gallery-foot` : styles.footer}>
       <div className={styles.inner}>
         <div className={styles.top}>
           <div className={styles.statement}>
-            {!gallery && <p className={styles.label}>{copy.label}</p>}
+            {!onRiver && !gallery && <p className={styles.label}>{copy.label}</p>}
             <h2>{copy.intro}</h2>
             <a href="#top" className={styles.wordmark} aria-label={copy.top}>
               <BrandLogo className={styles.wordmarkLogo} />
@@ -57,7 +59,7 @@ export function Footer() {
 
           <div className={styles.columns}>
             <nav className={styles.column} aria-label={copy.navigation}>
-              <p className={styles.label}>{!gallery && '01 / '}{copy.navigation}</p>
+              <p className={styles.label}>{!onRiver && !gallery && '01 / '}{copy.navigation}</p>
               <Link href="/">{copy.home}</Link>
               <Link href="/projetos">{copy.projects}</Link>
               <Link href="/blog">{copy.blog}</Link>
@@ -66,7 +68,7 @@ export function Footer() {
             </nav>
 
             <div className={styles.column}>
-              <p className={styles.label}>{!gallery && '02 / '}{copy.social}</p>
+              <p className={styles.label}>{!onRiver && !gallery && '02 / '}{copy.social}</p>
               <a href="https://github.com/jonhmaia" target="_blank" rel="noreferrer">GitHub <ArrowUpRight aria-hidden="true" /></a>
               <a href="https://www.linkedin.com/in/joaomarcosmaia" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight aria-hidden="true" /></a>
               <a href="mailto:contato@maiainteligencia.com">E-mail <ArrowUpRight aria-hidden="true" /></a>

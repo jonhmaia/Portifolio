@@ -1,9 +1,10 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { getCachedHomepageData, getCachedSkills } from '@/lib/supabase/cached'
 import { ImmersiveHero } from '@/components/home/immersive-hero'
-import { GalleryHall } from '@/components/portfolio/projects-archive'
+import { RiverJourney } from '@/components/home/river-journey'
 import { fallbackSkills, type HomeSkill } from '@/components/home/skills'
 import { HomeExperience } from '@/components/home/home-experience'
+import styles from '@/components/blog/editorial.module.css'
 
 interface HomeProps {
   params: Promise<{ locale: string }>
@@ -45,23 +46,23 @@ export default async function Home({ params }: HomeProps) {
   const skills = dbSkills.length ? dbSkills : fallbackSkills
 
   return (
-    <main className="museum-home">
+    <main className={styles.homePage}>
+      <RiverJourney />
       <ImmersiveHero locale={locale} name={name} role={role} tagline={t('hero.tagline')} location={location} />
-      <div id="galeria">
-        <GalleryHall locale={locale} embedded />
+      <div className={styles.shell}>
+        <HomeExperience
+          locale={locale}
+          name={name}
+          aboutTitle={aboutHeading}
+          introduction={introduction}
+          bioMarkdown={bio}
+          avatarUrl={avatarUrl}
+          email={email}
+          githubUrl={githubUrl}
+          linkedinUrl={linkedinUrl}
+          skills={skills}
+        />
       </div>
-      <HomeExperience
-        locale={locale}
-        name={name}
-        aboutTitle={aboutHeading}
-        introduction={introduction}
-        bioMarkdown={bio}
-        avatarUrl={avatarUrl}
-        email={email}
-        githubUrl={githubUrl}
-        linkedinUrl={linkedinUrl}
-        skills={skills}
-      />
     </main>
   )
 }

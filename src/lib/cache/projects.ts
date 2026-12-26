@@ -8,8 +8,6 @@ export function projectSlugCacheTag(slug: string) {
 
 export function revalidateProjectContent(slug?: string | null) {
   revalidateTag(PROJECTS_CACHE_TAG, 'max')
-  revalidatePath('/')
-  revalidatePath('/en')
   revalidatePath('/projetos')
   revalidatePath('/en/projects')
 

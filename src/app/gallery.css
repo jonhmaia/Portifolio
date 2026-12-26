@@ -122,5 +122,3 @@ footer.gallery-foot a:hover { color: var(--ruby); }
 }
 
 html:has(.gallery-lamp) .jm-nav::after { height: 1px; bottom: -1px; mask: none; background: var(--ruby); }
-
-.museum-home > #galeria { scroll-margin-top: calc(-1 * var(--nav-height)); }

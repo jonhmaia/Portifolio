@@ -50,7 +50,9 @@ function toWork(entry: Entry, locale: string): GalleryWork {
   }
 }
 
-export async function GalleryHall({ locale, embedded = false }: { locale: string; embedded?: boolean }) {
+export async function ProjectsArchive({ params }: ProjectsArchiveProps) {
+  const { locale } = await params
+  setRequestLocale(locale)
   const en = locale === 'en'
   let works: GalleryWork[] = []
   let failed = false
@@ -64,16 +66,11 @@ export async function GalleryHall({ locale, embedded = false }: { locale: string
     console.error('Unable to load the gallery:', error)
     failed = true
   }
-  const Heading = embedded ? 'h2' : 'h1'
   return (
-    <ProjectGrid works={works} en={en} embedded={embedded} failed={failed}>
-      <Heading>{en ? 'Project gallery' : 'Galeria de projetos'}</Heading>
-    </ProjectGrid>
+    <main>
+      <ProjectGrid works={works} en={en} failed={failed}>
+        <h1>{en ? 'Project gallery' : 'Galeria de projetos'}</h1>
+      </ProjectGrid>
+    </main>
   )
-}
-
-export async function ProjectsArchive({ params }: ProjectsArchiveProps) {
-  const { locale } = await params
-  setRequestLocale(locale)
-  return <main><GalleryHall locale={locale} /></main>
 }

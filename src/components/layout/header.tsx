@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { isGalleryPath } from '@/lib/providers/theme-provider'
@@ -12,7 +12,7 @@ import { Link, usePathname } from '@/navigation'
 import { cn } from '@/lib/utils'
 import { useLocale, useTranslations } from 'next-intl'
 
-function HeaderContent() {
+export function Header() {
   const pathname = usePathname()
   const header = useRef<HTMLElement>(null)
   const [open, setOpen] = useState(false)
@@ -78,6 +78,7 @@ function HeaderContent() {
         </nav>
 
         <div className="jm-nav__actions">
+          {pathname === '/' && <div className="jm-nav__motion" id="river-controls" />}
           {gallery && (
             <button type="button" className="gallery-lamp"
               onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}>
@@ -170,13 +171,5 @@ function HeaderContent() {
         </div>
       </div>
     </header>
-  )
-}
-
-export function Header() {
-  return (
-    <Suspense fallback={<div className="jm-nav" aria-hidden="true" />}>
-      <HeaderContent />
-    </Suspense>
   )
 }

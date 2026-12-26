@@ -263,9 +263,6 @@
   .mast :is(h1,h2) { font-size: 2rem; }
 }
 
-:global(.museum-home) .hall {
-  mask-image: radial-gradient(ellipse at 50% 46%, black var(--aperture, 100%), transparent calc(var(--aperture, 100%) + 22%));
-}
 @media (max-width: 580px) {
   .frame:not([data-depth="0"]) .label { opacity: 0; }
 }

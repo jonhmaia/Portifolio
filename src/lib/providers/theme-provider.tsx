@@ -4,7 +4,7 @@ import { ThemeProvider as NextThemesProvider } from 'next-themes'
 import { usePathname } from '@/navigation'
 
 export function isGalleryPath(path: string) {
-  return path === '/' || /^\/(projetos|projects)(\/|$)/.test(path)
+  return /^\/(projetos|projects)(\/|$)/.test(path)
 }
 
 export function ThemeProvider({

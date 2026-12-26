@@ -10,7 +10,6 @@ import styles from './gallery.module.css'
 interface Props {
   works: GalleryWork[]
   en: boolean
-  embedded: boolean
   failed: boolean
   children: ReactNode
 }
@@ -20,7 +19,7 @@ function position(index: number, active: number, size: number) {
   return (index - active + half + size) % size - half
 }
 
-export function ProjectGrid({ works, en, embedded, failed, children }: Props) {
+export function ProjectGrid({ works, en, failed, children }: Props) {
   const [positionIndex, setCurrent] = useState(0)
   const [view, setView] = useState<'art' | 'screen' | 'index'>('art')
   const stage = useRef<HTMLDivElement>(null)
@@ -120,7 +119,7 @@ export function ProjectGrid({ works, en, embedded, failed, children }: Props) {
   )
 
   return (
-    <section className={styles.hall} data-exhibit="" id={embedded ? undefined : 'galeria'} aria-label={en ? 'Project gallery' : 'Galeria de projetos'}
+    <section className={styles.hall} data-exhibit="" id="galeria" aria-label={en ? 'Project gallery' : 'Galeria de projetos'}
       onClick={event => {
         if (active && (event.target as Element).closest('a[data-study]')) {
           try { sessionStorage.setItem('maia:art', active.slug) } catch { /* Optional. */ }
@@ -157,7 +156,6 @@ export function ProjectGrid({ works, en, embedded, failed, children }: Props) {
             <List size={18} aria-hidden />{en ? 'Index' : 'Índice'}
           </button>
         </div>
-        {embedded && <a href="#sobre" className={styles.next} data-gallery-label="">{en ? 'About me' : 'Sobre mim'}<ArrowRight size={15} aria-hidden /></a>}
         <dialog ref={dialog} className={styles.dialog} aria-labelledby="work-title"
           onClick={e => { if (e.target === e.currentTarget) dialog.current?.close() }}>
           <div className={styles.inner}>
