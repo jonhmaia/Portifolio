@@ -128,7 +128,7 @@ export function HomeExperience({
           headingId="capabilities"
           title={copy.expertiseLabel}
           introduction={copy.expertiseIntro}
-          image="/nanquim/oficio.webp"
+          image="/galeria/templo.webp"
         />
         <div className={styles.services}>
           {copy.services.map(([title, description, tags]) => (
@@ -148,14 +148,14 @@ export function HomeExperience({
           headingId="stack-title"
           title={copy.stackLabel}
           introduction={copy.stackIntro}
-          image="/nanquim/ferramentas.webp"
+          image="/galeria/academia.webp"
         />
         {groupSkills(skills, isEnglish).map(({ heading, items }) => (
           <div className={styles.skillGroup} key={heading}>
             <h3>{heading}</h3>
             <ul className={styles.stackList} aria-label={heading}>
               {items.map(skill => (
-                <li key={skill.id || skill.name} className={styles.stackItem}>
+                <li key={skill.id || skill.name} className={styles.stackItem} data-light-icon={/^(GitHub|Cursor|MCP)$/i.test(skill.name) || undefined}>
                   <SkillIcon {...skill} />
                   <span>{skill.name}</span>
                 </li>
@@ -170,9 +170,9 @@ export function HomeExperience({
           headingId="home-contact"
           title={copy.contactTitle}
           introduction={copy.contactIntro}
-          image="/nanquim/carta.webp"
+          image="/galeria/viagem.webp"
         />
-        <Link href="/contact" className={styles.action}>
+        <Link href="/contact" className={`${styles.action} gallery-action`}>
           {copy.contactCta}
           <ArrowUpRight size={18} strokeWidth={1.7} aria-hidden="true" />
         </Link>

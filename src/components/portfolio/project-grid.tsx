@@ -1,263 +1,208 @@
 'use client'
 
-import { useCallback, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { gsap, useGSAP } from '@/lib/gsap/register'
-import { cn } from '@/lib/utils'
-import { ProjectCard, type EditorialProject } from './project-card'
+import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from 'react'
+import Image from 'next/image'
+import { ArrowLeft, ArrowRight, ArrowUpRight, List, X } from 'lucide-react'
+import { Link } from '@/navigation'
+import { ProjectCard, projectHref, type GalleryWork } from './project-card'
 import styles from './gallery.module.css'
 
-interface ProjectGridProps {
-  projects: EditorialProject[]
-  locale?: string
+interface Props {
+  works: GalleryWork[]
+  en: boolean
+  embedded: boolean
+  failed: boolean
+  children: ReactNode
 }
 
-const DRAG_THRESHOLD_PX = 8
-
-function prefersReducedMotion() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+function position(index: number, active: number, size: number) {
+  const half = Math.floor(size / 2)
+  return (index - active + half + size) % size - half
 }
 
-function getTrackPadding(track: HTMLDivElement) {
-  return Number.parseFloat(getComputedStyle(track).scrollPaddingInlineStart || '0')
-}
+export function ProjectGrid({ works, en, embedded, failed, children }: Props) {
+  const [positionIndex, setCurrent] = useState(0)
+  const [view, setView] = useState<'art' | 'screen' | 'index'>('art')
+  const stage = useRef<HTMLDivElement>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const gesture = useRef({ id: -1, start: 0, top: 0, delta: 0, moved: false })
+  const count = works.length
+  const current = positionIndex < count ? positionIndex : 0
+  const active = works[current]
+  const pad = (n: number) => String(n).padStart(2, '0')
+  const open = (mode: typeof view) => {
+    setView(mode)
+    dialog.current?.showModal()
+  }
+  const step = (n: number) => {
+    if (count > 1) setCurrent(i => (i + n + count) % count)
+  }
 
-function getClosestIndex(track: HTMLDivElement) {
-  const cards = Array.from(track.querySelectorAll<HTMLElement>('[data-gallery-card]'))
-  const origin = track.getBoundingClientRect().left + getTrackPadding(track)
-  let nextIndex = 0
-  let closest = Number.POSITIVE_INFINITY
-
-  cards.forEach((card, index) => {
-    const distance = Math.abs(card.getBoundingClientRect().left - origin)
-    if (distance < closest) {
-      closest = distance
-      nextIndex = index
-    }
-  })
-
-  return nextIndex
-}
-
-export function ProjectGrid({ projects, locale = 'pt-BR' }: ProjectGridProps) {
-  const isEnglish = locale === 'en'
-  const rootRef = useRef<HTMLDivElement>(null)
-  const trackRef = useRef<HTMLDivElement>(null)
-  const scrollToIndexRef = useRef<(index: number) => void>(() => {})
-  const suppressClickRef = useRef(false)
-  const dragRef = useRef({
-    active: false,
-    moved: false,
-    startX: 0,
-    scrollLeft: 0,
-    pointerId: -1,
-  })
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [progress, setProgress] = useState(0)
-  const [canPrev, setCanPrev] = useState(false)
-  const [canNext, setCanNext] = useState(projects.length > 1)
-  const [dragging, setDragging] = useState(false)
-
-  const updateMetrics = useCallback(() => {
-    const track = trackRef.current
-    if (!track) return
-
-    const maxScroll = Math.max(track.scrollWidth - track.clientWidth, 0)
-    const scrollLeft = track.scrollLeft
-
-    setActiveIndex(getClosestIndex(track))
-    setProgress(maxScroll === 0 ? 1 : scrollLeft / maxScroll)
-    setCanPrev(scrollLeft > 8)
-    setCanNext(scrollLeft < maxScroll - 8)
-  }, [])
-
-  useGSAP(
-    (_context, contextSafe) => {
-      const track = trackRef.current
-      if (!track || !contextSafe) return
-
-      updateMetrics()
-
-      scrollToIndexRef.current = contextSafe((index: number) => {
-        const cards = Array.from(track.querySelectorAll<HTMLElement>('[data-gallery-card]'))
-        const card = cards[Math.max(0, Math.min(index, cards.length - 1))]
-        if (!card) return
-
-        const padding = getTrackPadding(track)
-        const left =
-          track.scrollLeft + card.getBoundingClientRect().left - track.getBoundingClientRect().left - padding
-
-        track.style.scrollSnapType = 'none'
-        gsap.to(track, {
-          scrollLeft: left,
-          duration: prefersReducedMotion() ? 0 : 0.72,
-          ease: 'power3.out',
-          overwrite: true,
-          onUpdate: updateMetrics,
-          onComplete: () => {
-            track.style.scrollSnapType = ''
-            updateMetrics()
-          },
-        })
-      })
-
-      const onScroll = () => updateMetrics()
-      const onResize = () => updateMetrics()
-
-      track.addEventListener('scroll', onScroll, { passive: true })
-      window.addEventListener('resize', onResize)
-
-      return () => {
-        track.removeEventListener('scroll', onScroll)
-        window.removeEventListener('resize', onResize)
+  useEffect(() => {
+    const track = stage.current
+    if (!track || count < 2) return
+    const move = (direction: number) => setCurrent(i => (i + direction + count) % count)
+    const key = (e: KeyboardEvent) => {
+      if (dialog.current?.open || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return
+      const bounds = track.getBoundingClientRect()
+      if (bounds.top < -5 || bounds.bottom > innerHeight + 5 || document.querySelector('[role="menu"],[role="dialog"]')) return
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault()
+        move(e.key === 'ArrowLeft' ? -1 : 1)
+        if (track.contains(document.activeElement)) track.focus({ preventScroll: true })
       }
-    },
-    { scope: rootRef, dependencies: [projects.length, updateMetrics] },
+    }
+    let last = -Infinity
+    const wheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || e.ctrlKey || dialog.current?.open) return
+      e.preventDefault()
+      const now = performance.now()
+      if (now - last > 390 && Math.abs(e.deltaX) > 8) {
+        last = now
+        move(Math.sign(e.deltaX))
+      }
+    }
+    window.addEventListener('keydown', key)
+    track.addEventListener('wheel', wheel, { passive: false })
+    return () => {
+      window.removeEventListener('keydown', key)
+      track.removeEventListener('wheel', wheel)
+    }
+  }, [count])
+
+  useEffect(() => {
+    try {
+      const selected = sessionStorage.getItem('maia:art')
+      const index = works.findIndex(work => work.slug === selected)
+      if (index >= 0) {
+        const frame = requestAnimationFrame(() => setCurrent(index))
+        return () => cancelAnimationFrame(frame)
+      }
+    } catch { /* Private browsing may block storage. */ }
+  }, [works])
+
+  function drag(e: PointerEvent<HTMLDivElement>) {
+    const g = gesture.current
+    if (!e.buttons || e.pointerId !== g.id || count < 2) return
+    const distance = e.clientX - g.start
+    if (!g.moved) {
+      if (Math.abs(distance) < 8 || Math.abs(distance) < Math.abs(e.clientY - g.top)) return
+      e.currentTarget.setPointerCapture(e.pointerId)
+      g.moved = true
+      e.currentTarget.dataset.drag = 'true'
+    }
+    g.delta = distance
+    e.currentTarget.style.setProperty('--drag', Math.min(80, Math.max(-80, distance * .45)) + 'px')
+  }
+
+  function release(e: PointerEvent<HTMLDivElement>) {
+    const g = gesture.current
+    if (g.id !== e.pointerId) return
+    if (e.type !== 'pointercancel' && Math.abs(g.delta) > 38) step(-Math.sign(g.delta))
+    g.id = -1
+    delete e.currentTarget.dataset.drag
+    e.currentTarget.style.removeProperty('--drag')
+  }
+
+  const controls = count > 1 && (
+    <div className={styles.controls}>
+      <button type="button" onClick={() => step(-1)} aria-label={en ? 'Previous project' : 'Projeto anterior'}>
+        <ArrowLeft size={20} aria-hidden />
+      </button>
+      <span className={styles.counter} aria-live="polite" aria-atomic>
+        <strong>{pad(current + 1)}</strong> / {pad(count)}
+        <span className="sr-only">{active.title}</span>
+      </span>
+      <button type="button" onClick={() => step(1)} aria-label={en ? 'Next project' : 'Próximo projeto'}>
+        <ArrowRight size={20} aria-hidden />
+      </button>
+    </div>
   )
 
-  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === 'touch' || event.button !== 0) return
-    const track = trackRef.current
-    if (!track) return
-
-    const target = event.target
-    if (target instanceof Element && target.closest('a[target="_blank"], button')) {
-      return
-    }
-
-    dragRef.current = {
-      active: true,
-      moved: false,
-      startX: event.clientX,
-      scrollLeft: track.scrollLeft,
-      pointerId: event.pointerId,
-    }
-  }
-
-  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    const drag = dragRef.current
-    const track = trackRef.current
-    if (!drag.active || !track) return
-
-    const delta = event.clientX - drag.startX
-    if (!drag.moved && Math.abs(delta) > DRAG_THRESHOLD_PX) {
-      drag.moved = true
-      if (!dragging) setDragging(true)
-      if (!track.hasPointerCapture(event.pointerId)) {
-        track.setPointerCapture(event.pointerId)
-      }
-    }
-    if (drag.moved) {
-      track.scrollLeft = drag.scrollLeft - delta
-    }
-  }
-
-  const stopDragging = (event: PointerEvent<HTMLDivElement>) => {
-    const drag = dragRef.current
-    const track = trackRef.current
-    if (!drag.active) return
-
-    const moved = drag.moved
-    const pointerId = drag.pointerId
-    drag.active = false
-    drag.moved = false
-    drag.pointerId = -1
-    setDragging(false)
-
-    if (track && pointerId === event.pointerId && track.hasPointerCapture(pointerId)) {
-      try {
-        track.releasePointerCapture(pointerId)
-      } catch {
-        // already released
-      }
-    }
-
-    if (moved && track) {
-      suppressClickRef.current = true
-      scrollToIndexRef.current(getClosestIndex(track))
-      window.setTimeout(() => {
-        suppressClickRef.current = false
-      }, 80)
-    }
-  }
-
-  const onClickCapture = (event: MouseEvent<HTMLDivElement>) => {
-    if (!suppressClickRef.current) return
-    event.preventDefault()
-    event.stopPropagation()
-  }
-
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'ArrowRight') {
-      event.preventDefault()
-      scrollToIndexRef.current(activeIndex + 1)
-    }
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault()
-      scrollToIndexRef.current(activeIndex - 1)
-    }
-  }
-
   return (
-    <div
-      ref={rootRef}
-      className={cn(styles.carousel, canPrev && styles.showLeft, canNext && styles.showRight)}
-      role="region"
-      aria-roledescription="carousel"
-      aria-label={isEnglish ? 'Project gallery' : 'Galeria de projetos'}
-      onKeyDown={onKeyDown}
-    >
-      <div className={`${styles.edge} ${styles.edgeLeft}`} aria-hidden="true" />
-      <div className={`${styles.edge} ${styles.edgeRight}`} aria-hidden="true" />
-
-      <div
-        ref={trackRef}
-        className={cn(styles.track, dragging && styles.trackIsDragging)}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={stopDragging}
-        onPointerCancel={stopDragging}
-        onClickCapture={onClickCapture}
-      >
-        {projects.map((project, index) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            index={index}
-            count={projects.length}
-            locale={locale}
-          />
-        ))}
-      </div>
-
-      <div className={styles.controls}>
-        <span className={styles.counter} aria-live="polite">
-          {String(activeIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
-        </span>
-        <div className={styles.progress} aria-hidden="true">
-          <span className={styles.progressBar} style={{ width: `${Math.max(progress, 0.08) * 100}%` }} />
+    <section className={styles.hall} data-exhibit="" id={embedded ? undefined : 'galeria'} aria-label={en ? 'Project gallery' : 'Galeria de projetos'}
+      onClick={event => {
+        if (active && (event.target as Element).closest('a[data-study]')) {
+          try { sessionStorage.setItem('maia:art', active.slug) } catch { /* Optional. */ }
+        }
+      }}>
+      <div className={styles.room} data-room="" aria-hidden />
+      <div className={styles.mast} data-gallery-label="">{children}</div>
+      {active ? <>
+        <div data-works="" className={styles.collection}>
+          <div className={styles.stage} ref={stage} tabIndex={-1}
+            onPointerDown={e => {
+              if (!e.isPrimary || e.button !== 0) return
+              gesture.current = { id:e.pointerId, start:e.clientX, top:e.clientY, delta:0, moved:false }
+            }}
+            onPointerMove={drag} onPointerUp={release} onPointerCancel={release}
+            onClickCapture={e => {
+              if (gesture.current.moved && e.detail) {
+                e.preventDefault()
+                e.stopPropagation()
+              }
+            }}>
+            {works.map((work, i) => {
+              const offset = position(i, current, count)
+              return Math.abs(offset) <= 3 && (
+                <ProjectCard key={work.slug} work={work} offset={offset} en={en}
+                  select={() => setCurrent(i)} expand={() => open('art')} />
+              )
+            })}
+          </div>
         </div>
-        <div className={styles.arrows}>
-          <button
-            type="button"
-            className={styles.arrow}
-            onClick={() => scrollToIndexRef.current(activeIndex - 1)}
-            disabled={!canPrev}
-            aria-label={isEnglish ? 'Previous project' : 'Projeto anterior'}
-          >
-            <ChevronLeft size={18} strokeWidth={1.7} />
-          </button>
-          <button
-            type="button"
-            className={styles.arrow}
-            onClick={() => scrollToIndexRef.current(activeIndex + 1)}
-            disabled={!canNext}
-            aria-label={isEnglish ? 'Next project' : 'Próximo projeto'}
-          >
-            <ChevronRight size={18} strokeWidth={1.7} />
+        <div className={styles.rail} data-gallery-label="">
+          <div>{controls}</div>
+          <button className={styles.indexButton} onClick={() => open('index')}>
+            <List size={18} aria-hidden />{en ? 'Index' : 'Índice'}
           </button>
         </div>
-      </div>
-    </div>
+        {embedded && <a href="#sobre" className={styles.next} data-gallery-label="">{en ? 'About me' : 'Sobre mim'}<ArrowRight size={15} aria-hidden /></a>}
+        <dialog ref={dialog} className={styles.dialog} aria-labelledby="work-title"
+          onClick={e => { if (e.target === e.currentTarget) dialog.current?.close() }}>
+          <div className={styles.inner}>
+            <button type="button" className={styles.close} aria-label={en ? 'Close' : 'Fechar'} onClick={() => dialog.current?.close()}>
+              <X size={21} aria-hidden />
+            </button>
+            {view === 'index' ? (
+              <>
+                <h2 id="work-title">{en ? 'Project index' : 'Índice de projetos'}</h2>
+                <ol className={styles.indexList}>
+                  {works.map((work, i) => (
+                    <li key={work.slug}>
+                      <button aria-current={i === current} onClick={() => { setCurrent(i); dialog.current?.close() }}>
+                        <span>{pad(i+1)}</span>
+                        <Image src={work.artwork} width={42} height={50} alt="" unoptimized />
+                        {work.title} <ArrowRight size={16} aria-hidden />
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            ) : (
+              <>
+                <h2 id="work-title">{active.label}</h2>
+                <Image className={styles.preview} alt={active.title} width={1200} height={800} unoptimized
+                  src={view === 'screen' && active.screenshot ? active.screenshot : active.artwork} />
+                <div className={styles.options}>
+                  {active.screenshot && <button onClick={() => setView(view === 'art' ? 'screen' : 'art')}>
+                    {view === 'art' ? (en ? 'Show interface' : 'Ver interface') : (en ? 'Show artwork' : 'Ver obra')}
+                  </button>}
+                  <Link data-study="" className="gallery-action" href={projectHref(active)}>
+                    {en ? 'View project' : 'Ver projeto'} <ArrowUpRight size={17} aria-hidden />
+                  </Link>
+                </div>
+              </>
+            )}
+          </div>
+        </dialog>
+      </> : (
+        <div className={styles.empty} data-empty="">
+          {failed ? <><p>{en ? 'Could not load projects.' : 'Não foi possível carregar os projetos.'}</p>
+            <button onClick={() => location.reload()}>{en ? 'Try again' : 'Tentar novamente'}</button></>
+            : <p>{en ? 'The next exhibition is in preparation.' : 'A próxima exposição está em preparação.'}</p>}
+        </div>
+      )}
+    </section>
   )
 }

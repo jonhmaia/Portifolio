@@ -219,7 +219,7 @@ export async function ProjectCaseStudy({ params }: ProjectPageProps) {
               </div>
             )}
             <div className={styles.detailIntroCopy}>
-              <span className={styles.detailIntroLabel}>{labels.overview} ↘</span>
+              <span className={styles.detailIntroLabel}>{labels.overview}</span>
               {(project.short_description || project.subtitle) && (
                 <p className={styles.detailSummary}>
                   {project.short_description || project.subtitle}
@@ -378,8 +378,6 @@ export async function ProjectCaseStudy({ params }: ProjectPageProps) {
             <TabsContent value="details" className={styles.tabContent}>
               <div className={styles.editorialSection}>
                 <div className={styles.sectionMarker}>
-                  <span className={styles.sectionIndex}>Section / 01</span>
-                  <span className={styles.sectionEyebrow}>{labels.dossier}</span>
                   <h2 className={styles.sectionTitle}>{labels.narrative}</h2>
                 </div>
                 <div className={styles.detailProse}>
@@ -398,8 +396,6 @@ export async function ProjectCaseStudy({ params }: ProjectPageProps) {
               <TabsContent value="diagrams" forceMount className={styles.tabContent}>
                 <div className={styles.editorialSection}>
                   <div className={styles.sectionMarker}>
-                    <span className={styles.sectionIndex}>Section / 02</span>
-                    <span className={styles.sectionEyebrow}>{t('tabs.diagrams')}</span>
                     <h2 className={styles.sectionTitle}>{labels.architecture}</h2>
                   </div>
                   <div className={styles.diagramGrid}>
@@ -421,8 +417,6 @@ export async function ProjectCaseStudy({ params }: ProjectPageProps) {
               <TabsContent value="downloads" className={styles.tabContent}>
                 <div className={styles.editorialSection}>
                   <div className={styles.sectionMarker}>
-                    <span className={styles.sectionIndex}>Section / 03</span>
-                    <span className={styles.sectionEyebrow}>{t('tabs.downloads')}</span>
                     <h2 className={styles.sectionTitle}>{labels.resources}</h2>
                   </div>
                   <div className={styles.downloadGrid}>
@@ -460,8 +454,6 @@ export async function ProjectCaseStudy({ params }: ProjectPageProps) {
               <TabsContent value="gallery" forceMount className={styles.tabContent}>
                 <div className={styles.editorialSection}>
                   <div className={styles.sectionMarker}>
-                    <span className={styles.sectionIndex}>Section / 04</span>
-                    <span className={styles.sectionEyebrow}>{t('gallery')}</span>
                     <h2 className={styles.sectionTitle}>{labels.gallery}</h2>
                   </div>
                   <div className={styles.galleryFrame}>

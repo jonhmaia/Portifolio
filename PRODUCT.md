@@ -20,7 +20,9 @@ O site oferece projetos, artigos, currículo e contato em português e inglês. 
 
 ## Brand Commitments
 
-A marca usa o nome Maia e a abertura traz João Maia em Comfortaa. A direção escolhida para o rebranding é nanquim com predominância de preto. A paisagem ocupa a tela inteira. Quem rola a página desce o rio, atravessa a ponte por baixo e chega a uma casa na margem. A água continua em movimento sob os links do rodapé. O ponteiro deixa pinceladas brancas de cerdas secas, conforme a referência enviada.
+A marca Maia identifica todo o portfólio. Na página inicial, uma gravura de biblioteca apresenta João Maia em Baskervville. A rolagem abre uma sala de arte em que cada obra representa um projeto. A página inicial, a galeria de projetos e os estudos de caso compartilham a textura de papel e a escolha entre luz do dia e iluminação noturna.
+
+O blog, o currículo e a página de contato mantêm o nanquim sobre preto, as letras em marfim e as pinceladas de cerdas secas.
 
 ## Evidence on Hand
 

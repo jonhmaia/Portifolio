@@ -1,0 +1,126 @@
+/* A reading room on the home, portfolio and case study routes. */
+html:has(.gallery-lamp) {
+  --page: #f9f1e4;
+  --type: #2c1c13;
+  --subtle: #604d3c;
+  --line: #7c572f50;
+  --foil: #875620;
+  --ruby: #892028;
+  --cloth: #84212a;
+  --paper-image: url('/galeria/papel.webp');
+  --hall-image: url('/galeria/dia.webp');
+  --nav-height: clamp(4.6rem, 5.7vw, 5.6rem);
+  scrollbar-color: var(--foil) var(--page);
+  scroll-padding-top: var(--nav-height);
+  color-scheme: light;
+}
+html.dark:has(.gallery-lamp) {
+  --page: #201c1a;
+  --type: #fff1d7;
+  --subtle: #d3bfa6;
+  --foil: #deb678;
+  --line: #e8be7f55;
+  --ruby: #ffc28c;
+  --cloth: #972c33;
+  --hall-image: url('/galeria/noite.webp');
+  color-scheme: dark;
+}
+html:has(.gallery-lamp) body {
+  --book: var(--font-gallery), Georgia, serif;
+  --ink: var(--page);
+  --ink-raised: var(--page);
+  --ivory: var(--type);
+  --wash: var(--subtle);
+  --vermilion: var(--ruby);
+  --background: var(--page);
+  --foreground: var(--type);
+  --popover: var(--page);
+  --popover-foreground: var(--type);
+  --accent: var(--type);
+  --accent-foreground: var(--page);
+  --border: var(--line);
+  --ring: var(--ruby);
+  --font-landscape: var(--book);
+  background-color: var(--page);
+  color: var(--type);
+}
+html:has(.gallery-lamp) :is(#top, .jm-nav, .jm-menu-panel, .gallery-foot, .museum-paper) {
+  background: var(--page) var(--paper-image) repeat center / 680px;
+  background-blend-mode: multiply;
+  color: var(--type);
+}
+html:has(.gallery-lamp) :focus-visible {
+  outline: 2px solid var(--ruby);
+  outline-offset: 4px;
+  box-shadow: none;
+}
+html:has(.gallery-lamp) ::selection { color: #fff7e6; background: var(--cloth); }
+html:has(.gallery-lamp) ::-webkit-scrollbar-thumb { background: var(--foil); }
+html:has(.gallery-lamp) ::-webkit-scrollbar-track { background: var(--page); }
+html:has(.gallery-lamp) .jm-nav {
+  height: var(--nav-height);
+  border-bottom: 1px solid var(--line);
+}
+html:has(.gallery-lamp) .jm-nav__inner {
+  padding-inline: clamp(1rem, 4vw, 6rem);
+  font-size: clamp(.89rem, 1.04vw, 1.08rem);
+}
+html:has(.gallery-lamp) .jm-nav__mark { width: clamp(5.4rem, 6.7vw, 7.8rem); }
+html:has(.gallery-lamp) .jm-nav__menu { filter: none; color: var(--type); }
+html:has(.gallery-lamp) :is(.jm-nav__mark,.jm-menu-panel__mark,.gallery-foot img) {
+  filter: brightness(0) saturate(100%) invert(10%) sepia(18%) saturate(1010%);
+}
+html.dark:has(.gallery-lamp) :is(.jm-nav__mark,.jm-menu-panel__mark,.gallery-foot img) {
+  filter: sepia(.3);
+}
+html:has(.gallery-lamp) .jm-nav__link::after {
+  inset: auto 0 .2rem;
+  height: 1px;
+  background: var(--ruby);
+}
+html:has(.gallery-lamp) .jm-nav__link--active { color: var(--ruby); }
+html:has(.gallery-lamp) .jm-nav__contact {
+  min-height: 42px;
+  border-width: 1px;
+  border-radius: .4rem;
+}
+html:has(.gallery-lamp) .jm-menu-panel__links a { border-color: var(--line); }
+html:has(.gallery-lamp) .jm-menu-panel__links strong { font-family: var(--book); }
+.gallery-lamp { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.gallery-lamp:hover { background-color: color-mix(in srgb, var(--type) 8%,transparent); }
+.gallery-lamp .to-day, .dark .gallery-lamp .to-night { display: none; }
+.dark .gallery-lamp .to-day { display: block; }
+.gallery-foot { border-top: 1px solid var(--line); }
+.gallery-foot > div > div { border-color: var(--line); }
+.gallery-foot h2 { font-weight: 500; text-wrap: balance; }
+footer.gallery-foot a { color: var(--subtle); }
+footer.gallery-foot a:hover { color: var(--ruby); }
+.gallery-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: .8rem 1.55rem;
+  gap: 1.1rem;
+  font-size: .94rem;
+  font-weight: 600;
+  background: var(--cloth);
+  color: #fff6e6;
+  border-radius: .5rem;
+  box-shadow: 0 3px 8px #34130821;
+  transition: background-color .3s;
+}
+.gallery-action:hover { background-color: #67141b; }
+.gallery-action svg { transition: transform .3s; }
+.gallery-action:hover svg { transform: translate(2px,-2px); }
+@media (max-width: 900px) {
+  html:has(.gallery-lamp) { --nav-height: 4.15rem; }
+  html:has(.gallery-lamp) .jm-nav__actions { gap: .2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.gallery-lamp) *,html:has(.gallery-lamp) *::before,html:has(.gallery-lamp) *::after { animation: none !important; transition: none !important; }
+}
+
+html:has(.gallery-lamp) .jm-nav::after { height: 1px; bottom: -1px; mask: none; background: var(--ruby); }
+
+.museum-home > #galeria { scroll-margin-top: calc(-1 * var(--nav-height)); }

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Comfortaa, DM_Serif_Display, JetBrains_Mono, Montserrat, Orbitron } from 'next/font/google'
+import { Baskervville, Comfortaa, DM_Serif_Display, JetBrains_Mono, Montserrat, Orbitron } from 'next/font/google'
 import '../globals.css'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
@@ -7,6 +7,13 @@ import { ThemeProvider } from '@/lib/providers/theme-provider'
 import { QueryProvider } from '@/lib/providers/query-provider'
 import { Toaster } from '@/components/ui/sonner'
 import { routing, type Locale } from '@/i18n/routing'
+
+const gallery = Baskervville({
+  variable: '--font-gallery',
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+})
 
 const montserrat = Montserrat({
   variable: "--font-sans",
@@ -105,13 +112,14 @@ export default async function RootLayout({
   return (
     <html lang={resolvedLocale} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
-        className={`${montserrat.variable} ${landscape.variable} ${comfortaa.variable} ${jetbrainsMono.variable} ${orbitron.variable} font-sans antialiased min-h-screen bg-background`}
+        className={`${gallery.variable} ${montserrat.variable} ${landscape.variable} ${comfortaa.variable} ${jetbrainsMono.variable} ${orbitron.variable} font-sans antialiased min-h-screen bg-background`}
       >
         <NextIntlClientProvider locale={resolvedLocale} messages={messages}>
           <ThemeProvider
             attribute="class"
-            defaultTheme="dark"
-            forcedTheme="dark"
+            defaultTheme="light"
+            storageKey="maia-gallery"
+            enableSystem={false}
             disableTransitionOnChange
           >
             <QueryProvider>

@@ -1,7 +1,9 @@
 'use client'
 
 import { Suspense, useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
+import { useTheme } from 'next-themes'
+import { isGalleryPath } from '@/lib/providers/theme-provider'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { BrandLogo } from '@/components/brand/logo'
@@ -43,6 +45,8 @@ function HeaderContent() {
     { index: '04', name: tNav('resume'), href: '/curriculo' },
   ]
 
+  const gallery = isGalleryPath(pathname)
+  const { resolvedTheme, setTheme } = useTheme()
   const isResume = pathname === '/curriculo'
 
   return (
@@ -74,7 +78,19 @@ function HeaderContent() {
         </nav>
 
         <div className="jm-nav__actions">
-          {pathname === '/' && <div className="jm-nav__motion" id="river-controls" />}
+          {gallery && (
+            <button type="button" className="gallery-lamp"
+              onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}>
+              <span className="to-night">
+                <Moon size={19} aria-hidden="true" />
+                <span className="sr-only">{isEnglish ? 'Use dark theme' : 'Usar tema escuro'}</span>
+              </span>
+              <span className="to-day">
+                <Sun size={20} aria-hidden="true" />
+                <span className="sr-only">{isEnglish ? 'Use light theme' : 'Usar tema claro'}</span>
+              </span>
+            </button>
+          )}
           <div className="jm-nav__lang">
             <LanguageSelector />
           </div>
