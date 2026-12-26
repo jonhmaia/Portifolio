@@ -1,18 +1,33 @@
 import { useEffect, useRef, useState } from 'react'
 import type { GalleryWork } from './project-card'
 
-// Scene coordinates are in wall panels. Station zero is the entrance.
-// Each pair of pictures shares a bay. The visitor walks forward between
-// stops while the line of sight turns toward each painting in turn.
-function poseAt(station: number, halfWidth: number, portrait: boolean) {
-  if (!station) return { z: portrait ? .88 : .98, yaw: 0, x: 0 }
-  const left = station % 2 === 1
-  const side = left ? 1 : -1
-  const bay = Math.floor((station - 1) / 2)
-  const approach = portrait ? (left ? .18 : .09) : (left ? .4 : .21)
-  const x = side * (portrait ? .16 : .055)
-  const yaw = Math.atan2(halfWidth + Math.abs(x), approach) - (portrait ? 0 : .17)
-  return { z: approach - bay, yaw: yaw * side, x }
+const clamp = (value: number, max = 1) => Math.max(0, Math.min(value, max))
+const mix = (a: number, b: number, t: number) => a + (b - a) * t
+
+// A critically damped axis keeps its momentum if the visitor turns back.
+function axis() {
+  let value = 0
+  let speed = 0
+  return (target: number, dt: number, rate: number) => {
+    const delta = value - target
+    const slope = speed + rate * delta
+    const decay = Math.exp(-rate * dt)
+    value = target + (delta + dt * slope) * decay
+    speed = (speed - rate * dt * slope) * decay
+    if (!dt || (Math.abs(target - value) < .0003 && Math.abs(speed) < .003)) {
+      value = target
+      speed = 0
+    }
+    return value
+  }
+}
+
+// Every pair occupies the same cross-section of the corridor. At rest
+// the eye is exactly level with the centre line of the chosen frame.
+function stop(index: number, entrance: number) {
+  return index === 0
+    ? { z: entrance, turn: 0 }
+    : { z: -Math.floor((index - 1) / 2), turn: index % 2 ? 1 : -1 }
 }
 
 export function useGalleryCamera(works: GalleryWork[]) {
@@ -31,20 +46,25 @@ export function useGalleryCamera(works: GalleryWork[]) {
 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     const unit = scene.offsetHeight
+    const turn = axis()
+    const advance = axis()
+    const approach = axis()
+    const progress = axis()
     let start = 0
     let stride = 1
     let portrait = false
     let halfWidth = .525
+    let distance = .44
     let entranceLens = 0
     let viewingLens = 0
+    let eyeHeight = 0
+    let presented = -1
     let target = 0
-    let position = 0
-    let speed = 0
     let frame = 0
     let lastTime = 0
     let settle = 0
-    let moving = false
     let commandedY = -1
+    let restingPoint = 0
 
     const measure = () => {
       start = path.getBoundingClientRect().top + window.scrollY
@@ -54,51 +74,61 @@ export function useGalleryCamera(works: GalleryWork[]) {
       portrait = width < height * .9
       halfWidth = portrait ? .29 : .525
       entranceLens = Math.min(width * (portrait ? .94 : .55), height * .81)
-      viewingLens = Math.min(width * (portrait ? .58 : .48), height * .54)
+      distance = portrait ? .235 : .44
+      // Reserve the caption and navigation rows before fitting the framed
+      // image and its plaque. A phone in landscape uses one compact row.
+      const compact = window.innerHeight <= 500
+      const stacked = width <= 835 && !compact
+      const controls = compact ? 96 : stacked ? 186 + height * .073 : 141 + height * .068
+      const available = Math.max(height * .45, height - controls)
+      const size = Math.min(width * 1.64, height * 1.04, available / .72)
+      viewingLens = size * distance
+      eyeHeight = (height / 2 - available * .465) / size - .05
       scene.style.setProperty('--half', halfWidth * unit + 'px')
     }
 
-    const progress = () => Math.min(count, Math.max(0, (window.scrollY - start) / stride))
+    const readScroll = () => clamp((window.scrollY - start) / stride, count)
 
-    const paint = () => {
-      const nearest = Math.round(position)
-      setStation(nearest)
-      const point = reduced.matches ? nearest : position
-      const low = Math.floor(point)
-      const high = Math.min(low + 1, count)
-      const a = poseAt(low, halfWidth, portrait)
-      const b = poseAt(high, halfWidth, portrait)
-      const u = point - low
+    const paint = (dt: number) => {
+      const point = reduced.matches ? Math.round(target) : target
+      const index = Math.floor(point)
+      const origin = portrait ? .88 : .98
+      const from = stop(index, origin)
+      const to = stop(Math.min(index + 1, count), origin)
+      // Give each painting a short viewing interval on either side of its mark.
+      const u = clamp((point - index - .04) / .92)
       const t = u * u * (3 - 2 * u)
-      const mix = (a: number, b: number) => a + (b - a) * t
-      const z = mix(a.z, b.z) * unit
-      const x = mix(a.x, b.x) * unit
-      // Look down the aisle when passing several pictures in one gesture.
-      const focus = reduced.matches ? 1 : Math.max(0, 1 - Math.abs(speed) * .13)
-      const yaw = mix(a.yaw, b.yaw) * focus
-      const lens = low === 0 ? mix(entranceLens, viewingLens) : viewingLens
-      const eye = unit * (portrait ? .115 : .074)
+      const desiredTurn = mix(from.turn, to.turn, t)
+      const desiredZ = mix(from.z, to.z, t)
+      const z = advance(desiredZ, dt, 9)
+      const heading = turn(desiredTurn, dt, 7)
+      const yaw = heading * Math.PI / 2
+      const along = progress(point, dt, 9)
+      // A quick flick may skip bays. Do not announce projects on a wall
+      // the camera never faced, or briefly link to them during the jump.
+      const destination = Math.round(point)
+      if (presented !== destination && (presented < 0 || Math.abs(along - destination) <= Math.abs(along - presented))) {
+        presented = destination
+        setStation(destination)
+      }
+
+      // Back away from the wall before crossing the aisle. Finish turning
+      // first, then ease in along the normal of the canvas, with no roll.
+      const aligned = Math.sin(yaw)
+      const focus = approach(aligned ** 6, dt, 10)
+      const x = aligned * mix(portrait ? .095 : .145, distance - halfWidth, focus)
+      const entry = clamp(along)
+      const lens = mix(entranceLens, viewingLens, entry)
+      const eye = mix(portrait ? .115 : .074, eyeHeight, entry)
       stage.style.perspective = lens + 'px'
-      scene.style.transform = `translateZ(${lens}px) rotateY(${-yaw}rad) translate3d(${-x}px,${-eye}px,${-z}px)`
+      scene.style.transform = `translateZ(${lens}px) rotateY(${-yaw}rad) translate3d(${-x * unit}px,${-eye * unit}px,${-z * unit}px)`
+      return z !== desiredZ || heading !== desiredTurn || along !== point || focus !== aligned ** 6
     }
 
     function tick(now: number) {
-      const dt = Math.min(.064, Math.max(0, now - lastTime) / 1000)
+      const dt = Math.min(.064, Math.max(.001, (now - lastTime) / 1000))
       lastTime = now
-      const rate = moving ? 10 : 7.6
-      const delta = position - target
-      const decay = Math.exp(-rate * dt)
-      const slope = speed + rate * delta
-      position = target + (delta + dt * slope) * decay
-      speed = (speed - rate * dt * slope) * decay
-      if (reduced.matches || (Math.abs(position - target) < .0005 && Math.abs(speed) < .01)) {
-        position = target
-        speed = 0
-        frame = 0
-      } else {
-        frame = requestAnimationFrame(tick)
-      }
-      paint()
+      frame = paint(reduced.matches ? 0 : dt) ? requestAnimationFrame(tick) : 0
     }
 
     function follow(next: number) {
@@ -112,40 +142,39 @@ export function useGalleryCamera(works: GalleryWork[]) {
       if (Math.abs(window.scrollY - commandedY) < 1) return
       commandedY = -1
       window.clearTimeout(settle)
-      moving = true
-      follow(progress())
-      // Let the camera settle without taking control of the native scrollbar.
+      const raw = readScroll()
+      // Resume from the painting the visitor was looking at, even if the
+      // scrollbar stopped slightly before or after its exact position.
+      const station = Math.round(restingPoint)
+      const next = clamp(station + Math.sign(raw - restingPoint), count)
+      const interval = Math.abs(next - restingPoint)
+      const moved = Math.abs(raw - restingPoint)
+      follow(moved < interval ? mix(station, next, moved / interval) : raw)
       settle = window.setTimeout(() => {
-        moving = false
-        follow(Math.round(progress()))
-      }, 180)
+        restingPoint = raw
+        follow(Math.round(raw))
+      }, 290)
     }
 
-    const go = (index: number, relative: boolean) => {
-      window.clearTimeout(settle)
-      moving = false
+    navigate.current = (index, relative) => {
       const next = relative ? Math.round(target) + index : index + 1
-      if (next < 0 || next > count) { follow(Math.round(target)); return }
+      if (next > count) {
+        document.getElementById('acervo')?.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth' })
+        return
+      }
+      if (next < 0) return
+      window.clearTimeout(settle)
+      restingPoint = next
       commandedY = Math.round(start + next * stride)
       window.scrollTo({ top: commandedY, behavior: 'instant' })
       follow(next)
     }
-    navigate.current = go
 
-    function align() {
-      const previousStride = stride
-      const previous = progress()
-      const inHall = window.scrollY <= start + previousStride * count + 1
-      measure()
-      if (previousStride !== stride && inHall) {
-        commandedY = Math.round(start + previous * stride)
-        window.scrollTo({ top: commandedY, behavior: 'instant' })
-      }
+    const align = () => {
       window.clearTimeout(settle)
-      moving = false
-      speed = 0
-      position = target = Math.round(progress())
-      paint()
+      target = Math.round(readScroll())
+      restingPoint = readScroll()
+      paint(0)
     }
 
     measure()
@@ -158,14 +187,15 @@ export function useGalleryCamera(works: GalleryWork[]) {
       }
     } catch { /* Private browsing may block storage. */ }
     const observer = new ResizeObserver(() => {
-      // On mobile the toolbar changes the viewport during a gesture.
-      // Recalculate the projection without interrupting the camera.
-      if (frame || moving) {
-        measure()
-        paint()
-      } else {
-        align()
+      const previousStride = stride
+      const previous = readScroll()
+      const inHall = window.scrollY <= start + previousStride * count + 1
+      measure()
+      if (previousStride !== stride && inHall) {
+        commandedY = Math.round(start + previous * stride)
+        window.scrollTo({ top: commandedY, behavior: 'instant' })
       }
+      if (!frame) align()
     })
     observer.observe(path)
     observer.observe(stage)

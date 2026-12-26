@@ -22,7 +22,7 @@ O site oferece projetos, artigos, currículo e contato em português e inglês. 
 
 A marca Maia identifica todo o portfólio. Na página inicial, uma gota de tinta revela a paisagem em nanquim e o nome João Maia em Comfortaa. Ao rolar, o visitante desce o rio, passa sob a ponte e chega à casa na margem. A água continua em movimento sob os links do rodapé. O blog, o currículo e o contato compartilham o fundo preto, as letras em marfim e as pinceladas de cerdas secas da página inicial.
 
-“Ver projetos” abre uma galeria de arte em uma página própria. Os quadros ficam pendurados nas duas paredes do corredor. A rolagem leva o visitante de uma obra à próxima. A galeria e os estudos de caso compartilham a textura de papel, os títulos em Baskervville e a escolha entre luz do dia e iluminação noturna.
+“Ver projetos” abre uma galeria de arte em uma página própria. Os quadros ficam pendurados nas duas paredes do corredor. A câmera se aproxima de frente de cada um dos seis destaques. Ao final, a grade reúne todos os projetos ativos. A galeria e os estudos de caso compartilham a textura de papel, os títulos em Baskervville e a escolha entre luz do dia e iluminação noturna.
 
 ## Evidence on Hand
 

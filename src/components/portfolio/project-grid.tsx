@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type PointerEvent } from 'react'
 import Image from 'next/image'
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, List, Maximize2, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, LayoutGrid, List, Maximize2, X } from 'lucide-react'
 import { Link } from '@/navigation'
 import { ProjectCard, projectHref, type GalleryWork } from './project-card'
 import { useGalleryCamera } from './use-gallery-camera'
@@ -23,6 +23,9 @@ export function ProjectGrid({ works, en, failed, children }: Props) {
   const gesture = useRef({ id: -1, start: 0, top: 0, delta: 0, moved: false })
   const count = works.length
   const active = works[current]
+  const lastWork = current === count - 1
+  const gridLabel = en ? 'View all projects' : 'Ver todos os projetos'
+  const highlightLabel = en ? 'featured' : count === 1 ? 'destaque' : 'destaques'
   const bays = Math.ceil(count / 2)
   const pad = (n: number) => String(n).padStart(2, '0')
   const open = (mode: typeof view) => {
@@ -157,10 +160,10 @@ export function ProjectGrid({ works, en, failed, children }: Props) {
               </button>
               <span className={styles.counter} aria-live="polite">
                 {active && <><strong>{pad(current + 1)}</strong> / </>}{pad(count)}
-                {!active && (en ? ' projects' : ' projetos')}
+                {!active && ' ' + highlightLabel}
               </span>
-              <button type="button" onClick={() => step(1)} aria-label={en ? 'Next project' : 'Próximo projeto'} disabled={current === count - 1}>
-                <ArrowRight size={20} aria-hidden />
+              <button type="button" onClick={() => step(1)} aria-label={lastWork ? gridLabel : (en ? 'Next project' : 'Próximo projeto')}>
+                {lastWork ? <LayoutGrid size={19} aria-hidden /> : <ArrowRight size={20} aria-hidden />}
               </button>
             </div>
             <button className={styles.indexButton} onClick={() => open('index')}>
@@ -187,6 +190,9 @@ export function ProjectGrid({ works, en, failed, children }: Props) {
                       </li>
                     ))}
                   </ol>
+                  <a href="#acervo" className={styles.back} onClick={() => dialog.current?.close()}>
+                    <LayoutGrid size={17} aria-hidden />{gridLabel}
+                  </a>
                 </>
               ) : active && (
                 <>

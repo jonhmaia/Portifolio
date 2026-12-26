@@ -67,6 +67,7 @@ html:has(.gallery-lamp) .jm-nav__inner {
 }
 html:has(.gallery-lamp) .jm-nav__mark { width: clamp(5.4rem, 6.7vw, 7.8rem); }
 html:has(.gallery-lamp) .jm-nav__menu { filter: none; color: var(--type); }
+html:has(.gallery-lamp) .jm-nav__menu:hover { background: var(--line); }
 html:has(.gallery-lamp) :is(.jm-nav__mark,.jm-menu-panel__mark,.gallery-foot img) {
   filter: brightness(0) saturate(100%) invert(10%) sepia(18%) saturate(1010%);
 }

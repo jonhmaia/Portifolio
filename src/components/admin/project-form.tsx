@@ -1727,7 +1727,7 @@ export function ProjectForm({ project, technologies, tags }: ProjectFormProps) {
               <div className="flex items-center justify-between border-t border-border/30 pt-5">
                 <div className="space-y-0.5">
                   <Label htmlFor="is_featured" className="font-semibold text-sm">Destaque</Label>
-                  <p className="text-xs text-muted-foreground">Destaque especial na home/projetos</p>
+                  <p className="text-xs text-muted-foreground">O corredor exibe os seis primeiros destaques ativos na ordem de exibição.</p>
                 </div>
                 <Switch
                   id="is_featured"

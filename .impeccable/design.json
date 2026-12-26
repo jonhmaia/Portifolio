@@ -636,7 +636,7 @@
       },
       {
         "name": "gallery-settle",
-        "value": "180ms",
+        "value": "290ms",
         "purpose": "Espera após a rolagem para alinhar a câmera com a obra mais próxima."
       },
       {
@@ -815,6 +815,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "e4dbacf5d5fabb660b41f91501856e5d7749bf37f463133790254e718fdfde2c"
+    "digest": "af040a6e93f6d388f7f7708533ff260d27c8fab5c6e2dc07489c906cb83708bf"
   }
 }

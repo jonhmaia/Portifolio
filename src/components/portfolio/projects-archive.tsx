@@ -1,7 +1,11 @@
 import { setRequestLocale } from 'next-intl/server'
 import { getCachedProjects } from '@/lib/supabase/cached'
 import { ProjectGrid } from './project-grid'
-import type { GalleryWork } from './project-card'
+import Image from 'next/image'
+import { ArrowUp, ArrowUpRight } from 'lucide-react'
+import { Link } from '@/navigation'
+import { projectHref, type GalleryWork } from './project-card'
+import styles from './gallery.module.css'
 
 export interface ProjectsArchiveProps {
   params: Promise<{ locale: string }>
@@ -55,22 +59,49 @@ export async function ProjectsArchive({ params }: ProjectsArchiveProps) {
   setRequestLocale(locale)
   const en = locale === 'en'
   let works: GalleryWork[] = []
+  let featured: GalleryWork[] = []
   let failed = false
   try {
     const rows = await getCachedProjects() as Entry[]
-    // Preserve display order around the featured piece.
     works = rows.map(row => toWork(row, locale))
-    const first = rows.findIndex(row => row.is_featured)
-    if (first > 0) works = [...works.slice(first), ...works.slice(0, first)]
+    featured = works.filter((_, i) => rows[i].is_featured).slice(0, 6)
   } catch (error) {
     console.error('Unable to load the gallery:', error)
     failed = true
   }
   return (
     <main>
-      <ProjectGrid works={works} en={en} failed={failed}>
-        <h1>{en ? 'Project gallery' : 'Galeria de projetos'}</h1>
-      </ProjectGrid>
+      {(featured.length > 0 || !works.length) && (
+        <ProjectGrid works={featured} en={en} failed={failed}>
+          <h1>{en ? 'Project gallery' : 'Galeria de projetos'}</h1>
+        </ProjectGrid>
+      )}
+      {works.length > 0 && (
+        <section id="acervo" className={styles.catalog} aria-labelledby="catalog-title" tabIndex={-1}>
+          {featured.length ? (
+            <h2 id="catalog-title">{en ? 'All projects' : 'Todos os projetos'}</h2>
+          ) : (
+            <h1 id="catalog-title">{en ? 'All projects' : 'Todos os projetos'}</h1>
+          )}
+          <ul className={styles.grid}>
+            {works.map(work => (
+              <li key={work.slug}>
+                <Link href={projectHref(work)} className={styles.print} aria-label={work.title}>
+                  <span className={styles.mount}>
+                    <Image src={work.artwork} fill unoptimized alt="" />
+                  </span>
+                  <span className={styles.name}>{work.label} <ArrowUpRight size={16} aria-hidden /></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {featured.length > 0 && (
+            <a className={styles.back} href="#galeria">
+              <ArrowUp size={16} aria-hidden />{en ? 'Back to the gallery' : 'Voltar à galeria'}
+            </a>
+          )}
+        </section>
+      )}
     </main>
   )
 }

@@ -110,6 +110,8 @@
   left: 27%;
   width: 46%;
   height: 59%;
+}
+.frame, .mount {
   padding: 21px;
   background: conic-gradient(from 42deg, #7e4212, #e9bf72, #865022, #f2cc80, #61320c, #f3ce79, #7e4212);
   border: 3px solid #633a19;
@@ -179,7 +181,7 @@
 }
 .actions, .cue { margin: .9rem auto 0; }
 .controls { grid-area: controls; justify-self: start; gap: .9rem; }
-.counter { width: 6.2em; text-align: center; font-variant-numeric: tabular-nums; font-size: .87rem; word-spacing: .12em; }
+.counter { width: 7.2em; white-space: nowrap; text-align: center; font-variant-numeric: tabular-nums; font-size: .87rem; word-spacing: .12em; }
 .controls button,.expand,.visit,.indexButton {
   background: #210f0657;
   border: 1px solid #ffe6bba6;
@@ -272,4 +274,94 @@
   .actions, .cue { margin-top: .28rem; }
   .controls { gap: .35rem; }
   .counter { font-size: .76rem; }
+}
+
+/* The final wall is a regular document section and can grow with the archive. */
+.catalog {
+  --print: clamp(9rem, min(20vw, 21.5svh), 17.5rem);
+  position: relative;
+  padding: clamp(2rem, 5svh, 4rem) clamp(1rem, 5vw, 5rem) 2rem;
+  text-align: center;
+  background:
+    linear-gradient(to bottom, #57310e21, transparent 3rem),
+    var(--page) var(--paper-image) repeat center / 680px;
+  background-blend-mode: normal, multiply;
+  border-top: 1px solid var(--line);
+}
+.catalog:first-child { padding-top: calc(var(--nav-height) + 3rem); }
+.catalog :is(h1,h2) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.75rem, 2.5vw, 2.5rem);
+  font: 500 clamp(2.05rem, min(4.45vw, 6svh), 4.5rem)/1.12 var(--book);
+  letter-spacing: -.035em;
+}
+.catalog :is(h1,h2)::before, .catalog :is(h1,h2)::after {
+  content: '';
+  width: min(8vw, 6rem);
+  height: 1px;
+  background: var(--line);
+}
+.grid {
+  max-width: max(50rem, calc(var(--print) * 5.7));
+  margin: clamp(1.6rem, 4.3svh, 4rem) auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4.2svh, 4rem) 1rem;
+}
+.print {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: var(--type);
+}
+.mount {
+  display: block;
+  position: relative;
+  width: min(100%, var(--print));
+  aspect-ratio: 46/59;
+  border-width: 1px;
+  padding: 0;
+  box-shadow:
+    inset 0 0 0 2px #f2c679, inset 0 0 0 4px #76441d,
+    inset 0 0 0 7px #f5cb8242, inset 0 0 0 8px #ffdf94, inset 0 0 0 10px #572e14,
+    1px 3px 0 #52280d, 2px 5px 6px #17060138, 3px 10px 19px #24110027;
+}
+.mount img {
+  object-fit: cover;
+  padding: 10px;
+  transition: filter .3s;
+}
+.name {
+  font: 500 clamp(1.15rem, 1.65vw, 1.6rem)/1.15 var(--book);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.name svg { display: inline-block; color: var(--foil); transition: transform .25s; }
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 44px;
+  font-size: .9rem;
+  font-weight: 550;
+  margin-top: 2rem;
+  color: var(--ruby);
+}
+.print:is(:hover, :focus-visible) .mount img { filter: brightness(1.12); }
+.print:is(:hover, :focus-visible) .name { color: var(--ruby); }
+.print:is(:hover, :focus-visible) .name svg { transform: translate(2px, -2px); }
+.back:hover { text-decoration: underline; text-underline-offset: .3em; }
+@media (max-width: 680px) {
+  .catalog { --print: min(37vw, 13rem); }
+  .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .name { font-size: 1.1rem; }
+}
+@media (max-width: 350px) {
+  .indexButton { padding-inline: .6rem; gap: .25rem; }
+  .counter { font-size: .72rem; }
+  .info h2 { font-size: 1.65rem; }
 }

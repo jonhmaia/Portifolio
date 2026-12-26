@@ -278,7 +278,7 @@ Na abertura, o nome, a especialidade e o link de projetos ficam no eixo central.
 
 A página inicial limita o conteúdo a 1.580 px. As seções têm até 44rem de largura e ficam no centro, com uma aguada escura atrás do texto e as duas margens visíveis. A biografia usa até 62ch por linha. A paisagem preenche toda a janela. A distância entre os blocos é proporcional à altura da tela. Até 780 px de largura, as seções ocupam todo o espaço disponível. A grade de tecnologias passa para quatro colunas até 720 px e para três até 470 px.
 
-A galeria ocupa `/projetos` e `/en/projects`. O corredor permanece à vista durante o percurso e ocupa a altura da janela (`100dvh`). Cada projeto acrescenta um trecho de rolagem de tamanho `gallery-step`. Depois do último quadro, a página segue até o rodapé.
+A galeria ocupa `/projetos` e `/en/projects`. O corredor permanece à vista durante o percurso e ocupa a altura da janela (`100dvh`). Cada destaque acrescenta um trecho de rolagem de tamanho `gallery-step`. Depois do último quadro, a seção “Todos os projetos” reúne o acervo ativo em três colunas, ou duas até 680 px de largura. A grade preserva as molduras douradas e os títulos sobre papel.
 
 As setas e o contador ficam à esquerda, as informações da obra no centro e o índice à direita. Até 835 px de largura e com pelo menos 501 px de altura, as informações ficam acima dos controles. Até 500 px de altura, a legenda sai de cena e o título fica menor.
 
@@ -318,15 +318,15 @@ A pincelada clara serve de fundo ao texto preto e à seta diagonal. O link tem a
 
 ### Corredor de projetos
 
-A entrada mostra a extensão do corredor, o título “Galeria de projetos”, o total de obras e o convite “Role para explorar”. A obra em destaque na coleção ocupa a primeira posição, quando disponível. Cada trecho do corredor apresenta uma obra à esquerda e outra à direita. A rolagem vertical conduz a câmera para a frente ou para trás. Ao parar, a câmera se alinha com a obra mais próxima. Com movimento reduzido, a vista muda diretamente entre posições.
+A entrada mostra a extensão do corredor, o título “Galeria de projetos”, o total de obras e o convite “Role para explorar”. O corredor recebe os seis primeiros destaques ativos na ordem de exibição. Se nenhum projeto estiver em destaque, a página abre diretamente na grade. Cada trecho do corredor apresenta uma obra à esquerda e outra à direita. A rolagem vertical conduz a câmera para a frente ou para trás. A câmera vira em direção à parede e termina a aproximação de frente para a obra. Ao inverter o sentido da rolagem, ela preserva o movimento até desacelerar e voltar. Com movimento reduzido, a vista muda diretamente entre posições.
 
-As setas na tela e no teclado, o gesto lateral no trackpad e o arraste horizontal também permitem avançar ou voltar. Na entrada, a seta anterior fica desativada. No último projeto, a seta seguinte fica desativada. O contador e o título anunciam a nova posição. O foco dos controles sobre o piso tem contorno claro de 2 px e afastamento de 4 px.
+As setas na tela e no teclado, o gesto lateral no trackpad e o arraste horizontal também permitem avançar ou voltar. Na entrada, a seta anterior fica desativada. No último destaque, a seta seguinte dá lugar ao atalho para a grade. O contador e o título anunciam a nova posição. O foco dos controles sobre o piso tem contorno claro de 2 px e afastamento de 4 px.
 
 Selecionar um quadro leva a câmera até ele. A base da tela passa a mostrar o nome, a legenda e as ações do projeto. O quadro selecionado e “Ver projeto” abrem o estudo de caso. A galeria guarda a seleção na sessão e retoma a visita no mesmo quadro ao voltar.
 
 ### Índice e ampliação
 
-O índice reúne miniatura, número e título. Escolher uma linha leva à obra correspondente. “Ampliar obra” abre um diálogo com a imagem inteira. Quando existe uma captura separada, “Ver interface” e “Ver obra” alternam as imagens. O diálogo usa a textura de papel e o botão em vinho.
+O índice reúne miniatura, número e título dos destaques e inclui um atalho para a grade de todos os projetos. Escolher uma linha leva à obra correspondente. “Ampliar obra” abre um diálogo com a imagem inteira. Quando existe uma captura separada, “Ver interface” e “Ver obra” alternam as imagens. O diálogo usa a textura de papel e o botão em vinho.
 
 Uma coleção vazia exibe o aviso de preparação da próxima exposição. Se a consulta falhar, o visitante pode tentar novamente.
 
