@@ -278,7 +278,7 @@ Na abertura, o nome, a especialidade e o link de projetos ficam no eixo central.
 
 A página inicial limita o conteúdo a 1.580 px. As seções têm até 44rem de largura e ficam no centro, com uma aguada escura atrás do texto e as duas margens visíveis. A biografia usa até 62ch por linha. A paisagem preenche toda a janela. A distância entre os blocos é proporcional à altura da tela. Até 780 px de largura, as seções ocupam todo o espaço disponível. A grade de tecnologias passa para quatro colunas até 720 px e para três até 470 px.
 
-A galeria ocupa `/projetos` e `/en/projects`. O corredor permanece à vista durante o percurso e ocupa a altura da janela (`100dvh`). Cada destaque acrescenta um trecho de rolagem de tamanho `gallery-step`. Depois do último quadro, a seção “Todos os projetos” reúne o acervo ativo em três colunas, ou duas até 680 px de largura. A grade preserva as molduras douradas e os títulos sobre papel.
+A galeria ocupa `/projetos` e `/en/projects`. O corredor permanece à vista durante o percurso e ocupa a altura da janela (`100dvh`). Cada destaque acrescenta um trecho de rolagem de tamanho `gallery-step`. Depois do último quadro, a seção “Todos os projetos” reúne o acervo ativo em três colunas, ou duas até 680 px de largura. A grade mantém as molduras douradas e exibe o nome de cada projeto na parede.
 
 As setas e o contador ficam à esquerda, as informações da obra no centro e o índice à direita. Até 835 px de largura e com pelo menos 501 px de altura, as informações ficam acima dos controles. Até 500 px de altura, a legenda sai de cena e o título fica menor.
 
@@ -323,6 +323,14 @@ A entrada mostra a extensão do corredor, o título “Galeria de projetos”, o
 As setas na tela e no teclado, o gesto lateral no trackpad e o arraste horizontal também permitem avançar ou voltar. Na entrada, a seta anterior fica desativada. No último destaque, a seta seguinte dá lugar ao atalho para a grade. O contador e o título anunciam a nova posição. O foco dos controles sobre o piso tem contorno claro de 2 px e afastamento de 4 px.
 
 Selecionar um quadro leva a câmera até ele. A base da tela passa a mostrar o nome, a legenda e as ações do projeto. O quadro selecionado e “Ver projeto” abrem o estudo de caso. A galeria guarda a seleção na sessão e retoma a visita no mesmo quadro ao voltar.
+
+### Pintura da sala e vista da coleção
+
+Ao seguir um link de Início para Projetos, uma primeira aguada de 140 ms sinaliza o clique nos navegadores com View Transitions. A paisagem permanece visível enquanto a sala se prepara e escurece em 340 ms. Cinco pinceladas de `pincel.webp` revelam o ponto de fuga, as paredes, o piso e o teto da sala ao longo de 1.050 ms. Os quadros surgem nas paredes e os controles aparecem por último. Ao acessar a galeria diretamente, o visitante já encontra a sala pronta.
+
+Depois do último destaque, a câmera recua. O quadro permanece visível enquanto os demais surgem ao redor, atrás das colunas. A volta refaz o movimento. Com movimento reduzido, o navegador abre a galeria diretamente e a grade segue o fluxo normal da página.
+
+Aponte para uma obra ou use o teclado para ler a descrição sobre papel. A etiqueta fica paralela à tela e fecha com Esc. Em uma tela sensível ao toque, o botão de informação abre a mesma descrição. A imagem continua disponível para selecionar ou abrir o projeto.
 
 ### Índice e ampliação
 

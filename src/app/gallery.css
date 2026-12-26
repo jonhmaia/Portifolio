@@ -123,3 +123,27 @@ footer.gallery-foot a:hover { color: var(--ruby); }
 }
 
 html:has(.gallery-lamp) .jm-nav::after { height: 1px; bottom: -1px; mask: none; background: var(--ruby); }
+
+.gallery-passage:not([hidden]) {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 140;
+  pointer-events: none;
+}
+
+html[data-gallery-passage]::view-transition-new(root),
+html[data-gallery-passage]::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+html[data-gallery-passage]::view-transition-old(root) {
+  z-index: 1;
+  animation: close-landscape 340ms ease-in both paused;
+}
+html[data-gallery-passage="fading"]::view-transition-old(root) {
+  animation-play-state: running;
+}
+@keyframes close-landscape { to { opacity: 0; } }

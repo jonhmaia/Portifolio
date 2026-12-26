@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { galleryWall } from './gallery-wall'
 import type { GalleryWork } from './project-card'
 
 const clamp = (value: number, max = 1) => Math.max(0, Math.min(value, max))
@@ -50,6 +51,9 @@ export function useGalleryCamera(works: GalleryWork[]) {
     const advance = axis()
     const approach = axis()
     const progress = axis()
+    const withdraw = axis()
+    const wall = galleryWall(path, hall, stage)
+    let exitLength = 0
     let start = 0
     let stride = 1
     let portrait = false
@@ -67,10 +71,13 @@ export function useGalleryCamera(works: GalleryWork[]) {
     let restingPoint = 0
 
     const measure = () => {
-      start = path.getBoundingClientRect().top + window.scrollY
-      stride = Math.max(1, (path.offsetHeight - hall.offsetHeight) / count)
       const width = stage.clientWidth
       const height = stage.clientHeight
+      exitLength = wall && !reduced.matches ? height : 0
+      if (exitLength) path.dataset.projection = ''
+      else wall?.reset()
+      start = path.getBoundingClientRect().top + window.scrollY
+      stride = Math.max(1, (path.offsetHeight - hall.offsetHeight - exitLength) / count)
       portrait = width < height * .9
       halfWidth = portrait ? .29 : .525
       entranceLens = Math.min(width * (portrait ? .94 : .55), height * .81)
@@ -85,6 +92,7 @@ export function useGalleryCamera(works: GalleryWork[]) {
       viewingLens = size * distance
       eyeHeight = (height / 2 - available * .465) / size - .05
       scene.style.setProperty('--half', halfWidth * unit + 'px')
+      if (exitLength) wall?.measure(size)
     }
 
     const readScroll = () => clamp((window.scrollY - start) / stride, count)
@@ -116,13 +124,28 @@ export function useGalleryCamera(works: GalleryWork[]) {
       // first, then ease in along the normal of the canvas, with no roll.
       const aligned = Math.sin(yaw)
       const focus = approach(aligned ** 6, dt, 10)
-      const x = aligned * mix(portrait ? .095 : .145, distance - halfWidth, focus)
+      let x = aligned * mix(portrait ? .095 : .145, distance - halfWidth, focus)
       const entry = clamp(along)
       const lens = mix(entranceLens, viewingLens, entry)
-      const eye = mix(portrait ? .115 : .074, eyeHeight, entry)
+      let eye = mix(portrait ? .115 : .074, eyeHeight, entry)
+      let depth = z
+      let pulling = false
+      if (wall && exitLength) {
+        const scroll = (window.scrollY - start - count * stride) / exitLength
+        const amount = clamp(scroll) * clamp(1 - 3 * (count - along))
+        const pull = withdraw(amount, dt, 15)
+        pulling = pull !== amount
+        const side = count % 2 ? 1 : -1
+        const projection = wall.project(pull, scroll, side, viewingLens / distance, eyeHeight)
+        if (projection) {
+          x += side * distance * (1 / projection.ratio - 1)
+          depth += projection.pan
+          eye += projection.eye - eyeHeight
+        }
+      }
       stage.style.perspective = lens + 'px'
-      scene.style.transform = `translateZ(${lens}px) rotateY(${-yaw}rad) translate3d(${-x * unit}px,${-eye * unit}px,${-z * unit}px)`
-      return z !== desiredZ || heading !== desiredTurn || along !== point || focus !== aligned ** 6
+      scene.style.transform = `translateZ(${lens}px) rotateY(${-yaw}rad) translate3d(${-x * unit}px,${-eye * unit}px,${-depth * unit}px)`
+      return pulling || z !== desiredZ || heading !== desiredTurn || along !== point || focus !== aligned ** 6
     }
 
     function tick(now: number) {
@@ -177,6 +200,10 @@ export function useGalleryCamera(works: GalleryWork[]) {
       paint(0)
     }
 
+    const changeMotion = () => {
+      measure()
+      align()
+    }
     measure()
     try {
       const slug = sessionStorage.getItem('maia:art')
@@ -199,12 +226,14 @@ export function useGalleryCamera(works: GalleryWork[]) {
     })
     observer.observe(path)
     observer.observe(stage)
+    if (wall) observer.observe(wall.plane)
     window.addEventListener('scroll', scroll, { passive: true })
-    reduced.addEventListener('change', align)
+    reduced.addEventListener('change', changeMotion)
     return () => {
       observer.disconnect()
+      wall?.reset()
       window.removeEventListener('scroll', scroll)
-      reduced.removeEventListener('change', align)
+      reduced.removeEventListener('change', changeMotion)
       cancelAnimationFrame(frame)
       window.clearTimeout(settle)
     }

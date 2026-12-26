@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import { Link } from '@/navigation'
 import { projectHref, type GalleryWork } from './project-card'
+import { ProjectHint } from './project-hint'
 import styles from './gallery.module.css'
 
 export interface ProjectsArchiveProps {
@@ -38,6 +39,34 @@ const plates: Record<string, [image: string, pt: string, en: string, labelPt?: s
   cashmed: ['medicina', 'Finanças para a saúde', 'Healthcare finance'],
 }
 
+// Short wall labels for the curated illustrations, in the order PT / EN.
+const notes: Record<string, [string, string]> = {
+  mercurio: [
+    'Um CRM que ajuda a equipe de vendas a recuperar carrinhos abandonados com o apoio de um agente de IA.',
+    'A CRM that helps sales teams win back customers who leave items in their cart, with support from an AI agent.',
+  ],
+  templo: [
+    'Empresas distribuem treinamentos de segurança do trabalho. Os colaboradores assistem a aulas curtas, fazem testes e solicitam certificados.',
+    'Employers assign safety training. Workers watch short lessons, take quizzes and request certificates.',
+  ],
+  academia: [
+    'Uma plataforma de ensino em que a equipe organiza cursos e os alunos assistem às videoaulas na área de membros.',
+    'A learning platform where instructors organize courses and students watch video lessons in a members’ area.',
+  ],
+  viagem: [
+    'O sistema por trás deste portfólio reúne a gestão de projetos e artigos em dois idiomas com o apoio de agentes de IA.',
+    'The publishing system behind this portfolio manages projects and articles in two languages with help from AI agents.',
+  ],
+  cidade: [
+    'Uma plataforma com IA para administrar vários condomínios, mantendo os dados de cada um separados.',
+    'An AI platform for managing multiple condominiums while keeping each property’s data separate.',
+  ],
+  medicina: [
+    'Médicos e clínicas podem antecipar recebíveis e acompanhar o fluxo de caixa em um só lugar.',
+    'Doctors and clinics can get paid early on outstanding invoices and track cash flow in one place.',
+  ],
+}
+
 function toWork(entry: Entry, locale: string): GalleryWork {
   const copy = entry.translations?.find(t => t.language === locale)
     ?? entry.translations?.find(t => t.language === 'pt-BR')
@@ -49,6 +78,7 @@ function toWork(entry: Entry, locale: string): GalleryWork {
     title,
     label: plate?.[en ? 4 : 3] || title.split(' — ')[0],
     caption: plate?.[en ? 2 : 1] || copy?.short_description || entry.short_description || '',
+    description: (plate && notes[plate[0]]?.[en ? 1 : 0]) || copy?.short_description || entry.short_description || title,
     artwork: plate ? '/galeria/' + plate[0] + '.webp' : entry.cover_image_url || '/galeria/viagem.webp',
     screenshot: plate ? entry.cover_image_url : null,
   }
@@ -78,28 +108,35 @@ export async function ProjectsArchive({ params }: ProjectsArchiveProps) {
       )}
       {works.length > 0 && (
         <section id="acervo" className={styles.catalog} aria-labelledby="catalog-title" tabIndex={-1}>
-          {featured.length ? (
-            <h2 id="catalog-title">{en ? 'All projects' : 'Todos os projetos'}</h2>
-          ) : (
-            <h1 id="catalog-title">{en ? 'All projects' : 'Todos os projetos'}</h1>
-          )}
-          <ul className={styles.grid}>
-            {works.map(work => (
-              <li key={work.slug}>
-                <Link href={projectHref(work)} className={styles.print} aria-label={work.title}>
-                  <span className={styles.mount}>
-                    <Image src={work.artwork} fill unoptimized alt="" />
-                  </span>
-                  <span className={styles.name}>{work.label} <ArrowUpRight size={16} aria-hidden /></span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          {featured.length > 0 && (
-            <a className={styles.back} href="#galeria">
-              <ArrowUp size={16} aria-hidden />{en ? 'Back to the gallery' : 'Voltar à galeria'}
-            </a>
-          )}
+          <div className={styles.salon} data-salon="">
+            <div className={styles.hanging} data-hanging="">
+              {featured.length ? (
+                <h2 id="catalog-title">{en ? 'All projects' : 'Todos os projetos'}</h2>
+              ) : (
+                <h1 id="catalog-title">{en ? 'All projects' : 'Todos os projetos'}</h1>
+              )}
+              <ul className={styles.grid}>
+                {works.map(work => (
+                  <li key={work.slug} data-slot={work.slug === featured.at(-1)?.slug ? 'last' : 'work'}>
+                    <ProjectHint work={work}>
+                      <Link href={projectHref(work)} className={styles.print} aria-label={work.title}>
+                        <span data-mount="" className={styles.mount}>
+                          <Image src={work.artwork} fill unoptimized alt="" />
+                        </span>
+                        <span className={styles.name}>{work.label} <ArrowUpRight size={16} aria-hidden /></span>
+                      </Link>
+                    </ProjectHint>
+                    <ProjectHint work={work} en={en} />
+                  </li>
+                ))}
+              </ul>
+              {featured.length > 0 && (
+                <a className={styles.back} href="#galeria">
+                  <ArrowUp size={16} aria-hidden />{en ? 'Back to the gallery' : 'Voltar à galeria'}
+                </a>
+              )}
+            </div>
+          </div>
         </section>
       )}
     </main>

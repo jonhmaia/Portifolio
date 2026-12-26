@@ -635,6 +635,26 @@
         "purpose": "Tinta sobre o link de projetos na abertura."
       },
       {
+        "name": "gallery-wash",
+        "value": "140ms",
+        "purpose": "Primeira aguada ao seguir o link para a galeria."
+      },
+      {
+        "name": "gallery-darken",
+        "value": "340ms",
+        "purpose": "O rio escurece ao abrir a galeria."
+      },
+      {
+        "name": "gallery-paint",
+        "value": "1050ms",
+        "purpose": "Cinco pinceladas revelam a sala."
+      },
+      {
+        "name": "gallery-tooltip",
+        "value": "140ms",
+        "purpose": "Entrada da descrição de uma obra."
+      },
+      {
         "name": "gallery-settle",
         "value": "290ms",
         "purpose": "Espera após a rolagem para alinhar a câmera com a obra mais próxima."
@@ -815,6 +835,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "af040a6e93f6d388f7f7708533ff260d27c8fab5c6e2dc07489c906cb83708bf"
+    "digest": "2a61a6c24a9f75dace7a238724d99950b85a8d51649b1c447995933ab2c40276"
   }
 }

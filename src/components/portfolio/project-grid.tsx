@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, LayoutGrid, List, Max
 import { Link } from '@/navigation'
 import { ProjectCard, projectHref, type GalleryWork } from './project-card'
 import { useGalleryCamera } from './use-gallery-camera'
+import { ProjectHint } from './project-hint'
 import styles from './gallery.module.css'
 
 interface Props {
@@ -138,9 +139,12 @@ export function ProjectGrid({ works, en, failed, children }: Props) {
                   <h2>{active.label}</h2>
                   <p>{active.caption}</p>
                   <div className={styles.actions}>
-                    <Link data-study="" className={styles.visit} href={projectHref(active)}>
-                      {en ? 'View project' : 'Ver projeto'} <ArrowUpRight size={18} aria-hidden />
-                    </Link>
+                    <ProjectHint work={active}>
+                      <Link data-study="" className={styles.visit} href={projectHref(active)}>
+                        {en ? 'View project' : 'Ver projeto'} <ArrowUpRight size={18} aria-hidden />
+                      </Link>
+                    </ProjectHint>
+                    <ProjectHint work={active} en={en} />
                     <button className={styles.expand} onClick={() => open('art')}
                       aria-label={en ? 'Enlarge artwork' : 'Ampliar obra'}>
                       <Maximize2 size={17} aria-hidden />
