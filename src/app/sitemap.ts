@@ -7,11 +7,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPaths = [
     ['', 1, 'monthly'],
     ['/projetos', 0.9, 'weekly'],
+    ['/laboratorio', 0.9, 'weekly'],
     ['/blog', 0.9, 'weekly'],
     ['/curriculo', 0.75, 'monthly'],
     ['/contact', 0.75, 'monthly'],
     ['/en', 0.9, 'monthly'],
     ['/en/projects', 0.85, 'weekly'],
+    ['/en/lab', 0.85, 'weekly'],
     ['/en/blog', 0.85, 'weekly'],
     ['/en/resume', 0.7, 'monthly'],
     ['/en/contact', 0.7, 'monthly'],

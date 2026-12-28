@@ -4,11 +4,11 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CS
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { useTheme } from 'next-themes'
 import Image from 'next/image'
-import { ArrowRight, LayoutGrid, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, LayoutGrid, Pause, Play, Square, Waves, X } from 'lucide-react'
 import { Link } from '@/navigation'
 import { MotionArt } from '../motion-art'
-import type { CorridorScene } from './scene'
-import styles from './corridor.module.css'
+import type { GalleryScene } from './scene'
+import styles from './river-gallery.module.css'
 
 export interface Work {
   slug: string
@@ -17,6 +17,7 @@ export interface Work {
   caption: string
   description: string
   art: string
+  poster?: string
   loop: string | null
   /** Width over height of the picture. */
   ratio: number
@@ -41,7 +42,7 @@ const recall = (works: Work[]) => {
   } catch { return -1 }
 }
 
-// Corridor or grid: the visitor's choice, kept for the next visit.
+// Keep the visitor's choice between the river and the full collection.
 const watchers = new Set<() => void>()
 let gridChosen: boolean | null = null
 const readView = () => {
@@ -56,11 +57,11 @@ const watchView = (update: () => void) => {
 }
 const chooseView = (grid: boolean) => {
   gridChosen = grid
-  try { localStorage.setItem('maia:view', grid ? 'grid' : 'corridor') } catch { /* Lasts for this visit. */ }
+  try { localStorage.setItem('maia:view', grid ? 'grid' : 'river') } catch { /* Lasts for this visit. */ }
   watchers.forEach(update => update())
 }
 
-export function Corridor({ works, en }: { works: Work[]; en: boolean }) {
+export function RiverGallery({ works, en }: { works: Work[]; en: boolean }) {
   const walk = useRef<HTMLDivElement>(null)
   const hall = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -68,23 +69,22 @@ export function Corridor({ works, en }: { works: Work[]; en: boolean }) {
   const tag = useRef<HTMLDivElement>(null)
   const root = useRef<HTMLDivElement>(null)
   const station = useRef(0)
-  const scene = useRef<CorridorScene | null>(null)
+  const scene = useRef<GalleryScene | null>(null)
   const opener = useRef<HTMLElement | null>(null)
   const heldAt = useRef(0)
   const finger = useRef({ x: 0, y: 0, moved: 0 })
   const [current, setCurrent] = useState(0)
   const [opened, setOpened] = useState<number | null>(null)
   const [hovered, setHovered] = useState(-1)
-  const [failed, setFailed] = useState(false)
-  const grid = useSyncExternalStore(watchView, readView, () => false) || failed
+  const [live, setLive] = useState(false)
+  const [paused, setPaused] = useState(false)
+  const grid = useSyncExternalStore(watchView, readView, () => false)
   const { resolvedTheme } = useTheme()
   const dark = resolvedTheme !== 'light'
   const night = useRef(dark)
   const count = works.length
   const active = works[current]
-  // Past the last project the corridor starts over, so a frame further down
-  // can belong to a project that already has its place in the list.
-  const shown = opened === null ? null : works[opened % count]
+  const shown = opened === null ? null : works[opened]
 
   const stride = useCallback(() => {
     const path = walk.current
@@ -127,18 +127,23 @@ export function Corridor({ works, en }: { works: Work[]; en: boolean }) {
   useEffect(() => {
     const room = hall.current
     const surface = canvas.current
-    if (grid || !room || !surface || !count) return
+    // Hydration starts on the river. Let the saved grid restore its own
+    // scroll position before a river scene can consume the saved project.
+    if (grid || readView() || !room || !surface || !count) return
     let gone = false
-    let made: CorridorScene | null = null
+    let made: GalleryScene | null = null
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
     const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
-    // Coming from the home page, the ink needs a moment to open the view.
-    const inked = 'galleryPassage' in document.documentElement.dataset
+    const arrive = (next: number) => {
+      station.current = next
+      setCurrent(next)
+    }
 
     const follow = () => {
       const { start, step } = stride()
-      made?.walk((window.scrollY - start) / step)
-      // Walking on puts an open picture back on its wall.
+      const next = (window.scrollY - start) / step
+      if (made) made.walk(next)
+      else arrive(Math.min(count - 1, Math.max(0, Math.round(next))))
       if (Math.abs(window.scrollY - heldAt.current) > 56) setOpened(null)
     }
     const measure = () => {
@@ -151,33 +156,38 @@ export function Corridor({ works, en }: { works: Work[]; en: boolean }) {
 
     const left = recall(works)
     const at = left < 0 ? station.current : left
-    if (at > 0) go(at)
+    if (at > 0 || left === 0) go(at)
+    heldAt.current = window.scrollY
+    size.observe(room)
+    window.addEventListener('scroll', follow, { passive: true })
+    follow()
 
-    void import('./scene').then(({ createCorridor }) => {
+    // The still views keep the same scroll stops, links and details if a
+    // device has no WebGL or loses the context during the journey.
+    const fallback = () => {
       if (gone) return
-      made = createCorridor(surface, works, {
-        dark: night.current, calm, still: calm || !!saving, delay: inked ? .4 : 0,
-        onStation: next => {
-          station.current = next
-          setCurrent(next)
-        },
+      sight.disconnect()
+      made?.dispose()
+      made = scene.current = null
+      setLive(false)
+      setHovered(-1)
+      follow()
+    }
+    void import('./scene').then(({ createGallery }) => {
+      if (gone) return
+      made = scene.current = createGallery(surface, works, {
+        dark: night.current, calm, still: calm || !!saving,
+        onStation: arrive,
         onHover: setHovered,
+        onFirstFrame: () => setLive(true),
         onTint: (i, color) => room.style.setProperty(`--tint-${i}`, color),
-        onLost: () => setFailed(true),
+        onLost: fallback,
       })
-      scene.current = made
       made.resize()
       const { start, step } = stride()
       made.walk((window.scrollY - start) / step, true)
-      heldAt.current = window.scrollY
-      size.observe(room)
       sight.observe(room)
-      window.addEventListener('scroll', follow, { passive: true })
-      room.dataset.ready = ''
-    }).catch(error => {
-      console.warn('The corridor needs WebGL 2:', error)
-      if (!gone) setFailed(true)
-    })
+    }).catch(fallback)
     return () => {
       gone = true
       size.disconnect()
@@ -185,6 +195,8 @@ export function Corridor({ works, en }: { works: Work[]; en: boolean }) {
       window.removeEventListener('scroll', follow)
       made?.dispose()
       scene.current = null
+      setLive(false)
+      setHovered(-1)
     }
   }, [count, go, grid, stride, works])
 
@@ -194,11 +206,15 @@ export function Corridor({ works, en }: { works: Work[]; en: boolean }) {
     if (left >= 0) root.current?.querySelectorAll('li')[left]?.scrollIntoView({ block: 'center', behavior: 'instant' })
   }, [grid, works])
 
+  useEffect(() => {
+    scene.current?.pause(paused)
+  }, [live, paused])
+
   // The empty slot in the panel tells the scene where the picture lands.
   useEffect(() => {
     if (opened !== null && slot.current) scene.current?.frame(slot.current.getBoundingClientRect())
     scene.current?.open(opened)
-  }, [opened])
+  }, [opened, live])
 
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
@@ -209,13 +225,17 @@ export function Corridor({ works, en }: { works: Work[]; en: boolean }) {
       if (!room || room.top < -5 || room.bottom > innerHeight + 5 || document.querySelector('[role="menu"]')) return
       if (opened === null) {
         event.preventDefault()
+        if (!scene.current) {
+          go(station.current + (event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1))
+          return
+        }
         pressed.add(event.key)
         turn()
         return
       }
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
       event.preventDefault()
-      const next = opened % count + (event.key === 'ArrowLeft' ? -1 : 1)
+      const next = opened + (event.key === 'ArrowLeft' ? -1 : 1)
       if (next < 0 || next >= count) return
       go(next)
       setOpened(next)
@@ -269,46 +289,42 @@ export function Corridor({ works, en }: { works: Work[]; en: boolean }) {
   }
 
   const words = en ? {
-    gallery: 'Project gallery', open: 'Open', as: 'View as', corridor: 'Corridor', grid: 'Grid', close: 'Close', view: 'View project',
-    next: 'Next', made: 'Made with', site: 'Live at', hint: 'Scroll to walk · mouse or arrow keys to look around · click to open', touch: 'Scroll to walk · swipe sideways to look around',
-    all: 'All projects', jump: 'Go to',
+    gallery: 'Project gallery', open: 'Open', as: 'View as', river: 'River', grid: 'Grid', close: 'Close', view: 'View project',
+    next: 'Next', made: 'Made with', site: 'Live at', hint: 'Scroll downriver · Click a project to open it', touch: 'Swipe up to explore · Tap a project to open it',
+    motion: paused ? 'Resume animation' : 'Pause animation',
+    all: 'All projects', projects: 'Projects', jump: 'Go to',
+    play: 'Play preview of', stop: 'Stop preview of',
   } : {
-    gallery: 'Galeria de projetos', open: 'Abrir', as: 'Ver em', corridor: 'Corredor', grid: 'Grade', close: 'Fechar', view: 'Ver projeto',
-    next: 'Próximo', made: 'Feito com', site: 'No ar em', hint: 'Role para andar · mouse ou setas para olhar em volta · clique para abrir', touch: 'Role para andar · arraste de lado para olhar',
-    all: 'Todos os projetos', jump: 'Ir para',
+    gallery: 'Galeria de projetos', open: 'Abrir', as: 'Ver em', river: 'Rio', grid: 'Grade', close: 'Fechar', view: 'Ver projeto',
+    next: 'Próximo', made: 'Feito com', site: 'No ar em', hint: 'Role para descer o rio · Clique em um projeto para abrir', touch: 'Deslize para navegar · Toque no projeto para abrir',
+    motion: paused ? 'Retomar animação' : 'Pausar animação',
+    all: 'Todos os projetos', projects: 'Projetos', jump: 'Ir para',
+    play: 'Reproduzir prévia de', stop: 'Parar prévia de',
   }
   const tint = (i: number) => ({ '--tint': `var(--tint-${i % count}, var(--type))` }) as CSSProperties
 
   return (
     <MotionConfig reducedMotion="user" transition={{ duration: .5, ease: glide }}>
-      <div ref={root} id="galeria" className={styles.gallery}>
+      <div ref={root} id="galeria" className={styles.gallery}
+        data-exhibit={grid ? 'grid' : undefined} data-wire={grid ? 'flat' : undefined}>
       {grid ? (
-        <section className={styles.wall} data-exhibit="" data-wire="flat">
-          <h1>{words.all}</h1>
-          <ol className={styles.grid}>
-            {works.map((work, i) => (
-              <motion.li key={work.slug} data-wide={work.ratio > 1 || undefined} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: .55, ease: glide, delay: Math.min(i, 9) * .04 }}>
-                <Link href={href(work)} onClick={() => remember(work)}>
-                  <span className={styles.cover} style={{ aspectRatio: work.ratio }}>
-                    {work.loop ? <MotionArt loop={work.loop} still={work.art} />
-                      : <Image src={work.art} alt="" fill sizes="(max-width: 700px) 46vw, 24vw" />}
-                  </span>
-                  <span className={styles.number}>{pad(i + 1)}</span>
-                  <strong>{work.label}</strong>
-                  <span className={styles.what}>{work.caption}</span>
-                </Link>
-              </motion.li>
-            ))}
-          </ol>
-        </section>
+        <h1 className={styles.collectionTitle}>{words.projects} <sup>({pad(count)})</sup></h1>
       ) : (
       <div ref={walk} className={styles.walk} style={{ '--steps': count - 1 + .4 } as CSSProperties}>
-        <section ref={hall} className={styles.hall} data-exhibit="" data-wire="" aria-label={words.gallery}
+        <section ref={hall} className={styles.hall} data-exhibit="river" data-wire="" aria-label={words.gallery}
+          data-ready={live ? '' : undefined}
           data-open={shown ? '' : undefined} data-over={hovered >= 0 ? '' : undefined}
           onPointerMove={point} onPointerLeave={() => scene.current?.point(null)}
           onPointerDown={event => { finger.current = { x: event.clientX, y: event.clientY, moved: 0 } }}>
+          {!live && !shown && <div className={`${styles.landscape} river-loading`} aria-hidden />}
           <canvas ref={canvas} className={styles.view} onClick={press} aria-hidden />
+          {!live && !shown && (
+            <button type="button" className={styles.still} onClick={() => open(current)}
+              data-water={current % 2 === 1 || undefined} aria-label={`${words.open} ${active.label}`}
+              style={{ '--ratio': active.ratio } as CSSProperties}>
+              <Image src={active.art} alt="" unoptimized fill sizes="(max-width: 800px) 72vw, 44vw" />
+            </button>
+          )}
           <h1 className="sr-only">{words.gallery}</h1>
 
           <div className={styles.now} inert={!!shown}>
@@ -334,13 +350,15 @@ export function Corridor({ works, en }: { works: Work[]; en: boolean }) {
           </nav>
 
           <div ref={tag} className={styles.tag} style={hovered >= 0 ? tint(hovered) : undefined} aria-hidden>
-            <span>{words.open}</span> {hovered >= 0 && works[hovered % count].label}
+            <span>{words.open}</span> {hovered >= 0 && works[hovered].label}
           </div>
 
           <div className={styles.panel} role="dialog" aria-label={shown?.title} inert={!shown}>
             {/* The picture itself is drawn by the scene, right over this link. */}
             <div ref={slot} className={styles.slot} data-wide={!!shown && shown.ratio > 1 || undefined} style={{ '--ratio': shown?.ratio } as CSSProperties}>
-              {shown && <Link href={href(shown)} onClick={() => remember(shown)} tabIndex={-1} aria-hidden />}
+              {shown && <Link href={href(shown)} onClick={() => remember(shown)} tabIndex={-1} aria-hidden>
+                {!live && <Image src={shown.art} alt="" fill unoptimized />}
+              </Link>}
             </div>
             <AnimatePresence mode="popLayout">
               {shown && opened !== null && (
@@ -383,24 +401,80 @@ export function Corridor({ works, en }: { works: Work[]; en: boolean }) {
         </section>
       </div>
       )}
-      {!failed && (
         <div className={styles.selector} role="group" aria-label={words.as} inert={!!shown}>
-          <button type="button" aria-pressed={!grid} onClick={() => chooseView(false)}>
-            <svg viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-              <path d="M1.5 1.5h15v15h-15zM6.5 6.5h5v5h-5zM1.5 1.5l5 5M16.5 1.5l-5 5M16.5 16.5l-5-5M1.5 16.5l5-5" />
-            </svg>
-            {words.corridor}
+          {live && !grid && (
+            <button type="button" className={styles.pause} aria-label={words.motion} title={words.motion} onClick={() => setPaused(!paused)}>
+              {paused ? <Play size={17} aria-hidden /> : <Pause size={17} aria-hidden />}
+            </button>
+          )}
+          <button type="button" aria-label={words.river} aria-pressed={!grid} onClick={() => {
+            if (grid) window.scrollTo({ top: 0, behavior: 'instant' })
+            chooseView(false)
+          }}>
+            <Waves size={18} strokeWidth={1.8} aria-hidden /><span>{words.river}</span>
           </button>
-          <button type="button" aria-pressed={grid} onClick={() => {
+          <button type="button" aria-label={words.grid} aria-pressed={grid} onClick={() => {
             if (!grid) window.scrollTo({ top: 0, behavior: 'instant' })
             chooseView(true)
           }}>
-            <LayoutGrid size={17} strokeWidth={1.8} aria-hidden />{words.grid}
+            <LayoutGrid size={17} strokeWidth={1.8} aria-hidden /><span>{words.grid}</span>
           </button>
         </div>
-      )}
+        {grid && <Collection works={works} words={words} paused={paused} />}
       </div>
       <noscript>{works.map(work => <p key={work.slug}><Link href={href(work)}>{work.title}</Link></p>)}</noscript>
     </MotionConfig>
+  )
+}
+
+function Collection({ works, words, paused }: {
+  works: Work[]
+  words: { all: string; play: string; stop: string }
+  paused: boolean
+}) {
+  const [preview, setPreview] = useState<{ index: number; manual: boolean } | null>(null)
+
+  return (
+    <ol className={styles.grid} aria-label={words.all}>
+      {works.map((work, i) => {
+        const wide = work.ratio > 1
+        const poster = work.poster ?? work.art
+        const active = preview?.index === i ? preview : null
+        const previewFilm = () => {
+          if (!work.loop || paused || active) return
+          if (matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches) return
+          setPreview({ index: i, manual: false })
+        }
+        return (
+          <li key={work.slug} data-wide={wide || undefined}>
+            <Link href={href(work)} onClick={() => remember(work)}
+              onPointerMove={event => { if (event.pointerType !== 'touch') previewFilm() }}
+              onPointerLeave={() => { if (active && !active.manual) setPreview(null) }}
+              onFocus={event => { if (event.currentTarget.matches(':focus-visible')) previewFilm() }}
+              onBlur={() => { if (active) setPreview(null) }}>
+              <span className={styles.cover} style={{ aspectRatio: work.ratio }}>
+                <Image src={poster} alt="" fill
+                  sizes={wide ? '(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 30vw'
+                    : '(max-width: 900px) 45vw, 22vw'} />
+                {work.loop && active && <MotionArt loop={work.loop} manual={active.manual} />}
+              </span>
+              <span className={styles.caption}>
+                <span className={styles.number} aria-hidden>{pad(i + 1)}</span>
+                <strong>{work.label}</strong>
+                <ArrowUpRight aria-hidden strokeWidth={1.65} />
+                {work.caption && <span className={styles.what}>{work.caption}</span>}
+              </span>
+            </Link>
+            {work.loop && (
+              <button type="button" className={styles.preview}
+                aria-label={`${active?.manual ? words.stop : words.play} ${work.label}`}
+                onClick={() => setPreview(active?.manual ? null : { index: i, manual: true })}>
+                {active?.manual ? <Square size={14} fill="currentColor" aria-hidden /> : <Play size={17} aria-hidden />}
+              </button>
+            )}
+          </li>
+        )
+      })}
+    </ol>
   )
 }

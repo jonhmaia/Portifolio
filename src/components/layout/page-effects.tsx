@@ -7,11 +7,12 @@ import { InkTrail } from './ink-trail'
 import { InkTransition } from './ink-transition'
 
 export function PageEffects() {
-  const gallery = isGalleryPath(usePathname())
+  const pathname = usePathname()
+  const gallery = isGalleryPath(pathname)
   return (
     <>
       <GalleryPassage />
-      {!gallery && <><InkTransition /><InkTrail /></>}
+      {!gallery && pathname !== '/laboratorio' && <><InkTransition /><InkTrail /></>}
     </>
   )
 }

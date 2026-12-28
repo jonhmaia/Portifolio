@@ -1,5 +1,27 @@
 // Database Types for Supabase
 
+export type LabKind = 'repository' | 'skill' | 'tool' | 'experiment'
+
+export type LabEntry = {
+  kind: LabKind
+  title: string
+  title_en: string
+  summary: string
+  summary_en: string
+  tags: string[]
+  result: string
+  result_en: string
+  command: string
+  repository_url: string
+  demo_url: string
+  download_url: string
+  image_url: string
+  display_order: number
+  is_published: boolean
+}
+
+export type LabItem = LabEntry & { id: string; created_at: string }
+
 export type ProjectStatus = 'dev' | 'concluido' | 'pausado' | 'arquivado'
 export type ArticleStatus = 'draft' | 'published'
 export type TechnologyCategory = 'language' | 'framework' | 'lib' | 'db' | 'tool' | 'other'

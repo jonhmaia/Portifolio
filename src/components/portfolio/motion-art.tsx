@@ -3,10 +3,10 @@
 import { useEffect, useRef } from 'react'
 
 /**
- * A silent loop hung in place of a painting. It only runs while it can be
- * seen, and visitors who prefer less motion or less data keep the still.
+ * Silent loops play only in view. With reduced motion or data saving, a
+ * visitor can still explicitly start a preview using its play button.
  */
-export function MotionArt({ loop, still }: { loop: string; still: string }) {
+export function MotionArt({ loop, still, manual = false }: { loop: string; still?: string; manual?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null)
   useEffect(() => {
     const video = ref.current
@@ -18,7 +18,7 @@ export function MotionArt({ loop, still }: { loop: string; still: string }) {
     const behind = () => salon?.style.visibility === 'hidden' && !salon.hasAttribute('data-pulling')
     let near = false
     const update = () => {
-      if (near && !calm.matches && !connection?.saveData && !behind()) {
+      if (near && (manual || (!calm.matches && !connection?.saveData)) && !behind()) {
         if (!video.paused) return
         // Join the copy that is already playing, so the last painting does
         // not jump when the corridor hands it over to the wall.
@@ -38,7 +38,8 @@ export function MotionArt({ loop, still }: { loop: string; still: string }) {
       calm.removeEventListener('change', update)
       video.pause()
     }
-  }, [])
+  }, [manual])
   return <video ref={ref} src={loop} poster={still} muted loop playsInline preload="none"
+    onPlaying={event => { event.currentTarget.dataset.playing = '' }}
     disablePictureInPicture disableRemotePlayback tabIndex={-1} aria-hidden />
 }

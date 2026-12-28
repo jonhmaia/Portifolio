@@ -1,11 +1,18 @@
 .scene {
+  --still: url('/nanquim/nascente.webp');
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100dvh;
   overflow: clip;
   pointer-events: none;
-  background: var(--ink) url('/nanquim/nascente.webp') 18% center / cover no-repeat;
+  background: var(--ink) var(--still) 18% center / cover no-repeat;
+}
+
+/* The stills also cover the first paint, before the river is ready. */
+:global(html.light) .scene {
+  background-image: var(--still), linear-gradient(#769aac, #cbbca4 29%, #627c77 54%, #436372 83%);
+  background-blend-mode: screen, normal;
 }
 
 .frame {
@@ -18,14 +25,19 @@
 
 .scene[data-still] { background-position: center; }
 .scene[data-still="nascente"] { background-position: 18% center; }
-.scene[data-still="varanda"] { background-image: url('/nanquim/varanda.webp'); background-position: 56% center; }
-.scene[data-still="corrente"] { background-image: url('/nanquim/corrente.webp'); background-position: 63% center; }
-.scene[data-still="ponte"] { background-image: url('/nanquim/ponte.webp'); }
-.scene[data-still="vigas"] { background-image: url('/nanquim/vigas.webp'); }
-.scene[data-still="curva"] { background-image: url('/nanquim/curva.webp'); }
-.scene[data-still="casa"] { background-image: url('/nanquim/casa.webp'); background-position: 69% center; }
+.scene[data-still="varanda"] { --still: url('/nanquim/varanda.webp'); background-position: 56% center; }
+.scene[data-still="corrente"] { --still: url('/nanquim/corrente.webp'); background-position: 63% center; }
+.scene[data-still="ponte"] { --still: url('/nanquim/ponte.webp'); }
+.scene[data-still="vigas"] { --still: url('/nanquim/vigas.webp'); }
+.scene[data-still="curva"] { --still: url('/nanquim/curva.webp'); }
+.scene[data-still="casa"] { --still: url('/nanquim/casa.webp'); background-position: 69% center; }
 
 .scene[data-live] .frame { opacity: 1; }
+
+:global(html[data-gallery-passage='dive']) .scene {
+  transform-origin: 50% 0;
+  scale: calc(1 + .12 * var(--immersion));
+}
 
 .motion {
   display: grid;

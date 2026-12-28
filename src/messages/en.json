@@ -1,5 +1,6 @@
 {
   "nav": {
+    "laboratory": "Lab",
     "home": "Home",
     "projects": "Projects",
     "blog": "Blog",
@@ -69,6 +70,7 @@
   },
   "admin": {
     "sidebar": {
+      "laboratory": "Lab",
       "home": "Home",
       "dashboard": "Dashboard",
       "projects": "Projects",

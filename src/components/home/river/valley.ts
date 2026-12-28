@@ -1,6 +1,6 @@
 import {
   BufferGeometry, DoubleSide, Float32BufferAttribute, Mesh, MirroredRepeatWrapping, PlaneGeometry,
-  Scene, ShaderMaterial, Vector4, type Texture,
+  Scene, ShaderMaterial, Vector4, type IUniform, type Texture,
 } from 'three'
 import { buildBridge } from './bridge'
 
@@ -32,11 +32,23 @@ const vertexShader = /* glsl */ `
 `
 
 const wash = /* glsl */ `
+  uniform bool daylight;
   varying vec2 coords;
   varying vec3 world;
   vec3 haze(vec3 color) {
     if(world.y < -.01) discard;
     float d = distance(cameraPosition, world);
+    if (daylight) {
+      // Keep the strokes of the original print, from cool ink in the
+      // foreground through sunlit leaves to pale, distant riverbanks.
+      float tone = dot(color, vec3(.34, .55, .11));
+      vec3 shade = mix(vec3(.105, .19, .215), vec3(.51, .61, .59), smoothstep(.015, .24, tone));
+      vec3 lit = mix(shade, vec3(1., .935, .78), smoothstep(.2, .86, tone));
+      lit += (color - tone) * .56;
+      float distanceFog = smoothstep(6., 58., d);
+      vec3 air = mix(vec3(1., .93, .795), vec3(.74, .82, .85), smoothstep(.0, 14., world.y));
+      return mix(lit, air, .08 + .83 * distanceFog);
+    }
     float fog = smoothstep(9., 83., d);
     vec3 mist = vec3(.60,.54,.47) * (1.-.72*smoothstep(0., 16.,world.y));
     return mix(color,mist,fog*.8);
@@ -44,7 +56,7 @@ const wash = /* glsl */ `
 `
 
 // A curved backdrop keeps the horizon fixed as the view turns with the river.
-function horizon(map: Texture) {
+function horizon(map: Texture, daylight: IUniform<boolean>) {
   map.wrapS = MirroredRepeatWrapping
   const dome = new PlaneGeometry(1, 1, 96)
   const position = dome.getAttribute('position')
@@ -53,7 +65,7 @@ function horizon(map: Texture) {
     position.setXYZ(i, 203 * Math.sin(angle), 260 * (position.getY(i) + .5) - 2, -203 * Math.cos(angle))
   }
   return new Mesh(dome, new ShaderMaterial({
-    side: DoubleSide, uniforms: { art: { value: map } },
+    side: DoubleSide, uniforms: { art: { value: map }, daylight },
     // Place the painted moon at a fixed point in the sky. Project its disc
     // separately so the curvature of the backdrop never stretches it.
     vertexShader: `
@@ -71,6 +83,7 @@ function horizon(map: Texture) {
       varying vec2 coords;
       varying vec3 lunar;
       uniform sampler2D art;
+      uniform bool daylight;
       void main(){
         vec2 uv = vec2(coords.x * 1.36 - .18, coords.y);
         vec2 center = vec2(.5747,.4055);
@@ -79,6 +92,18 @@ function horizon(map: Texture) {
         vec2 local = lunar.xy/lunar.z;
         float d = length(local);
         vec3 disc = texture2D(art, center + local * vec2(.0079,.0158)).rgb;
+        if (daylight) {
+          // Light the existing ridgelines through the painted mist. The
+          // solar disc shares the moon's projection in the mirror pass.
+          vec3 high = mix(vec3(.98, .818, .68), vec3(.47, .642, .74), smoothstep(.26, .53, uv.y));
+          vec3 air = mix(vec3(.48, .605, .66), high, smoothstep(.18, .39, uv.y));
+          float mist = smoothstep(.055, .8, sky.r);
+          sky = mix(air, vec3(1., .962, .845), mist);
+          sky = mix(sky, vec3(1., .853, .642), .68 * exp(-.38 * d * d));
+          disc = vec3(.95, .82, .66) + disc * vec3(.1, .17, .27);
+          gl_FragColor = vec4(mix(disc, sky, smoothstep(.98, 1.01, d)), 1.);
+          return;
+        }
         sky += vec3(.28,.23,.17) * exp(-4.*abs(d-1.));
         gl_FragColor = vec4(mix(disc*1.18, sky, smoothstep(.98,1.01,d)), 1.);
       }
@@ -86,7 +111,7 @@ function horizon(map: Texture) {
   }))
 }
 
-function terrain(side: number, noiseMap: Texture) {
+function terrain(side: number, noiseMap: Texture, daylight: IUniform<boolean>) {
   const points: number[] = []
   const faces: number[] = []
   const steps = 24
@@ -108,7 +133,7 @@ function terrain(side: number, noiseMap: Texture) {
   bank.setIndex(faces)
   return new Mesh(bank, new ShaderMaterial({
     vertexShader, side: DoubleSide,
-    uniforms: { ink: { value: noiseMap } },
+    uniforms: { ink: { value: noiseMap }, daylight },
     fragmentShader: wash + `
       uniform sampler2D ink;
       void main(){
@@ -131,10 +156,10 @@ const sprites = [
   [0, 0, 1536, 1005],
 ]
 
-export function buildValley(scene: Scene, [sky, forest, house]: Texture[], noiseMap: Texture) {
-  const hills = horizon(sky)
-  scene.add(hills, terrain(-1, noiseMap), terrain(1, noiseMap))
-  buildBridge(scene)
+export function buildValley(scene: Scene, [sky, forest, house]: Texture[], noiseMap: Texture, daylight: IUniform<boolean>) {
+  const hills = horizon(sky, daylight)
+  scene.add(hills, terrain(-1, noiseMap, daylight), terrain(1, noiseMap, daylight))
+  buildBridge(scene, daylight)
 
   const art = sprites.map(([left, top, right, bottom], i) => {
     const geometry = new PlaneGeometry(1, (bottom - top) / (right - left))
@@ -142,6 +167,7 @@ export function buildValley(scene: Scene, [sky, forest, house]: Texture[], noise
     const material = new ShaderMaterial({
       side: DoubleSide, vertexShader,
       uniforms: {
+        daylight,
         page: { value: i === 4 ? house : forest },
         area: { value: new Vector4(left / 1536, 1 - bottom / 1024, (right-left) / 1536, (bottom-top) / 1024) },
       },

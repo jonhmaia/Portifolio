@@ -1,9 +1,10 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Pause, Play } from 'lucide-react'
 import { useLocale } from 'next-intl'
+import { useTheme } from 'next-themes'
 import type { RiverRenderer } from './river/render'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap/register'
 import styles from './river-journey.module.css'
@@ -19,11 +20,18 @@ const stills = [
 
 export function RiverJourney() {
   const english = useLocale() === 'en'
+  const { resolvedTheme } = useTheme()
+  const daylight = useRef(false)
   const [controls, setControls] = useState<HTMLElement | null>(null)
   const [paused, setPaused] = useState(false)
   const river = useRef<RiverRenderer | null>(null)
   const scene = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    daylight.current = resolvedTheme === 'light'
+    river.current?.setDaylight(daylight.current)
+  }, [resolvedTheme])
 
   useGSAP(() => {
     const stage = scene.current
@@ -133,6 +141,7 @@ export function RiverJourney() {
         const view = await createRiver(surface)
         if (disposed) return view.dispose()
         river.current = view
+        view.setDaylight(daylight.current)
         view.pause(stage.hasAttribute('data-river-paused'))
         stage.removeAttribute('data-still')
         measure()

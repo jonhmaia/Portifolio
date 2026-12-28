@@ -1,6 +1,6 @@
 import { setRequestLocale } from 'next-intl/server'
 import { getCachedProjects } from '@/lib/supabase/cached'
-import { Corridor, type Work } from './corridor/corridor'
+import { RiverGallery, type Work } from './river-gallery/river-gallery'
 
 export interface ProjectsArchiveProps {
   params: Promise<{ locale: string }>
@@ -94,6 +94,9 @@ function toWork(entry: Entry, locale: string): Work {
     caption: plate?.[en ? 2 : 1] || tagline || copy?.short_description || entry.short_description || '',
     description: (plate && notes[plate[0]]?.[en ? 1 : 0]) || copy?.short_description || entry.short_description || title,
     art: loop ? firstFrame(loop) : plate ? '/galeria/' + plate[0] + '.webp' : entry.cover_image_url || '/galeria/viagem.webp',
+    // The river starts each film on frame one. The grid uses a still from
+    // the full film so the project is recognizable even without playback.
+    poster: loop && whole ? `/capas/grade/${whole}.jpg` : undefined,
     loop,
     // Films and screenshots lie down, 16:9. The paintings stand, 3:4.
     ratio: loop || (!plate && entry.cover_image_url) ? 16 / 9 : 3 / 4,
@@ -118,7 +121,7 @@ export async function ProjectsArchive({ params }: ProjectsArchiveProps) {
   }
   return (
     <main>
-      {works.length > 0 ? <Corridor works={works} en={en} /> : (
+      {works.length > 0 ? <RiverGallery works={works} en={en} /> : (
         <section id="acervo" data-wire="" className="grid min-h-svh place-items-center px-6 text-center">
           <h1 className="text-xl font-semibold">
             {failed

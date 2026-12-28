@@ -13,6 +13,10 @@ export const routing = defineRouting({
       'pt-BR': '/curriculo',
       en: '/resume',
     },
+    '/laboratorio': {
+      'pt-BR': '/laboratorio',
+      en: '/lab',
+    },
     '/projetos': {
       'pt-BR': '/projetos',
       en: '/projects',

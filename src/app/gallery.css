@@ -88,10 +88,6 @@ html:has(.gallery-lamp) .jm-nav__contact {
 }
 html:has(.gallery-lamp) .jm-menu-panel__links a { border-color: var(--line); }
 html:has(.gallery-lamp) .jm-menu-panel__links strong { font-family: var(--book); }
-.gallery-lamp { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
-.gallery-lamp:hover { background-color: color-mix(in srgb, var(--type) 8%,transparent); }
-.gallery-lamp .to-day, .dark .gallery-lamp .to-night { display: none; }
-.dark .gallery-lamp .to-day { display: block; }
 .gallery-foot { border-top: 1px solid var(--line); }
 .gallery-foot > div > div { border-color: var(--line); }
 .gallery-foot h2 { font-weight: 500; text-wrap: balance; }
@@ -145,33 +141,53 @@ html:has([data-exhibit]) .jm-nav::before {
 }
 html:has([data-exhibit]) .jm-nav::after { inset: 0 0 auto; }
 
-.gallery-passage:not([hidden]) {
-  display: block;
+/* Only the strip across the surface bends the content underneath it. */
+.gallery-passage { display: none; }
+html[data-gallery-passage] .gallery-passage {
   position: fixed;
+  inset: 0;
+  display: block;
+  z-index: 140;
+  cursor: pointer;
+}
+.gallery-passage canvas {
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 140;
-  pointer-events: none;
+}
+.gallery-passage::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(100px, 23dvh, 260px);
+  translate: 0 calc(var(--surface, 110dvh) - 25%);
+  backdrop-filter: blur(2px);
+  backdrop-filter: url('#river-refraction') blur(.7px);
+  mask-image: linear-gradient(transparent, black 31%, #0009 63%, transparent);
+}
+html[data-gallery-passage] .ink-trail { visibility: hidden; }
+
+/* The navigation's sky gradient stays anchored to the top edge. */
+html[data-gallery-passage='dive'] .jm-nav {
+  opacity: calc(1 - 1.65 * var(--immersion));
+}
+@media (max-width: 900px) {
+  /* Finish fading before the closing menu uncovers the header. */
+  html[data-gallery-passage='dive'] .jm-nav { opacity: calc(1 - 4 * var(--immersion)); }
+}
+html[data-gallery-passage='dive'] :is(.jm-nav__inner, main > header ~ div, #top > footer) {
+  translate: 0 calc(15dvh * var(--immersion));
+}
+html[data-gallery-passage='rise'] :is(.jm-nav__inner, #galeria[data-exhibit='grid']) {
+  translate: 0 calc(8dvh * var(--immersion));
+}
+html[data-gallery-passage='rise'] [data-exhibit='river'] > canvas {
+  transform-origin: 50% 0;
+  scale: calc(1 + .17 * var(--immersion));
 }
 
-html[data-gallery-passage]::view-transition-new(root),
-html[data-gallery-passage]::view-transition-old(root) {
-  mix-blend-mode: normal;
-  animation: none;
-}
-html[data-gallery-passage]::view-transition-old(root) {
-  z-index: 1;
-  animation: close-landscape 340ms ease-in both paused;
-}
-html[data-gallery-passage="fading"]::view-transition-old(root) {
-  animation-play-state: running;
-}
-@keyframes close-landscape { to { opacity: 0; } }
-
-/* The project corridor: hairlines on black, or on white by day. The colours
-   of --page are repeated in corridor/scene.ts, so the page and the scene
-   meet without a seam. */
+/* Shared gallery and case study typography and contrast. */
 html:has([data-wire]) {
   --page: #f4f4f2;
   --type: #101012;
@@ -197,7 +213,48 @@ html:has([data-wire]) .jm-nav::before {
   inset: 0 0 -25%;
   background: linear-gradient(to bottom, color-mix(in srgb, var(--page) 86%, transparent) 20%, transparent);
 }
-/* In the grid the covers scroll right under the menu. */
-html:has([data-wire='flat']) .jm-nav::before { inset: 0; background: var(--page); }
+/* Keep the collection legible as the prints pass beneath the menu. */
+html:has([data-wire='flat']) .jm-nav::before {
+  inset: 0;
+  background: var(--page);
+  border-bottom: 1px solid var(--line);
+}
+html:has([data-wire='flat']) ::selection { background: var(--seal-ink); color: #fff7e6; }
 html:has([data-wire]) :is(.jm-nav__mark, .jm-menu-panel__mark, .gallery-foot img) { filter: brightness(0); }
 html.dark:has([data-wire]) :is(.jm-nav__mark, .jm-menu-panel__mark, .gallery-foot img) { filter: brightness(0) invert(1); }
+
+/* The controls pick up the paper and ink of the river landscape. */
+html:has([data-exhibit='river'], [data-exhibit='grid'], .river-loading) {
+  --page: #f6f4ed;
+  --type: #132127;
+  --subtle: #2e4146;
+  --line: #24393e40;
+  --ruby: #a23823;
+}
+html.dark:has([data-exhibit='river'], [data-exhibit='grid'], .river-loading) {
+  --page: #090909;
+  --type: #faf2e7;
+  --subtle: #dbcebb;
+  --line: #faf2e735;
+  --ruby: #ef674a;
+}
+html:has([data-exhibit='river']) .jm-nav::before {
+  inset: 0 0 -65%;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--page) 95%, transparent),
+    color-mix(in srgb, var(--page) 68%, transparent) 46%, transparent);
+}
+html:not(.dark):has([data-exhibit='river']) .jm-nav::before {
+  background: linear-gradient(to bottom, #ecf1edde, #e9edee7a 55%, transparent);
+}
+html:has([data-exhibit='river'], [data-exhibit='grid']) .jm-nav__link--active { color: var(--type); }
+.river-loading {
+  background:
+    radial-gradient(ellipse 78% 14% at 50% 50%, color-mix(in srgb, var(--subtle) 37%, transparent), transparent),
+    linear-gradient(var(--page) 4%, transparent 42%, transparent 52%, var(--page) 88%),
+    radial-gradient(circle at 17% 62%, var(--subtle) .6px, transparent 1px) 0 0 / 149px 197px,
+    radial-gradient(circle at 77% 32%, var(--subtle) .45px, transparent 1px) 0 0 / 239px 113px,
+    var(--page);
+}
+html:not(.dark) .river-loading {
+  background: linear-gradient(#9eb9c7, #daddde 33%, #ffe6ca 49%, #eae0ce 51%, #829fa9 77%, #66848e);
+}

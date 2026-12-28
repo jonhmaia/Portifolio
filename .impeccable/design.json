@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-26T20:09:05.912Z",
+  "generatedAt": "2026-12-27T03:27:43.274Z",
   "title": "Design System: Portfólio de João Maia",
   "extensions": {
     "colorMeta": {
@@ -668,6 +668,16 @@
         "name": "gallery-controls",
         "value": ".2s",
         "purpose": "Mudança de cor dos controles no corredor."
+      },
+      {
+        "name": "Entrada no Laboratório",
+        "value": "1.12s",
+        "purpose": "A chama cai no escuro até acender a fogueira na base da tela. Com movimento reduzido, a cena já aparece iluminada."
+      },
+      {
+        "name": "Cartas do Laboratório",
+        "value": ".55s cubic-bezier(.22,.74,.15,1)",
+        "purpose": "Ajustar a posição, a inclinação e a escala das cartas ao percorrer o carrossel."
       }
     ],
     "breakpoints": [
@@ -722,6 +732,22 @@
       {
         "name": "stack-compact",
         "value": "470px"
+      },
+      {
+        "name": "Laboratório · Até três cartas",
+        "value": "1140px"
+      },
+      {
+        "name": "Laboratório · Cartas laterais menores e mais escuras",
+        "value": "760px"
+      },
+      {
+        "name": "Laboratório · Proporção máxima para a clareira vertical",
+        "value": "4/5"
+      },
+      {
+        "name": "Laboratório · Altura máxima para o modo compacto em paisagem",
+        "value": "567px"
       }
     ]
   },
@@ -835,6 +861,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "34baa030ce3d341260f7bcfa4a795b1f000578d583f3f237a4d72ec3fc0c4c81"
+    "digest": "ebe0489cdbc74a40f6ec2ae957d83722bd013f48b6a8658c15187a3458d16a9b"
   }
 }

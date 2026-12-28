@@ -46,6 +46,14 @@
   flex-direction: column;
 }
 
+/* The wash at the edges stays full bleed while the lettering sinks. */
+:global(html[data-gallery-passage='dive']) .intro {
+  transform: translateY(calc(25dvh * var(--immersion))) rotate(calc(-1.8deg * var(--immersion))) scale(calc(1 - .09 * var(--immersion)));
+}
+:global(html[data-gallery-passage='dive']) .foot {
+  translate: 0 calc(15dvh * var(--immersion));
+}
+
 .name {
   width: fit-content;
   font: 540 min(10.5vw, 17.5svh)/1.04 var(--font-brand), sans-serif;
@@ -152,6 +160,20 @@
 .about svg { width: .78em; height: .78em; order: 1; }
 .about:hover svg { transform: translateY(.2em); }
 
+:global(html.light) .art {
+  background:
+    radial-gradient(ellipse 43% 44% at 50% 47%, #fff6e8ed 12%, #fff3dfac 54%, transparent),
+    linear-gradient(transparent 73%, #edf0e89c);
+}
+:global(html.light) .intro,
+:global(html.light) .foot {
+  text-shadow: 0 1px 5px #fff9ecaa, 0 0 22px #fff6df91;
+}
+:global(html.light) .foot::before {
+  background: radial-gradient(ellipse min(18rem, 74%) 57% at center, #fff7e9d9, transparent);
+}
+:global(html.light) .pigment { color: var(--ink); }
+
 @media (max-aspect-ratio: 7/5) {
   .intro { top: 51%; }
   .projects { font-size: 2.8vw; }
@@ -161,6 +183,11 @@
     background:
       radial-gradient(ellipse 84% 30% at 50% 53%, #080807e6 12%, #0808079e 56%, transparent),
       linear-gradient(transparent 72%, #080807ad);
+  }
+  :global(html.light) .art {
+    background:
+      radial-gradient(ellipse 86% 32% at 50% 53%, #fff6e8f0 12%, #fff3dfbf 55%, transparent),
+      linear-gradient(transparent 74%, #edf0e8a8);
   }
   .flock { top: 19%; right: 9%; width: 22%; }
   .intro { top: 54%; }

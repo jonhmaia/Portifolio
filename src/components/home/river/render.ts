@@ -6,6 +6,7 @@ import { buildValley, channel, smooth } from './valley'
 import { createWater } from './water'
 
 export interface RiverRenderer {
+  setDaylight: (light: boolean) => void
   travel: (distance: number) => void
   pause: (paused: boolean) => void
   resize: () => void
@@ -24,7 +25,7 @@ export async function createRiver(canvas: HTMLCanvasElement): Promise<RiverRende
   const view = new WebGLRenderTarget(1, 1)
   const mirror = new WebGLRenderTarget(1, 1)
   const water = createWater(view.texture, mirror.texture)
-  const hills = buildValley(scene, maps, water.noiseMap)
+  const hills = buildValley(scene, maps, water.noiseMap, water.daylight)
   renderer.setClearColor(0x10100f, 1)
 
   // Write a water mask into the alpha channel. The depth test keeps all
@@ -111,6 +112,13 @@ export async function createRiver(canvas: HTMLCanvasElement): Promise<RiverRende
   document.addEventListener('visibilitychange', wake)
 
   return {
+    setDaylight(light) {
+      if (water.daylight.value === light) return
+      water.daylight.value = light
+      // Repaint both banks and their reflection, even when motion is paused.
+      dirty = true
+      wake()
+    },
     travel(s) {
       distance = s
       dirty = true

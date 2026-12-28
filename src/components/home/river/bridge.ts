@@ -1,11 +1,11 @@
 import {
   AdditiveBlending, BoxGeometry, DoubleSide, Float32BufferAttribute, Mesh,
-  PlaneGeometry, Scene, ShaderMaterial,
+  PlaneGeometry, Scene, ShaderMaterial, type IUniform,
 } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
 // Local x spans the banks. z runs along the seven metres of shaded water.
-export function buildBridge(scene: Scene) {
+export function buildBridge(scene: Scene, daylight: IUniform<boolean>) {
   const pieces: BoxGeometry[] = []
   function beam(x: number, y: number, z: number, width: number, height: number, depth: number, roll = 0, value = 1) {
     const block = new BoxGeometry(width, height, depth)
@@ -64,6 +64,7 @@ export function buildBridge(scene: Scene) {
       for (const dx of [-.163, .163]) beam(x + dx, 2, z, .04, .6, .37)
       beam(x, 2.01, z, .37, .026, .37)
       const glow = new Mesh(new PlaneGeometry(3.6, 3.6), new ShaderMaterial({
+        uniforms: { daylight },
         transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide,
         vertexShader: `
           varying vec2 v;
@@ -74,7 +75,9 @@ export function buildBridge(scene: Scene) {
         `,
         fragmentShader: `
           varying vec2 v;
+          uniform bool daylight;
           void main(){
+            if (daylight) discard;
             float d = length(v-.5);
             gl_FragColor = vec4(1.,.65,.27,.48*pow(max(0.,1.-d*2.),5.));
           }
@@ -88,6 +91,7 @@ export function buildBridge(scene: Scene) {
   // Batch the joinery into a single static mesh. Broken highlights run
   // along each piece of timber, leaving the shaded underside nearly black.
   const bridge = new Mesh(mergeGeometries(pieces), new ShaderMaterial({
+    uniforms: { daylight },
     vertexShader: `
       attribute float tone;
       varying float ink;
@@ -99,6 +103,7 @@ export function buildBridge(scene: Scene) {
       }
     `,
     fragmentShader: `
+      uniform bool daylight;
       varying float ink;
       varying vec3 n, p;
       varying vec2 v;
@@ -112,6 +117,12 @@ export function buildBridge(scene: Scene) {
         float wood=.044 + (.1+fiber*.18)*light*light + dry*(.12+.56*light);
         vec3 c = ink < 0. ? vec3(1.,.88,.63) : vec3(1.,.89,.74)*wood*ink;
         float mist=smoothstep(9.,83.,distance(cameraPosition,p));
+        if (daylight) {
+          vec3 timber = mix(vec3(.285,.233,.189), vec3(.89,.72,.51), .23*fiber + .56*light + .25*dry);
+          c = ink < 0. ? vec3(.98,.87,.68) : timber * clamp(ink,.84,1.14);
+          gl_FragColor=vec4(mix(c,vec3(.98,.92,.8),smoothstep(6.,58.,distance(cameraPosition,p))*.89),1.);
+          return;
+        }
         gl_FragColor=vec4(mix(c,vec3(.58,.51,.44),.8*mist),1.);
       }
     `,

@@ -326,7 +326,7 @@ Selecionar um quadro leva a câmera até ele. A base da tela passa a mostrar o n
 
 ### Pintura da sala e vista da coleção
 
-Ao seguir um link de Início para Projetos, uma primeira aguada de 140 ms sinaliza o clique nos navegadores com View Transitions. A paisagem permanece visível enquanto a sala se prepara e escurece em 340 ms. Cinco pinceladas de `pincel.webp` revelam o ponto de fuga, as paredes, o piso e o teto da sala ao longo de 1.050 ms. Os quadros surgem nas paredes e os controles aparecem por último. Ao acessar a galeria diretamente, o visitante já encontra a sala pronta.
+Ao seguir um link de Início para Projetos, o conteúdo afunda enquanto a água sobe e distorce as letras na superfície. O mergulho leva 670 ms. Sob a água, a luz do céu atravessa o rio e pequenas bolhas sobem enquanto a galeria se prepara. A linha d’água então desce em 800 ms e revela a vista escolhida pelo visitante, Rio ou Grade. Um clique, toque, tecla ou rolagem pula a passagem. Acesso direto e movimento reduzido dispensam o mergulho.
 
 Depois do último destaque, a câmera recua. A parede permanece fixa durante o recuo. A última obra mantém a posição e o tamanho na passagem para a grade enquanto os outros quadros surgem atrás das colunas. A volta refaz o movimento. Com movimento reduzido, o navegador abre a galeria diretamente e a grade segue o fluxo normal da página.
 
@@ -349,6 +349,18 @@ Até 900 px, o menu abre em tela cheia. Na galeria e nos estudos de caso, o bot�
 Na galeria, o teto e as paredes passam por trás do cabeçalho transparente até a grade final. Uma luz suave no topo acompanha o tema e mantém os links legíveis. A linha de progresso fica na borda superior da tela. O papel texturizado permanece no menu aberto, nos diálogos, nos estudos de caso e no rodapé.
 
 Nas páginas em nanquim, a barra fixa se reduz a 4,2rem após 36 px de rolagem. A pincelada destaca a página atual, o foco e o link sob o ponteiro. O link “Contato” inverte preto e marfim ao passar o ponteiro.
+
+### Laboratório
+
+Em `/laboratorio` e `/en/lab`, a tela começa inteiramente preta. Uma chama cai pelo centro em 1,12 s e acende a lenha na base da tela. As faíscas sobem e a luz da fogueira revela a clareira e as cartas, do centro para as laterais. Em cada carta, o reflexo oscila com o fogo e se concentra na borda mais próxima da lenha.
+
+A skill “Code Review” aparece de frente, em destaque. As cartas laterais se inclinam e perdem tamanho e luminosidade à medida que se afastam do centro. Cada carta traz a categoria, uma gravura em cobre sobre papel escuro e o nome em marfim (`#fff1d8`). O título da página e os nomes das cartas usam Baskervville em peso 400. Os filtros em Montserrat ficam abaixo do título. O dourado (`#ffbd73`) destaca o filtro ativo, o foco do teclado e as ações da ficha.
+
+As setas na tela e no teclado movem o carrossel. No celular, basta deslizar o dedo para os lados. Cabem até cinco cartas, ou três em telas de até 1.140 px de largura. Até 760 px, as vizinhas ficam menores e mais escuras. Em telas com proporção de até 4:5, a clareira vertical mantém a fogueira alinhada à lenha.
+
+A lupa do cabeçalho abre a busca no lugar do título. Os filtros separam os exemplos locais por tipo. Além das skills, há ferramentas, produtos e modelos de IA. Abrir uma carta pausa a fogueira e mostra a ficha com a indicação “Demonstração”. Os trechos em JetBrains Mono podem ser copiados. Nas skills, “Baixar exemplo” salva o arquivo `SKILL.md`. Ao fechar a ficha, o foco volta à carta.
+
+O visitante pode pular a queda com um clique, toque, tecla ou rolagem. Os controles no canto inferior direito permitem rever a entrada e pausar ou retomar o fogo. Com movimento reduzido, a cena aparece pronta, com a fogueira estática e sem os controles de animação.
 
 ### Contato
 

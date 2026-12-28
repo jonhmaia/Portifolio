@@ -46,6 +46,12 @@
   letter-spacing: -.035em;
 }
 
+:global(.jm-nav--lab) ~ .footer .statement h2 {
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 380;
+  text-wrap: balance;
+}
+
 .columns {
   display: grid;
   gap: clamp(2rem, 4vw, 3.5rem);
@@ -206,6 +212,12 @@
   z-index: -1;
   background: linear-gradient(transparent, #070706c2 28%, #070706e0 90%);
 }
+:global(html.light) .river { text-shadow: 0 1px 6px var(--ink); }
+:global(html.light) .river::before {
+  background: linear-gradient(transparent, #f6f4edcf 5.5rem, #f6f4edf2 90%);
+}
+:global(html.light) .river .top { border-color: var(--border); }
+:global(html.light) .river .wordmarkLogo { filter: var(--day-logo); }
 .river .column a { color: var(--ivory); }
 .river .top { align-items: start; text-align: center; }
 .river .statement, .river .column, .river .bottom { align-items: center; }

@@ -1,9 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { isGalleryPath } from '@/lib/providers/theme-provider'
+import { isGalleryPath, supportsTheme } from '@/lib/providers/theme-provider'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { BrandLogo } from '@/components/brand/logo'
@@ -41,8 +41,9 @@ export function Header() {
   const navigation = [
     { index: '01', name: isEnglish ? 'Home' : 'Início', href: '/' },
     { index: '02', name: tNav('projects'), href: '/projetos' },
-    { index: '03', name: tNav('blog'), href: '/blog' },
-    { index: '04', name: tNav('resume'), href: '/curriculo' },
+    { index: '03', name: tNav('laboratory'), href: '/laboratorio' },
+    { index: '04', name: tNav('blog'), href: '/blog' },
+    { index: '05', name: tNav('resume'), href: '/curriculo' },
   ]
 
   const gallery = isGalleryPath(pathname)
@@ -52,6 +53,8 @@ export function Header() {
   return (
     <header ref={header} className={cn(
       'jm-nav',
+      pathname === '/' && 'jm-nav--home',
+      pathname === '/laboratorio' && 'jm-nav--lab',
       isResume && 'jm-nav--solid',
       isScrolled && 'jm-nav--scrolled',
       open && 'jm-nav--menu-open',
@@ -78,9 +81,21 @@ export function Header() {
         </nav>
 
         <div className="jm-nav__actions">
+          {pathname === '/laboratorio' && (
+            <a className="jm-nav__search" href="#lab-search" aria-label={isEnglish ? 'Search the lab' : 'Buscar no laboratório'}
+              onClick={(event) => {
+                const field = document.getElementById('lab-search')
+                if (!field) return
+                event.preventDefault()
+                field.focus({ preventScroll: true })
+                field.scrollIntoView({ block: 'center' })
+              }}>
+              <Search size={18} aria-hidden="true" />
+            </a>
+          )}
           {pathname === '/' && <div className="jm-nav__motion" id="river-controls" />}
-          {gallery && (
-            <button type="button" className="gallery-lamp"
+          {supportsTheme(pathname) && (
+            <button type="button" className={cn('jm-nav__theme', gallery && 'gallery-lamp')}
               onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}>
               <span className="to-night">
                 <Moon size={19} aria-hidden="true" />
@@ -156,7 +171,7 @@ export function Header() {
                   </Link>
                 ))}
                 <Link href="/contact" onClick={() => setOpen(false)}>
-                  <span>05</span>
+                  <span>06</span>
                   <strong>{tNav('contact')}</strong>
                   <ArrowUpRight aria-hidden="true" />
                 </Link>

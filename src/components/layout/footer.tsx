@@ -62,6 +62,7 @@ export function Footer() {
               <p className={styles.label}>{!onRiver && !gallery && '01 / '}{copy.navigation}</p>
               <Link href="/">{copy.home}</Link>
               <Link href="/projetos">{copy.projects}</Link>
+              <Link href="/laboratorio">{isEnglish ? 'Lab' : 'Laboratório'}</Link>
               <Link href="/blog">{copy.blog}</Link>
               <Link href="/curriculo">{copy.resume}</Link>
               <Link href="/contact">{copy.contact}</Link>

@@ -8,6 +8,7 @@
 
 .section {
   --art-size: min(20rem, 65vw, 40svh);
+  --fade: 14svh;
   position: relative;
   isolation: isolate;
   min-width: 0;
@@ -16,7 +17,7 @@
   justify-self: center;
   text-align: center;
   scroll-margin-top: 7rem;
-  text-shadow: 0 1px 5px #090909, 0 0 16px #090909;
+  text-shadow: 0 1px 5px var(--ink), 0 0 16px var(--ink);
 }
 
 /* Feather the paper behind the words, keeping both banks visible. */
@@ -24,9 +25,9 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -10svh -16vw -14svh;
-  background: linear-gradient(90deg, transparent, rgb(9 9 9 / 79%) 23% 77%, transparent);
-  mask-image: linear-gradient(transparent, black calc(var(--art-size) + 8svh), black calc(100% - 14svh), transparent);
+  inset: -10svh -16vw calc(-1 * var(--fade));
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 79%, transparent) 23% 77%, transparent);
+  mask-image: linear-gradient(transparent, black calc(var(--art-size) + 8svh), black calc(100% - var(--fade)), transparent);
   pointer-events: none;
 }
 
@@ -36,6 +37,8 @@
   --art-size: min(12rem, 44vw, 22svh);
   margin-top: 98svh;
 }
+/* End the wash before the page clips it above the porch. */
+:global(html.light) .contact { --fade: 6svh; }
 
 .illustration {
   position: relative;
@@ -197,6 +200,8 @@
   height: var(--icon-size, 3rem);
   object-fit: contain;
 }
+:global(html.light) .stackIcon { filter: saturate(1.3) brightness(.77); }
+:global(html.light) .stackIcon[data-monochrome] { filter: var(--day-logo); }
 
 @media (min-width: 721px) {
   .stackList:has(> :nth-child(7):last-child) { --columns: 4; }
@@ -219,7 +224,7 @@
   .section a, .action { scroll-margin-top: 6rem; }
   .section::before {
     inset-inline: -14vw;
-    background: linear-gradient(90deg, transparent, rgb(9 9 9 / 82%) 13% 87%, transparent);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 82%, transparent) 13% 87%, transparent);
   }
 }
 
