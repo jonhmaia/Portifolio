@@ -321,6 +321,8 @@ export function ProjectForm({ project, technologies, tags }: ProjectFormProps) {
   const [coverImageUrl, setCoverImageUrl] = useState<string | null>(
     project?.cover_image_url || null
   )
+  const [coverVideoUrl, setCoverVideoUrl] = useState(project?.cover_video_url || '')
+  const [coverLoopUrl, setCoverLoopUrl] = useState(project?.cover_loop_url || '')
   const [galleryImages, setGalleryImages] = useState<GalleryImage[]>(
     project?.images?.map((img) => ({
       id: img.id,
@@ -722,6 +724,8 @@ export function ProjectForm({ project, technologies, tags }: ProjectFormProps) {
       const payload = {
         slug: data.slug,
         cover_image_url: coverImageUrl,
+        cover_video_url: coverVideoUrl.trim() || null,
+        cover_loop_url: coverLoopUrl.trim() || null,
         repo_url: data.repo_url || null,
         deploy_url: data.deploy_url || null,
         is_featured: data.is_featured,
@@ -1508,6 +1512,26 @@ export function ProjectForm({ project, technologies, tags }: ProjectFormProps) {
                     aspectRatio="video"
                     placeholder="Arraste ou clique para enviar a imagem de capa"
                   />
+                </CardContent>
+              </Card>
+
+              <Card className="border-border/60 shadow-xl shadow-black/5 rounded-2xl bg-card/50 backdrop-blur-md overflow-hidden">
+                <CardHeader className="border-b border-border/30 pb-5">
+                  <CardTitle className="text-xl font-bold">Filme do projeto</CardTitle>
+                  <CardDescription>O filme abre a página do projeto. O loop ocupa o quadro da galeria.</CardDescription>
+                </CardHeader>
+                <CardContent className="pt-6 space-y-5">
+                  <div className="space-y-2">
+                    <Label htmlFor="cover_video_url">Filme em 16:9, com som (URL do MP4)</Label>
+                    <Input id="cover_video_url" type="url" value={coverVideoUrl} onChange={(e) => setCoverVideoUrl(e.target.value)}
+                      placeholder="https://…/motions/projeto/filme.mp4" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="cover_loop_url">Loop em 16:9, sem som (URL do MP4)</Label>
+                    <Input id="cover_loop_url" type="url" value={coverLoopUrl} onChange={(e) => setCoverLoopUrl(e.target.value)}
+                      placeholder="https://…/motions/projeto/loop.mp4" />
+                    <p className="text-xs text-muted-foreground">Guarde a imagem do primeiro quadro na mesma pasta, com o mesmo nome e final .jpg.</p>
+                  </div>
                 </CardContent>
               </Card>
 

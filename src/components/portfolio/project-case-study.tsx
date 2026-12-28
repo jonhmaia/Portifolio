@@ -24,6 +24,7 @@ import { Carousel } from '@/components/ui/simple-carousel'
 import { MermaidRenderer } from '@/components/ui/mermaid-renderer'
 import { Tabs, TabsContent, TabsTrigger } from '@/components/ui/tabs'
 import { CaseStudyTabList } from '@/components/portfolio/case-study-tab-list'
+import { ProjectFilm } from '@/components/portfolio/project-film'
 import { getCachedProjectBySlug, getCachedSitemapProjects } from '@/lib/supabase/cached'
 import { routing } from '@/i18n/routing'
 import styles from './portfolio.module.css'
@@ -186,7 +187,7 @@ export async function ProjectCaseStudy({ params }: ProjectPageProps) {
       }
 
   return (
-    <main className={styles.caseStudy}>
+    <main className={styles.caseStudy} data-wire="">
       <ViewCounter id={project.id} type="project" />
 
       <header className={styles.caseHeader}>
@@ -205,8 +206,12 @@ export async function ProjectCaseStudy({ params }: ProjectPageProps) {
         <div className={styles.shell}>
           <h1 className={styles.detailTitle}>{project.title}</h1>
 
-          <div className={`${styles.detailIntro} ${project.cover_image_url ? styles.detailIntroHasCover : ''}`}>
-            {project.cover_image_url && (
+          {project.cover_video_url && (
+            <ProjectFilm src={project.cover_video_url} poster={project.cover_image_url} title={project.title} en={locale === 'en'} />
+          )}
+
+          <div className={`${styles.detailIntro} ${project.cover_image_url && !project.cover_video_url ? styles.detailIntroHasCover : ''}`}>
+            {project.cover_image_url && !project.cover_video_url && (
               <div className={styles.detailCover}>
                 <Image
                   src={project.cover_image_url}

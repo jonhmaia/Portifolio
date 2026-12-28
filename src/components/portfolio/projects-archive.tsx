@@ -1,12 +1,6 @@
 import { setRequestLocale } from 'next-intl/server'
 import { getCachedProjects } from '@/lib/supabase/cached'
-import { ProjectGrid } from './project-grid'
-import Image from 'next/image'
-import { ArrowUp, ArrowUpRight } from 'lucide-react'
-import { Link } from '@/navigation'
-import { projectHref, type GalleryWork } from './project-card'
-import { ProjectHint } from './project-hint'
-import styles from './gallery.module.css'
+import { Corridor, type Work } from './corridor/corridor'
 
 export interface ProjectsArchiveProps {
   params: Promise<{ locale: string }>
@@ -17,7 +11,9 @@ type Entry = {
   title: string
   short_description: string | null
   cover_image_url: string | null
-  is_featured: boolean
+  cover_loop_url?: string | null
+  deploy_url: string | null
+  technologies: { technology: { name: string } | null }[] | null
   translations: { language: string; title?: string; short_description?: string }[] | null
 }
 
@@ -67,20 +63,43 @@ const notes: Record<string, [string, string]> = {
   ],
 }
 
-function toWork(entry: Entry, locale: string): GalleryWork {
+// Loops with the whole 16:9 frame of the film, kept in public/capas. The ones
+// stored in the CMS for these projects were cropped to 3:4.
+const wholeLoops: Record<string, string> = {
+  'letterbooks': 'letterbooks',
+  'crm-de-recuperacao-de-carrinho-abandonado-integrado-com-ia': 'crm',
+  'clubinho-academy-plataforma-de-membros-e-lms-enterprise': 'comunidade',
+  'shemah-kids': 'shemah',
+  'conjud': 'conjud',
+  'flam-studio': 'flam',
+}
+
+// The first frame of a loop sits beside it, under the same name.
+const firstFrame = (loop: string) => loop.replace(/\.mp4(?=$|\?)/, '.jpg')
+
+function toWork(entry: Entry, locale: string): Work {
   const copy = entry.translations?.find(t => t.language === locale)
     ?? entry.translations?.find(t => t.language === 'pt-BR')
   const title = copy?.title || entry.title
-  const plate = plates[entry.slug]
+  const whole = wholeLoops[entry.slug]
+  const loop = entry.cover_loop_url ? (whole ? `/capas/${whole}.mp4` : entry.cover_loop_url) : null
+  // A filmed project speaks for itself. The painting and its labels step aside.
+  const plate = loop ? undefined : plates[entry.slug]
+  const [name, tagline] = title.split(' — ')
   const en = locale === 'en'
   return {
     slug: entry.slug,
     title,
-    label: plate?.[en ? 4 : 3] || title.split(' — ')[0],
-    caption: plate?.[en ? 2 : 1] || copy?.short_description || entry.short_description || '',
+    label: plate?.[en ? 4 : 3] || name,
+    caption: plate?.[en ? 2 : 1] || tagline || copy?.short_description || entry.short_description || '',
     description: (plate && notes[plate[0]]?.[en ? 1 : 0]) || copy?.short_description || entry.short_description || title,
-    artwork: plate ? '/galeria/' + plate[0] + '.webp' : entry.cover_image_url || '/galeria/viagem.webp',
-    screenshot: plate ? entry.cover_image_url : null,
+    art: loop ? firstFrame(loop) : plate ? '/galeria/' + plate[0] + '.webp' : entry.cover_image_url || '/galeria/viagem.webp',
+    loop,
+    // Films and screenshots lie down, 16:9. The paintings stand, 3:4.
+    ratio: loop || (!plate && entry.cover_image_url) ? 16 / 9 : 3 / 4,
+    made: (entry.technologies ?? []).flatMap(t => t.technology?.name ?? []).slice(0, 3),
+    // A generated host name tells a visitor nothing. The project page keeps the link.
+    site: entry.deploy_url && !/\.up\.railway\.app/.test(entry.deploy_url) ? entry.deploy_url : null,
   }
 }
 
@@ -88,57 +107,24 @@ export async function ProjectsArchive({ params }: ProjectsArchiveProps) {
   const { locale } = await params
   setRequestLocale(locale)
   const en = locale === 'en'
-  let works: GalleryWork[] = []
-  let featured: GalleryWork[] = []
+  let works: Work[] = []
   let failed = false
   try {
     const rows = await getCachedProjects() as Entry[]
     works = rows.map(row => toWork(row, locale))
-    featured = works.filter((_, i) => rows[i].is_featured).slice(0, 6)
   } catch (error) {
     console.error('Unable to load the gallery:', error)
     failed = true
   }
   return (
     <main>
-      {(featured.length > 0 || !works.length) && (
-        <ProjectGrid works={featured} en={en} failed={failed}>
-          <h1>{en ? 'Project gallery' : 'Galeria de projetos'}</h1>
-        </ProjectGrid>
-      )}
-      {works.length > 0 && (
-        <section id="acervo" className={styles.catalog} aria-labelledby="catalog-title" tabIndex={-1}>
-          <div className={styles.salon} data-salon="">
-            <div className={styles.hanging} data-hanging="">
-              {featured.length ? (
-                <h2 id="catalog-title">{en ? 'All projects' : 'Todos os projetos'}</h2>
-              ) : (
-                <h1 id="catalog-title">{en ? 'All projects' : 'Todos os projetos'}</h1>
-              )}
-              <ul className={styles.grid}>
-                {works.map(work => (
-                  <li key={work.slug} data-slot={work.slug === featured.at(-1)?.slug ? 'last' : 'work'}>
-                    <ProjectHint work={work}>
-                      <Link href={projectHref(work)} className={styles.print} aria-label={work.title}>
-                        <span data-mount="" className={styles.mount}>
-                          <span className={styles.canvas}>
-                            <Image src={work.artwork} fill unoptimized alt="" />
-                          </span>
-                        </span>
-                        <span className={styles.name}>{work.label} <ArrowUpRight size={16} aria-hidden /></span>
-                      </Link>
-                    </ProjectHint>
-                    <ProjectHint work={work} en={en} />
-                  </li>
-                ))}
-              </ul>
-              {featured.length > 0 && (
-                <a className={styles.back} href="#galeria">
-                  <ArrowUp size={16} aria-hidden />{en ? 'Back to the gallery' : 'Voltar à galeria'}
-                </a>
-              )}
-            </div>
-          </div>
+      {works.length > 0 ? <Corridor works={works} en={en} /> : (
+        <section id="acervo" data-wire="" className="grid min-h-svh place-items-center px-6 text-center">
+          <h1 className="text-xl font-semibold">
+            {failed
+              ? (en ? 'Could not load the projects. Try again in a moment.' : 'Não foi possível carregar os projetos. Tente de novo em instantes.')
+              : (en ? 'The first projects are on their way.' : 'Os primeiros projetos estão a caminho.')}
+          </h1>
         </section>
       )}
     </main>

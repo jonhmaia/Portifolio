@@ -13,6 +13,8 @@ export const projectTranslationSchema = z.object({
 export const projectSchema = z.object({
   slug: z.string().min(1, 'Slug é obrigatório').max(200).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug inválido'),
   cover_image_url: z.string().url().optional().nullable().or(z.literal('')),
+  cover_video_url: z.string().url().optional().nullable().or(z.literal('')),
+  cover_loop_url: z.string().url().optional().nullable().or(z.literal('')),
   repo_url: z.string().url().optional().nullable().or(z.literal('')),
   deploy_url: z.string().url().optional().nullable().or(z.literal('')),
   is_featured: z.boolean().default(false),
@@ -37,6 +39,8 @@ export const projectLegacySchema = z.object({
   short_description: z.string().max(300).optional().nullable(),
   full_description: z.string().optional().nullable(),
   cover_image_url: z.string().url().optional().nullable(),
+  cover_video_url: z.string().url().optional().nullable(),
+  cover_loop_url: z.string().url().optional().nullable(),
   repo_url: z.string().url().optional().nullable(),
   deploy_url: z.string().url().optional().nullable(),
   is_featured: z.boolean().default(false),

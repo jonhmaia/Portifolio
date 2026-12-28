@@ -168,3 +168,36 @@ html[data-gallery-passage="fading"]::view-transition-old(root) {
   animation-play-state: running;
 }
 @keyframes close-landscape { to { opacity: 0; } }
+
+/* The project corridor: hairlines on black, or on white by day. The colours
+   of --page are repeated in corridor/scene.ts, so the page and the scene
+   meet without a seam. */
+html:has([data-wire]) {
+  --page: #f4f4f2;
+  --type: #101012;
+  --subtle: #5c5c61;
+  --line: #10101224;
+  --foil: #101012;
+  --ruby: #101012;
+  --cloth: #101012;
+  --paper-image: none;
+  scrollbar-color: var(--type) var(--page);
+}
+html.dark:has([data-wire]) {
+  --page: #050506;
+  --type: #f3f3f1;
+  --subtle: #a0a1a6;
+  --line: #f3f3f126;
+  --foil: #f3f3f1;
+  --ruby: #f3f3f1;
+  --cloth: #f3f3f1;
+}
+html:has([data-wire]) body { --book: var(--font-sans), sans-serif; }
+html:has([data-wire]) .jm-nav::before {
+  inset: 0 0 -25%;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--page) 86%, transparent) 20%, transparent);
+}
+/* In the grid the covers scroll right under the menu. */
+html:has([data-wire='flat']) .jm-nav::before { inset: 0; background: var(--page); }
+html:has([data-wire]) :is(.jm-nav__mark, .jm-menu-panel__mark, .gallery-foot img) { filter: brightness(0); }
+html.dark:has([data-wire]) :is(.jm-nav__mark, .jm-menu-panel__mark, .gallery-foot img) { filter: brightness(0) invert(1); }

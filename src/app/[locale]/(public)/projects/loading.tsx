@@ -1,12 +1,4 @@
-import editorial from '@/components/blog/editorial.module.css'
-import { GallerySkeleton } from '@/components/portfolio/gallery-skeleton'
-
+// The same page colour the corridor starts from, so nothing flashes.
 export default function Loading() {
-  return (
-    <main className={editorial.blogPage}>
-      <div className={editorial.shell}>
-        <GallerySkeleton />
-      </div>
-    </main>
-  )
+  return <main data-wire="" className="min-h-svh" />
 }

@@ -40,6 +40,10 @@ export interface Project {
   short_description: string | null
   full_description: string | null
   cover_image_url: string | null
+  /** 16:9 film with sound, shown on the project page. */
+  cover_video_url: string | null
+  /** Silent loop for the gallery frames. Its still sits beside it as .jpg. */
+  cover_loop_url: string | null
   repo_url: string | null
   deploy_url: string | null
   is_featured: boolean

@@ -1,0 +1,348 @@
+.gallery { --edge: clamp(1.1rem, 4vw, 6rem); --rest: clamp(1.5rem, 5.5svh, 3.5rem); }
+.walk::after {
+  content: '';
+  display: block;
+  height: calc(var(--steps) * clamp(20rem, 66svh, 40rem));
+}
+.hall {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--page);
+  color: var(--type);
+  touch-action: pan-y pinch-zoom;
+}
+.view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .35s;
+}
+.hall[data-ready] .view { opacity: 1; }
+.hall[data-over] .view { cursor: pointer; }
+.hall :is(a, button) { cursor: pointer; }
+
+/* The corner behind the title settles into the page, so the words stay
+   readable while pictures pass beneath them. */
+.hall::after {
+  content: '';
+  position: absolute;
+  inset: 45% 40% 0 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 100% 100% at 0 100%,
+    color-mix(in srgb, var(--page) 84%, transparent) 25%, transparent 72%);
+  transition: opacity .4s;
+}
+.hall[data-open]::after { opacity: 0; }
+
+/* ——— Where the visitor is */
+:is(.now, .ruler, .tag, .panel) { z-index: 1; }
+.now {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--rest);
+  max-width: min(74vw, 62rem);
+  pointer-events: none;
+  transition: opacity .3s, translate .5s cubic-bezier(.22, .8, .24, 1);
+}
+.hall[data-open] .now { opacity: 0; translate: 0 14px; }
+.count, .meta, .hint, .ruler, .tag, .number, .card dt, .next span {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: .75rem;
+  letter-spacing: .01em;
+}
+.count { color: var(--subtle); font-variant-numeric: tabular-nums; }
+.count strong { color: var(--type); font-weight: 600; }
+.title {
+  position: relative;
+  display: block;
+  margin: .3rem 0 .75rem -.045em;
+  text-align: left;
+  font: 600 clamp(2.7rem, min(7vw, 12svh), 7rem)/.98 var(--font-sans), sans-serif;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+  pointer-events: auto;
+}
+.title span { display: block; padding-block: .04em .12em; }
+.title[data-long] { font-size: clamp(2.1rem, min(5.1vw, 9svh), 5rem); }
+.meta { display: flex; gap: .7em; align-items: baseline; color: var(--type); line-height: 1.5; }
+.meta::before {
+  content: '';
+  flex: none;
+  width: .62em;
+  height: .62em;
+  border-radius: 50%;
+  background: var(--tint);
+  transition: background-color .4s;
+}
+/* The lights are tuned for black. On white the same dot needs more ink. */
+:global(html:not(.dark)) .meta::before { background: color-mix(in oklab, var(--tint) 72%, #000); }
+.hint { margin-top: 1.1rem; color: var(--subtle); transition: opacity .4s; }
+.hint[data-gone] { opacity: 0; }
+.hint span + span { display: none; }
+@media (pointer: coarse) {
+  .hint span { display: none; }
+  .hint span + span { display: inline; }
+}
+
+/* ——— A ruler of stations down the right edge */
+.ruler {
+  position: absolute;
+  right: var(--edge);
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  justify-items: end;
+  transition: opacity .3s;
+}
+.hall[data-open] .ruler { opacity: 0; }
+.ruler button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 1.75rem;
+  width: 2.75rem;
+}
+.ruler button::after {
+  content: '';
+  width: 2.2rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(.32);
+  transform-origin: right;
+  opacity: .5;
+  transition: transform .4s cubic-bezier(.22, .8, .24, 1), opacity .3s;
+}
+/* Out of the flow: the strip must not cover the pictures on that wall. */
+.ruler span {
+  position: absolute;
+  right: calc(100% + .3rem);
+  opacity: 0;
+  translate: 8px 0;
+  white-space: nowrap;
+  pointer-events: none;
+  padding: .1em .45em;
+  background: color-mix(in srgb, var(--page) 72%, transparent);
+  transition: opacity .25s, translate .4s cubic-bezier(.22, .8, .24, 1);
+}
+.ruler button:is(:hover, :focus-visible, [aria-current])::after { transform: none; opacity: 1; }
+.ruler button:is(:hover, :focus-visible, [aria-current]) span { opacity: 1; translate: 0 0; }
+.ruler:hover button[aria-current]:not(:hover) span { opacity: 0; }
+
+.visit, .close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 44px;
+  border-radius: 3rem;
+  font-size: .92rem;
+  font-weight: 550;
+  transition: background-color .2s, color .2s, opacity .3s;
+}
+.close { background: color-mix(in srgb, var(--type) 11%, var(--page)); }
+.close:hover { background: var(--type); color: var(--page); }
+/* ——— Corridor or grid. It rests in the same corner of both views and stops
+   where the gallery ends. */
+.selector {
+  position: sticky;
+  z-index: 2;
+  bottom: var(--rest);
+  display: flex;
+  width: fit-content;
+  height: 50px;
+  margin: calc(-50px - var(--rest)) var(--edge) var(--rest) auto;
+  padding: 3px;
+  border-radius: 3rem;
+  background: color-mix(in srgb, var(--type) 13%, var(--page));
+  transition: opacity .3s;
+}
+.selector[inert] { opacity: 0; }
+.selector button {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  height: 44px;
+  padding: 0 1.05rem;
+  border-radius: 3rem;
+  font-size: .9rem;
+  font-weight: 550;
+  transition: background-color .2s, color .2s;
+}
+.selector button:hover { background: color-mix(in srgb, var(--type) 12%, transparent); }
+.selector button[aria-pressed='true'] { background: var(--type); color: var(--page); }
+
+/* ——— Follows the pointer over a picture */
+.tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: .6em;
+  align-items: center;
+  padding: .5rem .8rem;
+  border-radius: 2rem;
+  white-space: nowrap;
+  pointer-events: none;
+  color: #17171a;
+  background: #f7f7f5;
+  box-shadow: 0 2px 14px #0003;
+  opacity: 0;
+  transition: opacity .16s;
+}
+:global(html:not(.dark)) .tag { color: #f7f7f5; background: #17171a; }
+.tag::before { content: ''; width: .55em; height: .55em; border-radius: 50%; background: var(--tint, currentColor); }
+.tag span { font-weight: 700; }
+.hall[data-over] .tag { opacity: 1; }
+
+/* ——— An open piece */
+.panel {
+  position: absolute;
+  inset: var(--nav-height) 0 0;
+  display: grid;
+  grid-template-columns: 1fr minmax(20rem, 28rem);
+  gap: clamp(1.5rem, 4vw, 5rem);
+  align-items: center;
+  padding: 1.5rem max(var(--edge), 5vw) clamp(1.5rem, 5svh, 3rem);
+  pointer-events: none;
+}
+.panel:not([inert]) :is(a, button, .card) { pointer-events: auto; }
+.slot {
+  /* The largest box of this shape that fits the column and the height. */
+  justify-self: center;
+  width: min(100%, 74svh * var(--ratio, 1));
+  aspect-ratio: var(--ratio, 1);
+}
+.slot a { display: block; height: 100%; }
+.card { position: relative; }
+.card h2 {
+  margin: .5rem 0 1rem -.04em;
+  font: 600 clamp(2.2rem, min(4.2vw, 8svh), 4.2rem)/1 var(--font-sans), sans-serif;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.card h2[data-long] { font-size: clamp(1.9rem, min(3vw, 6svh), 3rem); }
+.text { font-size: clamp(.98rem, 1.15vw, 1.1rem); line-height: 1.6; text-wrap: pretty; }
+.card dl { margin: 1.6rem 0; }
+.card dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: .7rem 0;
+  border-top: 1px solid var(--line);
+  font-size: .9rem;
+}
+.card dl:empty { display: none; }
+.card dt { color: var(--subtle); padding-top: .15em; white-space: nowrap; }
+.card dd { text-align: right; font-weight: 550; overflow-wrap: anywhere; }
+.card dd a { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.card dd a:hover { text-decoration-thickness: 2px; }
+.actions { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; }
+.visit { padding: 0 1.5rem; min-height: 48px; background: var(--type); color: var(--page); white-space: nowrap; }
+.visit svg { transition: translate .25s; }
+.visit:hover svg { translate: 4px 0; }
+.next { min-height: 48px; text-align: right; font-weight: 600; font-size: .92rem; line-height: 1.25; }
+.next span { display: block; color: var(--subtle); font-weight: 400; margin-bottom: .15rem; }
+.next:hover { text-decoration: underline; text-underline-offset: .25em; }
+.next:hover span { text-decoration: none; }
+.close { position: absolute; width: 44px; height: 44px; top: .75rem; right: var(--edge); }
+.panel .close { opacity: 0; }
+.panel:not([inert]) .close { opacity: 1; }
+
+/* ——— The corridor laid flat: the same mesh, one picture to a cell */
+.wall {
+  min-height: 100svh;
+  padding: calc(var(--nav-height) + clamp(1.4rem, 4svh, 3rem)) var(--edge) calc(var(--rest) + 50px + 2.5rem);
+  background: var(--page);
+  color: var(--type);
+}
+.wall h1 {
+  margin: 0 0 clamp(1.2rem, 3svh, 2.2rem);
+  font: 600 clamp(1.9rem, 3.6vw, 3.4rem)/1.05 var(--font-sans), sans-serif;
+  letter-spacing: -.05em;
+}
+.grid {
+  --wire: color-mix(in srgb, var(--type) 30%, var(--page));
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  border: solid var(--wire);
+  border-width: 1px 0 0 1px;
+}
+/* Films lie three to a row and paintings stand four to a row. */
+.grid li { grid-column: span 3; border: solid var(--wire); border-width: 0 1px 1px 0; }
+.grid li[data-wide] { grid-column: span 4; }
+.grid a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  gap: .2rem .7rem;
+  height: 100%;
+  padding: clamp(.6rem, 1vw, 1.1rem);
+  padding-bottom: clamp(1rem, 1.5vw, 1.5rem);
+  transition: background-color .25s;
+}
+.grid a:hover { background: color-mix(in srgb, var(--type) 9%, transparent); }
+.grid a:focus-visible { outline: 2px solid var(--type); outline-offset: -3px; }
+.cover { position: relative; grid-column: 1 / -1; margin-bottom: .75rem; overflow: hidden; }
+.cover :is(video, img) { width: 100%; height: 100%; object-fit: cover; }
+.grid strong { font-size: clamp(1rem, 1.25vw, 1.3rem); font-weight: 600; line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
+.number { padding-top: .22em; color: var(--subtle); }
+.what { grid-column: 2; color: var(--subtle); font-size: .86rem; line-height: 1.4; text-wrap: pretty; }
+@media (max-width: 1100px) { .grid li[data-wide] { grid-column: span 6; } }
+@media (max-width: 700px) {
+  .grid li { grid-column: span 6; }
+  .grid li[data-wide] { grid-column: span 12; }
+  .grid a { grid-template-columns: 1fr; }
+  .what { grid-column: 1; }
+}
+
+@media (max-width: 800px) {
+  .hall::after {
+    inset: 57% 0 0;
+    background: linear-gradient(to top, var(--page) 48%, color-mix(in srgb, var(--page) 62%, transparent) 72%, transparent);
+  }
+  .now { max-width: calc(100vw - 2 * var(--edge)); bottom: 5.4rem; }
+  .title { font-size: clamp(2.5rem, 12.5vw, 4.6rem); }
+  .title[data-long] { font-size: clamp(1.9rem, 8.6vw, 3.2rem); }
+  .hint { margin-top: .5rem; }
+  .gallery { --rest: 1.3rem; }
+  .selector { margin-inline: var(--edge) auto; }
+  .ruler span { display: none; }
+  .ruler button { height: 1.6rem; }
+  .ruler button::after { width: 1.5rem; }
+  .panel {
+    grid-template: auto 1fr / 1fr;
+    align-items: start;
+    gap: 1rem;
+    padding: .5rem var(--edge) 1.2rem;
+  }
+  .slot { width: min(100%, 37svh * var(--ratio, 1)); }
+  .slot[data-wide] { margin-top: 3.3rem; }
+  .panel .close { top: .5rem; }
+  .card { align-self: end; }
+  .card h2, .card h2[data-long] { font-size: clamp(1.75rem, 8vw, 2.6rem); margin-block: .3rem .6rem; }
+  .text { font-size: .95rem; line-height: 1.5; }
+  .card dl { margin: .9rem 0; }
+  .card dl > div { padding: .5rem 0; font-size: .85rem; }
+}
+/* Phones on their side: picture and facts share one short row. */
+@media (max-height: 500px) and (min-width: 560px) {
+  .now { bottom: 1rem; max-width: 60vw; }
+  .title, .title[data-long] { font-size: 2.2rem; margin-bottom: .3rem; }
+  .hint, .ruler span { display: none; }
+  .ruler button { height: 1.35rem; }
+  .gallery { --rest: 1rem; }
+  .selector { margin-inline: auto calc(var(--edge) + 4rem); }
+  .panel { grid-template: 1fr / auto minmax(0, 1fr); align-items: center; padding-block: 0 .8rem; }
+  .slot[data-wide] { margin-top: 0; }
+  .slot { width: min(46vw, (100dvh - var(--nav-height) - 1.6rem) * var(--ratio, 1)); }
+  .card h2, .card h2[data-long] { font-size: 1.6rem; }
+  .text { font-size: .88rem; line-height: 1.4; }
+  .card dl { display: none; }
+  .actions { margin-top: .8rem; }
+}

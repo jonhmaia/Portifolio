@@ -645,12 +645,46 @@
 .detailCover {
   position: relative;
   aspect-ratio: 16/9;
-  background: #231c16;
-  box-shadow: 0 .6rem 1.8rem #170d052f;
-  outline: 1px solid var(--foil);
-  outline-offset: .4rem;
+  background: #0b0b0c;
+  outline: 1px solid var(--line);
 }
 .detailCoverImage { object-fit: contain; }
+/* A film keeps its full frame on screen, title included on short windows. */
+.film {
+  position: relative;
+  width: min(100%, calc((100svh - var(--nav-height) - 18.5rem) * 16 / 9));
+  min-width: min(100%, 34rem);
+  margin: 2.6rem auto 0;
+  aspect-ratio: 16/9;
+  background: #0b0b0c;
+  outline: 1px solid var(--line);
+}
+.film video { display: block; width: 100%; height: 100%; }
+.filmSound {
+  position: absolute;
+  top: clamp(.7rem, 1.6vw, 1.4rem);
+  right: clamp(.7rem, 1.6vw, 1.4rem);
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border-radius: .5rem;
+  color: #101012;
+  background: #f7f7f5;
+  font-size: .94rem;
+  font-weight: 600;
+  transition: background-color .2s;
+}
+.filmSound:hover { background: #dcdcd8; }
+.filmNote { margin: 1.1rem 0 0; color: var(--portfolio-paper-muted); font-size: .84rem; text-align: center; }
+.filmSound:focus-visible { outline: 3px solid #f7f7f5; outline-offset: 3px; }
+/* On a phone the button would hide a good part of the film, so it goes below. */
+@media (max-width: 700px) {
+  .filmSound { top: calc(100% + .8rem); right: 50%; translate: 50%; white-space: nowrap; background: var(--type); color: var(--page); }
+  .filmSound:hover { background: var(--subtle); }
+  .film:has(.filmSound) + .filmNote { margin-top: 4.7rem; }
+}
 .detailIntroCopy { max-width: 48rem; text-wrap: pretty; }
 .detailIntroLabel {
   display: block;
@@ -957,9 +991,9 @@
 }
 .detailProse :is(h1,h2,h3):first-child { margin-top: 0; border-top: 0; padding-top: 0; }
 .detailProse a { text-decoration: underline; text-underline-offset: .18em; }
-.detailProse a:hover { color: #2c1c13; }
+.detailProse a:hover { text-decoration-thickness: 2px; }
 .detailProse blockquote { background: transparent; color: var(--type); border-color: var(--foil); }
-.detailProse pre { background: #221b16; color: #fff2d8; --editorial-acid: #f3ca91; --editorial-secondary: #c3ddc0; }
+.detailProse pre { background: #141416; color: #f3f3f1; --editorial-acid: #f3ca91; --editorial-secondary: #c3ddc0; }
 .detailProse :not(pre) > code { color: var(--type); background: var(--line); }
 .detailProse code { font-family: var(--font-mono), monospace; }
 .detailProse :is(th,td) { border-color: var(--line); }
@@ -1471,4 +1505,5 @@
   .caseStudy .detailIntro { margin-top: 2rem; }
   .caseStudy .detailIndex { display: none; }
   .caseStudy .detailCover { margin-inline: .5rem; }
+  .caseStudy .film { margin-top: 2rem; }
 }

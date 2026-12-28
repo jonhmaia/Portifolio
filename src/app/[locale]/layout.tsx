@@ -117,7 +117,7 @@ export default async function RootLayout({
         <NextIntlClientProvider locale={resolvedLocale} messages={messages}>
           <ThemeProvider
             attribute="class"
-            defaultTheme="light"
+            defaultTheme="dark"
             storageKey="maia-gallery"
             enableSystem={false}
             disableTransitionOnChange

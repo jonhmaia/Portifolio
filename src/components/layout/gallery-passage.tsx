@@ -126,11 +126,8 @@ async function enterGallery(layer: HTMLCanvasElement, brush: HTMLImageElement, n
     return roomReady(signal)
   }
 
-  for (const name of ['parede', 'teto', 'parquet', 'moldura']) {
-    const image = new Image()
-    image.src = '/galeria/' + name + '.webp'
-    void image.decode().catch(() => {})
-  }
+  // Fetch the scene while the ink is still closing.
+  void import('@/components/portfolio/corridor/scene').catch(() => {})
   let map: Uint16Array | null
   if (document.startViewTransition) {
     // Keep the old page over the real corridor while the browser draws
