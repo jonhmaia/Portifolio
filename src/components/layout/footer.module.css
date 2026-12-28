@@ -51,6 +51,10 @@
   font-weight: 380;
   text-wrap: balance;
 }
+:global(html.light .jm-nav--lab) ~ .footer .wordmarkLogo { filter: var(--day-logo); }
+:global(html.light .jm-nav--lab) ~ .footer .column a { color: var(--ivory); }
+:global(html.light .jm-nav--lab) ~ .footer,
+:global(html.light .jm-nav--lab) ~ .footer .top { border-color: var(--border); }
 
 .columns {
   display: grid;

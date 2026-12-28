@@ -1,7 +1,7 @@
 import type { LabEntry, LabKind } from '@/lib/types/database'
 
 export type Category = LabKind | 'product' | 'model'
-export type Engraving = 'book' | 'tower' | 'gears' | 'flask' | 'network' | 'chest'
+export type Engraving = 'book' | 'tower' | 'gears' | 'flask' | 'network' | 'chest' | 'letter' | 'laptop'
 
 // Keep the public examples separate from published records and CMS drafts.
 export type LabCard = Pick<LabEntry, 'title' | 'summary' | 'tags'> &
@@ -26,7 +26,7 @@ export const labItems: CatalogItem[] = [
     result_en: 'src/cache.ts · The key omits the locale.\nTest the same path in Portuguese and English without clearing the cache.',
   },
   {
-    id: 'lume', kind: 'model', title: 'Lume 7B', sample: true,
+    id: 'lume', kind: 'model', title: 'Lume 7B', art: 'laptop', sample: true,
     tags: ['LLM', 'Português', 'Código'], tags_en: ['LLM', 'Portuguese', 'Code'],
     summary: 'Modelo de linguagem para explicar pequenos trechos de código em português.',
     summary_en: 'A language model that explains short snippets of code in Portuguese.',
@@ -51,7 +51,7 @@ export const labItems: CatalogItem[] = [
     result: 'type Item = {\n  id: number\n  tags: string[]\n}',
   },
   {
-    id: 'changelog', kind: 'skill', title: 'Changelog', sample: true,
+    id: 'changelog', kind: 'skill', title: 'Changelog', art: 'letter', sample: true,
     tags: ['Git', 'Markdown'],
     summary: 'Organiza os commits desde a última versão em notas de lançamento para os usuários.',
     summary_en: 'Turns commits since the last version into user-facing release notes.',

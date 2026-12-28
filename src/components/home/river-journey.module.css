@@ -34,11 +34,6 @@
 
 .scene[data-live] .frame { opacity: 1; }
 
-:global(html[data-gallery-passage='dive']) .scene {
-  transform-origin: 50% 0;
-  scale: calc(1 + .12 * var(--immersion));
-}
-
 .motion {
   display: grid;
   place-items: center;

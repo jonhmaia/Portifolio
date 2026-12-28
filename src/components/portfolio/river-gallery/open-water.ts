@@ -104,7 +104,7 @@ const fragment = /* glsl */ `
       rgb = mix(rgb, dawn(sky, haze, sparkle, water, printColor, ripple, wake), daylight);
     }
     rgb = mix(rgb, mix(vec3(.035), paper, daylight), veil * .94);
-    gl_FragColor = vec4(rgb, 1.);
+    gl_FragColor = vec4(crossingLight(rgb, ray, daylight, 0.), 1.);
   }
 `
 

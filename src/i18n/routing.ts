@@ -26,6 +26,7 @@ export const routing = defineRouting({
       en: '/projects/[slug]',
     },
     '/admin': '/admin',
+    '/admin/laboratorio': '/admin/laboratorio',
     '/admin/articles': '/admin/articles',
     '/admin/articles/new': '/admin/articles/new',
     '/admin/articles/[id]/edit': '/admin/articles/[id]/edit',

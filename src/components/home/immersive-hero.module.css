@@ -46,12 +46,10 @@
   flex-direction: column;
 }
 
-/* The wash at the edges stays full bleed while the lettering sinks. */
-:global(html[data-gallery-passage='dive']) .intro {
-  transform: translateY(calc(25dvh * var(--immersion))) rotate(calc(-1.8deg * var(--immersion))) scale(calc(1 - .09 * var(--immersion)));
-}
-:global(html[data-gallery-passage='dive']) .foot {
-  translate: 0 calc(15dvh * var(--immersion));
+/* Let the lettering leave with the hills as the camera looks down. */
+:global(html[data-gallery-passage='dive']) .hero {
+  opacity: calc(1 - 2.4 * var(--immersion, 0));
+  translate: 0 calc(-36dvh * var(--immersion, 0));
 }
 
 .name {

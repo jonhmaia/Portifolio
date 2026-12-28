@@ -324,9 +324,9 @@ As setas na tela e no teclado, o gesto lateral no trackpad e o arraste horizonta
 
 Selecionar um quadro leva a câmera até ele. A base da tela passa a mostrar o nome, a legenda e as ações do projeto. O quadro selecionado e “Ver projeto” abrem o estudo de caso. A galeria guarda a seleção na sessão e retoma a visita no mesmo quadro ao voltar.
 
-### Pintura da sala e vista da coleção
+### Passagem pelo rio e vista da coleção
 
-Ao seguir um link de Início para Projetos, o conteúdo afunda enquanto a água sobe e distorce as letras na superfície. O mergulho leva 670 ms. Sob a água, a luz do céu atravessa o rio e pequenas bolhas sobem enquanto a galeria se prepara. A linha d’água então desce em 800 ms e revela a vista escolhida pelo visitante, Rio ou Grade. Um clique, toque, tecla ou rolagem pula a passagem. Acesso direto e movimento reduzido dispensam o mergulho.
+Ao seguir um link de Início para Projetos, a câmera se inclina em direção ao reflexo da lua ou do sol em 580 ms. As duas cenas compartilham as ondulações e o grão do papel. Na vista Rio, a câmera volta ao horizonte em 760 ms e a proa do barco entra pela base da tela. Na vista Grade, o reflexo se dissolve em 380 ms. Um clique, toque, tecla ou rolagem pula a passagem. Acesso direto, paisagem pausada, movimento reduzido e navegadores sem WebGL abrem a galeria diretamente.
 
 Depois do último destaque, a câmera recua. A parede permanece fixa durante o recuo. A última obra mantém a posição e o tamanho na passagem para a grade enquanto os outros quadros surgem atrás das colunas. A volta refaz o movimento. Com movimento reduzido, o navegador abre a galeria diretamente e a grade segue o fluxo normal da página.
 
@@ -344,7 +344,7 @@ A capa mostra a interface inteira em uma moldura de 16 por 9. O resumo acompanha
 
 ### Navegação e iluminação
 
-Até 900 px, o menu abre em tela cheia. Na galeria e nos estudos de caso, o botão de 44 × 44 px exibe a lua para mudar para a noite e o sol para voltar ao dia. A primeira visita começa no tema claro. O navegador guarda a escolha em `maia-gallery`.
+Até 900 px, o menu abre em tela cheia. Na página inicial, na galeria, nos estudos de caso e no laboratório, o botão de 44 × 44 px exibe a lua para mudar para a noite e o sol para voltar ao dia. O tema inicial é escuro. O navegador guarda a escolha em `maia-gallery`.
 
 Na galeria, o teto e as paredes passam por trás do cabeçalho transparente até a grade final. Uma luz suave no topo acompanha o tema e mantém os links legíveis. A linha de progresso fica na borda superior da tela. O papel texturizado permanece no menu aberto, nos diálogos, nos estudos de caso e no rodapé.
 
@@ -352,9 +352,15 @@ Nas páginas em nanquim, a barra fixa se reduz a 4,2rem após 36 px de rolagem. 
 
 ### Laboratório
 
-Em `/laboratorio` e `/en/lab`, a tela começa inteiramente preta. Uma chama cai pelo centro em 1,12 s e acende a lenha na base da tela. As faíscas sobem e a luz da fogueira revela a clareira e as cartas, do centro para as laterais. Em cada carta, o reflexo oscila com o fogo e se concentra na borda mais próxima da lenha.
+Em `/laboratorio` e `/en/lab`, a tela começa com o fundo liso do tema escolhido. Uma chama cai pelo centro em 1,12 s e acende a lenha na base da tela. As faíscas sobem e a luz da fogueira revela a clareira e as cartas, do centro para as laterais. Em cada carta, o reflexo oscila com o fogo e se concentra na borda mais próxima da lenha.
 
-A skill “Code Review” aparece de frente, em destaque. As cartas laterais se inclinam e perdem tamanho e luminosidade à medida que se afastam do centro. Cada carta traz a categoria, uma gravura em cobre sobre papel escuro e o nome em marfim (`#fff1d8`). O título da página e os nomes das cartas usam Baskervville em peso 400. Os filtros em Montserrat ficam abaixo do título. O dourado (`#ffbd73`) destaca o filtro ativo, o foco do teclado e as ações da ficha.
+O céu e as serras vêm da pintura do vale da página inicial. A lua fica à esquerda, entre as nuvens. Faixas de névoa separam as encostas em sombra e as árvores aparecem como pequenas silhuetas nas cristas. O modo claro inverte os tons da paisagem sobre o papel marfim.
+
+No primeiro plano, o chão, as pedras e a lenha ficam em contorno. A luz aquece os traços próximos à fogueira. Duas linhas em laranja e âmbar acompanham o movimento das chamas.
+
+As oito cartas mantêm o papel claro de bordas irregulares e as ilustrações em tinta preta. A skill “Code Review” aparece de frente, em destaque. O sol vermelho ganha cor na carta central. As cartas laterais se inclinam e perdem tamanho e luminosidade à medida que se afastam do centro.
+
+O título em Comfortaa acompanha a abertura do portfólio. Uma pincelada na cor dos traços marca o filtro ativo e vira sublinhado no celular. Na base de cada carta, a categoria em JetBrains Mono e o nome em Montserrat seguem a tipografia dos projetos. Ao abrir a ficha, a ilustração aparece em tinta preta sobre papel claro, com as serras ao fundo. A ação de download usa a pincelada de “Ver projetos”.
 
 As setas na tela e no teclado movem o carrossel. No celular, basta deslizar o dedo para os lados. Cabem até cinco cartas, ou três em telas de até 1.140 px de largura. Até 760 px, as vizinhas ficam menores e mais escuras. Em telas com proporção de até 4:5, a clareira vertical mantém a fogueira alinhada à lenha.
 

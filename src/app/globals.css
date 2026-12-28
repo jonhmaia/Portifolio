@@ -305,6 +305,8 @@ body {
 }
 
 .jm-admin__nav {
+  overflow-y: auto;
+  min-height: 0;
   flex: 1;
   padding: 1rem;
   display: flex;

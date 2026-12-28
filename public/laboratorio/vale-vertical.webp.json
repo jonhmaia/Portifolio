@@ -1,0 +1,5 @@
+{
+  "description": "Céu e serras do laboratório em nanquim, na composição vertical.",
+  "sources": ["/nanquim/vale.webp", "/laboratorio/portrait.webp"],
+  "process": "Recomposição vertical da paisagem da página inicial. Planos de montanha sobrepostos, sombras entre os morros, nuvens e textura da clareira. Lua aplicada separadamente. Composto com Pillow, NumPy e SciPy."
+}

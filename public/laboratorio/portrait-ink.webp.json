@@ -1,0 +1,5 @@
+{
+  "description": "Contornos do primeiro plano da clareira em telas verticais.",
+  "sources": ["/laboratorio/portrait.webp"],
+  "process": "Traçado das raízes, pedras e lenha com curvas de espessura variável. A máscara ocupa os 34% inferiores da cena vertical, alinhada com a chama animada. Renderizado com Pillow e NumPy."
+}

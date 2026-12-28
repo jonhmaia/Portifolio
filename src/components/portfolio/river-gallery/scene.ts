@@ -1,6 +1,7 @@
 import {
   MathUtils, Mesh, PerspectiveCamera, PlaneGeometry, Raycaster, Scene, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget,
 } from 'three'
+import { crossing, dipCamera } from '@/components/home/river/crossing'
 import { createMedia, type Piece } from './media'
 import { painting } from './painting'
 import { createOpenWater } from './open-water'
@@ -67,6 +68,7 @@ export function createGallery(canvas: HTMLCanvasElement, pieces: Piece[], option
   let dragged = false
   let dirty = true
   let firstFrame = true
+  let dip = 0
   const gaze = new Vector2()
   const eyes = new Vector2()
   const held = new Vector2()
@@ -89,7 +91,8 @@ export function createGallery(canvas: HTMLCanvasElement, pieces: Piece[], option
   function screen() {
     frames.forEach(({ cover }, index) => {
       const near = opened < 0 ? index > station - .8 && index < station + 1.6 : index === opened
-      cover.play(near && running && !document.hidden && !options.still && !paused)
+      // Let the first still and its reflection come into view before decoding films.
+      cover.play(near && !dip && running && !document.hidden && !options.still && !paused)
     })
   }
 
@@ -111,7 +114,8 @@ export function createGallery(canvas: HTMLCanvasElement, pieces: Piece[], option
       eyes.x = approach(eyes.x, opened < 0 ? gaze.x : 0, 5)
       eyes.y = approach(eyes.y, opened < 0 ? gaze.y : 0, 5)
     }
-    const moved = dirty || station !== previous || eyes.x !== oldX || eyes.y !== oldY
+    const moved = dirty || station !== previous || eyes.x !== oldX || eyes.y !== oldY || dip !== crossing.depth
+    dip = crossing.depth
     const opening = frames.some(({ uniforms }, index) => uniforms.lift.value !== Number(index === opened))
     if (!moved && !opening && now - last < 1000 / 28 && !options.calm && !paused) {
       raf = requestAnimationFrame(animate)
@@ -144,6 +148,7 @@ export function createGallery(canvas: HTMLCanvasElement, pieces: Piece[], option
       camera.position.set(x, y, -s)
       aim.set(x + 12 * Math.sin(yaw + eyes.x), y + 12 * (pitch + eyes.y), -s - 12 * Math.cos(yaw + eyes.x))
       camera.lookAt(aim)
+      dipCamera(camera)
       camera.updateProjectionMatrix()
       camera.updateMatrixWorld()
       water.setView(camera)
@@ -152,7 +157,9 @@ export function createGallery(canvas: HTMLCanvasElement, pieces: Piece[], option
     const span = 2 * Math.tan(camera.fov * Math.PI / 360)
     const across = span * camera.aspect
     const lean = Math.sin(clock * 1.3 + s * .26)
-    bow.position.set(x, .012 * lean, -s)
+    // The prow enters from below as we lift our gaze towards the first print.
+    const offset = 2.5 * dip * mix(.67, 1, wide)
+    bow.position.set(x - offset * Math.sin(yaw), .012 * lean, -s + offset * Math.cos(yaw))
     bow.rotation.set(.006 * Math.cos(clock * 1.05), -yaw + .009 * lean, .019 * lean, 'YXZ')
     bow.scale.set(mix(.62, 1, wide), 1, mix(.67, 1, wide))
     bow.material.uniforms.daylight.value = daylight
@@ -201,6 +208,7 @@ export function createGallery(canvas: HTMLCanvasElement, pieces: Piece[], option
       focus.value = Math.max(lift.value, 1 - smooth(.08, 1.12, Math.abs(delta)))
       const distanceFade = 1 - smooth(1.08, 1.8, -delta)
       opacity.value = distanceFade * (1 - smooth(.24, .78, delta)) * mix(.88, 1, focus.value)
+        * (1 - smooth(.28, .82, dip))
       if (selected && target) {
         uniforms.target.value.set(
           ((target.left + target.width / 2) / width * 2 - 1) * across,

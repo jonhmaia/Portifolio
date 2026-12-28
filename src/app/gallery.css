@@ -141,7 +141,7 @@ html:has([data-exhibit]) .jm-nav::before {
 }
 html:has([data-exhibit]) .jm-nav::after { inset: 0 0 auto; }
 
-/* Only the strip across the surface bends the content underneath it. */
+/* Hold the last view of the river while the gallery takes over. */
 .gallery-passage { display: none; }
 html[data-gallery-passage] .gallery-passage {
   position: fixed;
@@ -156,35 +156,11 @@ html[data-gallery-passage] .gallery-passage {
   width: 100%;
   height: 100%;
 }
-.gallery-passage::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: clamp(100px, 23dvh, 260px);
-  translate: 0 calc(var(--surface, 110dvh) - 25%);
-  backdrop-filter: blur(2px);
-  backdrop-filter: url('#river-refraction') blur(.7px);
-  mask-image: linear-gradient(transparent, black 31%, #0009 63%, transparent);
-}
 html[data-gallery-passage] .ink-trail { visibility: hidden; }
 
-/* The navigation's sky gradient stays anchored to the top edge. */
-html[data-gallery-passage='dive'] .jm-nav {
-  opacity: calc(1 - 1.65 * var(--immersion));
-}
-@media (max-width: 900px) {
-  /* Finish fading before the closing menu uncovers the header. */
-  html[data-gallery-passage='dive'] .jm-nav { opacity: calc(1 - 4 * var(--immersion)); }
-}
-html[data-gallery-passage='dive'] :is(.jm-nav__inner, main > header ~ div, #top > footer) {
-  translate: 0 calc(15dvh * var(--immersion));
-}
-html[data-gallery-passage='rise'] :is(.jm-nav__inner, #galeria[data-exhibit='grid']) {
-  translate: 0 calc(8dvh * var(--immersion));
-}
-html[data-gallery-passage='rise'] [data-exhibit='river'] > canvas {
-  transform-origin: 50% 0;
-  scale: calc(1 + .17 * var(--immersion));
+html[data-gallery-passage] .jm-nav,
+html[data-gallery-passage='dive'] :is(main > header ~ div, #top > footer) {
+  opacity: calc(1 - 3 * var(--immersion, 0));
 }
 
 /* Shared gallery and case study typography and contrast. */

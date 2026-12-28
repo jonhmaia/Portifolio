@@ -18,6 +18,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The film studio has its own package and tsconfig.
+    "motion/**",
   ]),
 ]);
 

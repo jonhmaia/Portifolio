@@ -10,6 +10,7 @@ function furnace() {
   buffer.width = buffer.height = size
   const paint = buffer.getContext('2d')!
   const pixels = paint.createImageData(size, size)
+  const temperature = new Float32Array(size * size)
   const field = Float32Array.from({ length: 256 * 256 }, () => Math.random() - .5)
 
   function noise(x: number, y: number) {
@@ -25,6 +26,7 @@ function furnace() {
 
   return (time: number, falling: boolean) => {
     const drift = .15 * Math.sin(3.3 * time) + .1 * Math.sin(7.2 * time)
+    const stroke = falling ? 2.45 : 1.82
     for (let row = 0; row < size; row++) {
       const y = 1 - row / size
       const rise = y * 4.5 - time * 5.4
@@ -34,21 +36,40 @@ function furnace() {
         const curl = noise(3 * x, rise) + .35 * noise(8 * x, rise * 2.4)
         const u = x + wind + curl * (.09 + .43 * y)
         const eddy = noise(u * 5.2 + time * .4, rise * .8 + curl * .75)
-        const detail = noise(u * 13, rise * 2.2 + eddy) + .45 * noise(u * 31, rise * 5)
+        const detail = noise(u * 13, rise * 2.2 + eddy)
         const fuel = falling
           ? .92 - 1.32 * Math.abs(u) - Math.max(0, .17 - y) * 4.8
           : .85 - .95 * Math.abs(u) + .12 * Math.sin(u * 18 + time * 2.6)
-        const heat = fuel - y * 1.24 + (eddy * .8 + detail * .35) * (falling ? .62 : 1)
-        const i = (row * size + col) * 4
+        const heat = fuel - y * 1.24 + (eddy * .8 + detail * .21) * (falling ? .62 : 1)
+        const n = row * size + col
+        temperature[n] = heat
         const edge = clamp((1 - Math.abs(x)) * 8) * clamp((1 - y) * 10)
         // Break up the lower edge where the flames lick along the crossed logs.
         const base = falling ? clamp(y * 8)
           : clamp(y * 7.5 - x * .44 - x * x * .86 + curl * .95 + detail * .52) * clamp(y * 21)
-        pixels.data[i] = 255
-        pixels.data[i + 1] = 57 + heat * 325
-        pixels.data[i + 2] = (heat - .35) * 344
-        pixels.data[i + 3] = 255 * edge * base * clamp((heat + .035) * 6.8)
+        pixels.data[n * 4 + 3] = row === size - 1 || col === size - 1 ? 0 : 255 * edge * base
       }
+    }
+
+    // Trace two isotherms. The local slope keeps the strokes narrow even
+    // where the temperature changes slowly across a tongue of flame.
+    for (let n = size; n < temperature.length - size; n++) {
+      const i = n * 4
+      if (!pixels.data[i + 3]) continue
+      const heat = temperature[n]
+      const core = heat > .25
+      const distance = Math.abs(heat - (core ? .44 : .06))
+      if (distance > .18) {
+        pixels.data[i + 3] = 0
+        continue
+      }
+      const dx = temperature[n + 1] - temperature[n - 1]
+      const dy = temperature[n + size] - temperature[n - size]
+      const slope = Math.max(.016, .5 * Math.sqrt(dx * dx + dy * dy))
+      pixels.data[i] = 255
+      pixels.data[i + 1] = core ? 212 : 126
+      pixels.data[i + 2] = core ? 140 : 48
+      pixels.data[i + 3] *= clamp((core ? stroke * .8 : stroke) - distance / slope)
     }
     paint.putImageData(pixels, 0, 0)
     return buffer
@@ -96,7 +117,7 @@ export function lightFire(canvas: HTMLCanvasElement) {
       const h = w * (1.75 + p * .94)
       const x = mid + Math.sin(p * 8) * (1 - p) * w * .45
       const y = (ground + w * .45) * (p * .29 + p * p * .71) - w * .45
-      halo(x, y - w * .43, w * 2.7, .7)
+      halo(x, y - w * .43, w * 1.8, .38)
       ctx!.drawImage(flame(elapsed, true), x - w / 2, y - h, w, h)
       for (const e of embers.slice(0, 32)) {
         const age = (p * 3 * e.rate + e.seed) % 1
@@ -115,8 +136,6 @@ export function lightFire(canvas: HTMLCanvasElement) {
     // keep the tips below their titles, even on the shortest screens.
     const h = Math.min((.25 + .16 * burst) * height, Math.min(.29 * height, radius * 3.2) * power)
     scene.style.setProperty('--heat', Math.min(1, .79 + flicker * 1.6 + burst).toFixed(2))
-    halo(mid, ground - h * .22, Math.min(radius * 3.3, width / 2), .46 * power)
-    halo(mid, ground - h * .15, radius * 1.28, .72 * power)
     ctx!.drawImage(flame(elapsed, false), mid - w / 2, ground - h, w, h + height * .025)
 
     // Hot fragments thrown out by ignition follow short ballistic paths.

@@ -3,25 +3,32 @@ import {
   RepeatWrapping, Scene, ShaderMaterial, Vector3,
   type IUniform, type PerspectiveCamera, type Texture, type WebGLRenderer,
 } from 'three'
+import { crossing } from './crossing'
+
+// Keep the crests in phase when the valley hands the shot to the gallery.
+const samples = Uint8Array.from({ length: 256 * 256 }, () => Math.random() * 256)
 
 // The home valley and open water share the same ripple field and paper grain.
 export const surfaceGLSL = /* glsl */ `
   uniform sampler2D noiseMap;
   uniform vec3 eye, forward, right, up;
-  uniform float time;
+  uniform float time, immersion, crossingTime;
   varying vec2 coords;
 
   float noise(vec2 p) {
     return texture2D(noiseMap, p / 256.).r - .5;
   }
-  vec2 waves(vec2 pos, float down, out float ripple) {
+  vec2 wavesAt(vec2 pos, float down, float clock, out float ripple) {
     vec2 p = pos * vec2(1.45, 8.5);
-    p.y += time * 1.24;
-    float slow = noise(.28 * p + vec2(time * .08, 0.));
-    float fine = noise(2.5 * p + vec2(-time * .4, slow));
+    p.y += clock * 1.24;
+    float slow = noise(.28 * p + vec2(clock * .08, 0.));
+    float fine = noise(2.5 * p + vec2(-clock * .4, slow));
     ripple = slow + noise(p + slow * 1.5) + fine * .38;
     float offset = .007 + .025 * smoothstep(0., .5, down);
     return vec2(fine * .24 + slow * .15, ripple) * offset;
+  }
+  vec2 waves(vec2 pos, float down, out float ripple) {
+    return wavesAt(pos, down, time, ripple);
   }
   vec3 glints(vec3 reflected, float ripple, float down) {
     float shimmer = smoothstep(.26, .97, ripple) * (.15 + .85 * reflected.r);
@@ -34,6 +41,41 @@ export const surfaceGLSL = /* glsl */ `
     float grain = noise(paper) + .5 * noise(paper*.5) + .38 * noise(paper*.2);
     float vignette = 1. - .51 * pow(length(coords-.5)*1.42, 2.5);
     return max(vec3(.037), rgb * vignette + grain * (.024 + rgb.r * .075));
+  }
+
+  // The moon from the valley breaks into long strokes on the water. Work
+  // in the boat's bearing so turning along a bend doesn't move the reflection
+  // sideways when the gallery takes over.
+  vec3 crossingLight(vec3 rgb, vec3 ray, float day, float azimuth) {
+    if (immersion <= .28) return rgb;
+    vec2 bearing = normalize(forward.xz);
+    vec2 local = vec2(dot(ray.xz, vec2(-bearing.y, bearing.x)), dot(ray.xz, bearing));
+    float down = max(.01, -ray.y);
+    vec2 pos = local * .82 / down;
+    pos *= vec2(2.1, 3.6);
+    pos.y -= crossingTime * 2.34;
+    float ripple;
+    vec2 offset = wavesAt(pos, down, crossingTime, ripple);
+    vec2 sky = vec2(atan(local.x, local.y), asin(down));
+    float closeUp = smoothstep(.6, 1., immersion);
+    float fleck = noise(pos * vec2(9., 27.) + ripple);
+    vec2 disc = sky - vec2(azimuth, .386 + .14 * closeUp);
+    disc += offset * vec2(2., 4.) + vec2(.015, .044) * fleck;
+    float moon = 1. - smoothstep(.085, .108, length(disc));
+    float trail = exp(-abs(disc.x) * 8. - abs(disc.y) * 2.3);
+    float glow = exp(-length(disc) * 6.);
+    float haze = exp(-down * 6.);
+    vec3 ivory = vec3(1., .915, .797);
+    vec3 night = glints(vec3(.063, .056, .052) + ivory * (.64 * haze + .34 * glow), ripple, down);
+    vec3 dawn = mix(vec3(.29, .44, .51), vec3(.99, .9, .76), .21 + .72 * haze + .18 * ripple);
+    vec3 river = mix(night, dawn, day);
+    float sparkle = smoothstep(.22, .93, ripple + .36 * fleck);
+    river += ivory * (moon * (.49 - .19 * day + .16 * fleck) + trail * (.08 + 1.17 * sparkle));
+    river = mix(inkOnPaper(river), river + .052 * noise(gl_FragCoord.xy), day);
+    float wet = smoothstep(.0, .12, down + .12 * smoothstep(.72, 1., immersion));
+    // Beyond the painted sky's upper edge only the deep water is visible.
+    float near = smoothstep(.64, .77, down);
+    return mix(rgb, river, smoothstep(.28, 1. - .46 * near, immersion) * wet);
   }
 `
 
@@ -86,6 +128,10 @@ const fragmentShader = /* glsl */ `
     } else {
       gl_FragColor = vec4(inkOnPaper(rgb), 1.);
     }
+    if (immersion > .28) {
+      float azimuth = atan(43., 198.) - atan(forward.x, -forward.z);
+      gl_FragColor.rgb = crossingLight(gl_FragColor.rgb, ray, daylight ? 1. : 0., azimuth);
+    }
   }
 `
 
@@ -98,7 +144,6 @@ export function createWater(viewMap: Texture, reflection: Texture) {
 export function createWaterPass(fragmentShader: string, maps: Record<string, IUniform>) {
   const scene = new Scene()
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 2)
-  const samples = Uint8Array.from({ length: 256 * 256 }, () => Math.random() * 256)
   const noiseMap = new DataTexture(samples, 256, 256, RedFormat)
   noiseMap.wrapS = noiseMap.wrapT = RepeatWrapping
   noiseMap.minFilter = noiseMap.magFilter = LinearFilter
@@ -107,6 +152,7 @@ export function createWaterPass(fragmentShader: string, maps: Record<string, IUn
     ...maps, noiseMap: { value: noiseMap },
     eye: { value: new Vector3() }, forward: { value: new Vector3() },
     right: { value: new Vector3() }, up: { value: new Vector3() }, time: { value: 0 },
+    immersion: { value: 0 }, crossingTime: { value: 0 },
   }
   const quad = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({
     uniforms, fragmentShader, depthTest: false, depthWrite: false,
@@ -124,6 +170,8 @@ export function createWaterPass(fragmentShader: string, maps: Record<string, IUn
     },
     draw(renderer: WebGLRenderer, time: number) {
       uniforms.time.value = time
+      uniforms.immersion.value = crossing.depth
+      uniforms.crossingTime.value = crossing.time
       renderer.render(scene, camera)
     },
     dispose() {

@@ -1,0 +1,14 @@
+{
+  "description": "Oito estampas em nanquim sobre papel com um sol em vermelho de selo. Composição local de ilustrações do portfólio.",
+  "sources": [
+    "/laboratorio/engravings.webp",
+    "/nanquim/vale.webp",
+    "/nanquim/matas.webp",
+    "/nanquim/carta.webp",
+    "/nanquim/ferramentas.webp",
+    "/galeria/papel.webp"
+  ],
+  "process": "Recorte e conversão tonal das gravuras, composição das serras, árvores e névoa sobre o papel, aplicação de pigmento vermelho e bordas irregulares. Montagem em Python com Pillow, NumPy e SciPy.",
+  "layout": [["book", "tower", "gears", "flask"], ["network", "chest", "letter", "laptop"]],
+  "cellSize": [512, 692]
+}

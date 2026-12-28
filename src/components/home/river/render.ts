@@ -4,6 +4,7 @@ import {
 } from 'three'
 import { buildValley, channel, smooth } from './valley'
 import { createWater } from './water'
+import { crossing, dipCamera, type RiverShot } from './crossing'
 
 export interface RiverRenderer {
   setDaylight: (light: boolean) => void
@@ -61,11 +62,17 @@ export async function createRiver(canvas: HTMLCanvasElement): Promise<RiverRende
       - (.015 + .1 * portrait) * mooring
     camera.position.set(x, y, -s)
     camera.fov = Math.max(54, Math.min(89, 78 - camera.aspect * 14)) + (10 - 5 * portrait) * mooring
-    camera.updateProjectionMatrix()
     const forward = channel(s + 12) * (1 - portrait * .55) + x * portrait * .55
     const dock = 6.5 - portrait * .6 + (1.3 + .85 * portrait) * mooring
     target.set(forward + (dock - forward) * arrival, y + pitch * 12, -s - 12)
     camera.lookAt(target)
+    if (crossing.depth) {
+      dipCamera(camera)
+      // Turn towards the painted moon on the valley dome.
+      camera.rotation.y += (-Math.atan2(43, 198) - camera.rotation.y) * crossing.depth
+      camera.getWorldDirection(target).add(camera.position)
+    }
+    camera.updateProjectionMatrix()
     hills.position.set(x, 0, -s)
     camera.updateMatrixWorld()
     water.setView(camera)
@@ -73,13 +80,13 @@ export async function createRiver(canvas: HTMLCanvasElement): Promise<RiverRende
     // With a level roll, reflecting both eye and target across y=0 gives
     // the mirror view. Only the water shader needs to flip its vertical UV.
     surface.visible = false
-    camera.position.y = -y
+    camera.position.y *= -1
     target.y *= -1
     camera.lookAt(target)
     renderer.setRenderTarget(mirror)
     renderer.render(scene, camera)
     surface.visible = true
-    camera.position.y = y
+    camera.position.y *= -1
     target.y *= -1
     camera.lookAt(target)
     renderer.setRenderTarget(view)
@@ -92,7 +99,7 @@ export async function createRiver(canvas: HTMLCanvasElement): Promise<RiverRende
     if (!visible || document.hidden) return
     // Only recompute geometry and its reflection during travel. At rest
     // only the water and mist move, at a lower frame rate.
-    if (dirty || (!paused && now - last >= 1000 / 24)) {
+    if (!crossing.depth && (dirty || (!paused && now - last >= 1000 / 24))) {
       if (dirty) positionCamera(distance)
       dirty = false
       if (!paused && last) elapsed += Math.min(now - last, 100) * .001
@@ -110,6 +117,32 @@ export async function createRiver(canvas: HTMLCanvasElement): Promise<RiverRende
   })
   observer.observe(canvas)
   document.addEventListener('visibilitychange', wake)
+
+  let atSurface = false
+  const shot: RiverShot = {
+    canvas,
+    draw() {
+      if (!atSurface || crossing.depth < 1) positionCamera(distance + 1.8 * crossing.depth)
+      atSurface = crossing.depth === 1
+      water.draw(renderer, elapsed + crossing.time)
+      dirty = true
+    },
+  }
+  crossing.home = shot
+
+  function release() {
+    for (const map of maps) map.dispose()
+    scene.traverse(node => {
+      if (node instanceof Mesh) {
+        node.geometry.dispose()
+        node.material.dispose()
+      }
+    })
+    view.dispose()
+    mirror.dispose()
+    water.dispose()
+    renderer.dispose()
+  }
 
   return {
     setDaylight(light) {
@@ -141,20 +174,13 @@ export async function createRiver(canvas: HTMLCanvasElement): Promise<RiverRende
       wake()
     },
     dispose() {
+      if (crossing.home === shot) crossing.home = null
       observer.disconnect()
       document.removeEventListener('visibilitychange', wake)
       cancelAnimationFrame(raf)
-      for (const map of maps) map.dispose()
-      scene.traverse(node => {
-        if (node instanceof Mesh) {
-          node.geometry.dispose()
-          node.material.dispose()
-        }
-      })
-      view.dispose()
-      mirror.dispose()
-      water.dispose()
-      renderer.dispose()
+      // The old canvas can still be drawing into the layout during the route change.
+      if (shot.hold && !shot.hold.aborted) shot.hold.addEventListener('abort', release, { once: true })
+      else release()
     },
   }
 }

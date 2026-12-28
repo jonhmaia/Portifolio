@@ -482,6 +482,18 @@ export interface Database {
         Update: Partial<Omit<ResumeData, 'id'>>
         Relationships: NoRelationships
       }
+      lab_items: {
+        Row: LabItem
+        Insert: LabEntry
+        Update: Partial<LabEntry>
+        Relationships: NoRelationships
+      }
+      lab_editors: {
+        Row: { user_id: string }
+        Insert: never
+        Update: never
+        Relationships: NoRelationships
+      }
       skills: {
         Row: Skill
         Insert: Omit<Skill, 'id' | 'created_at' | 'updated_at'> & { id?: number; created_at?: string; updated_at?: string }

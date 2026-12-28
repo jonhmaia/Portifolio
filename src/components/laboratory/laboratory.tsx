@@ -66,7 +66,9 @@ export function Laboratory({ items, en }: Props) {
 
   return (
     <main className={styles.lab} data-lab-opening="">
-      <div className={styles.clearing} aria-hidden="true" />
+      <div className={styles.clearing} aria-hidden="true">
+        <div className={styles.ground} />
+      </div>
       <div className={styles.heading}>
         <div className={styles.title}>
           <h1>{en ? 'Laboratory' : 'Laboratório'}</h1>
@@ -126,10 +128,9 @@ export function Laboratory({ items, en }: Props) {
               aria-hidden={Math.abs(offset) > 2 || (count === 4 && offset === -2)}
               onClick={event => { opener.current = event.currentTarget; setSelected(item) }}>
               <span className={styles.face}>
-                <span className={styles.kind}>{kind}</span>
                 <Illustration item={item} />
+                <span className={styles.kind}>{kind}</span>
                 <span className={styles.name}>{title}</span>
-                <span className={styles.flourish} aria-hidden="true"><i /></span>
               </span>
             </button>
           )
