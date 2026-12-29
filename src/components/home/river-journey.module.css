@@ -9,6 +9,11 @@
   background: var(--ink) var(--still) 18% center / cover no-repeat;
 }
 
+/* Cover the space revealed while mobile browser controls slide away. */
+@media (hover: none) and (pointer: coarse) {
+  .scene { height: 100lvh; }
+}
+
 /* The stills also cover the first paint, before the river is ready. */
 :global(html.light) .scene {
   background-image: var(--still), linear-gradient(#769aac, #cbbca4 29%, #627c77 54%, #436372 83%);

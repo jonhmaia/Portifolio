@@ -100,6 +100,17 @@ html.light:has(.jm-nav--home) {
   --day-logo: brightness(0) invert(11%) sepia(10%) saturate(1580%) hue-rotate(151deg);
   scrollbar-color: var(--wash) var(--ink);
 }
+@media (hover: none) and (pointer: coarse) {
+  html:has(.jm-nav--home) {
+    background-color: var(--ink);
+    scrollbar-width: none;
+  }
+
+  html:has(.jm-nav--home)::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 html.light .jm-nav--home {
   background: linear-gradient(#ecf1edeb, #e9edee88 70%, transparent);
 }
