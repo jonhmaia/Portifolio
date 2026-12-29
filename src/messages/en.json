@@ -1,23 +1,9 @@
 {
   "nav": {
-    "laboratory": "Lab",
     "home": "Home",
     "projects": "Projects",
-    "blog": "Blog",
     "resume": "Resume",
     "contact": "Contact"
-  },
-  "blogArticle": {
-    "back": "Back to blog",
-    "readingPrefs": {
-      "toolbar": "Reading preferences",
-      "background": "Background",
-      "light": "Light",
-      "dark": "Dark",
-      "fontSize": "Font size",
-      "increase": "Increase font size",
-      "decrease": "Decrease font size"
-    }
   },
   "actions": {
     "toggleTheme": "Toggle theme"
@@ -35,7 +21,6 @@
     "links": {
       "home": "Home",
       "projects": "Projects",
-      "blog": "Blog",
       "resume": "Resume",
       "contact": "Contact",
       "sitemap": "Sitemap",
@@ -70,15 +55,12 @@
   },
   "admin": {
     "sidebar": {
-      "laboratory": "Lab",
       "home": "Home",
       "dashboard": "Dashboard",
       "projects": "Projects",
-      "articles": "Articles",
       "resume": "Resume",
       "technologies": "Technologies",
       "tags": "Tags",
-      "categories": "Categories",
       "controlPanel": "Control Panel",
       "backToSite": "Back to site",
       "navigationMenu": "Navigation menu"
@@ -331,27 +313,6 @@
         "invalidCredentials": "Incorrect email or password",
         "generic": "Error signing in. Please try again."
       }
-    }
-  },
-  "blog": {
-    "title": "Blog",
-    "subtitle": "Articles about web development, programming, technology and practical tips for developers.",
-    "topics": {
-      "practice": "CODE / AI SYSTEMS / CASES",
-      "life": "TIPS / LIFESTYLE",
-      "items": ["CODE", "AI SYSTEMS", "CASES", "TIPS", "LIFESTYLE"]
-    },
-    "empty": {
-      "index": "In composition / Vol. 01",
-      "indexFiltered": "No match / Cut",
-      "title": "An open notebook",
-      "titleFiltered": "Nothing in this cut",
-      "default": "The first notes — code, AI systems, cases, tips and lifestyle — are still being set. While the feed is off-press, the project archive is already live.",
-      "filtered": "No notes match the “{filter}” cut. Clear the filter to return to the full notebook, or browse the projects.",
-      "upcoming": "Upcoming subjects",
-      "projects": "View projects",
-      "contact": "Get in touch",
-      "clear": "View all notes"
     }
   },
   "validation": {

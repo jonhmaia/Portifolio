@@ -50,8 +50,8 @@ const notes: Record<string, [string, string]> = {
     'A learning platform where instructors organize courses and students watch video lessons in a members’ area.',
   ],
   viagem: [
-    'O sistema por trás deste portfólio reúne a gestão de projetos e artigos em dois idiomas com o apoio de agentes de IA.',
-    'The publishing system behind this portfolio manages projects and articles in two languages with help from AI agents.',
+    'O sistema por trás deste portfólio reúne a gestão de projetos em dois idiomas com o apoio de agentes de IA.',
+    'The publishing system behind this portfolio manages projects in two languages with help from AI agents.',
   ],
   cidade: [
     'Uma plataforma com IA para administrar vários condomínios, mantendo os dados de cada um separados.',

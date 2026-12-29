@@ -7,15 +7,6 @@ export const projectStatusClass: Record<string, string> = {
   arquivado: 'jm-admin__status jm-admin__status--muted',
 }
 
-export const articleStatusClass: Record<string, string> = {
-  draft: 'jm-admin__status jm-admin__status--muted',
-  published: 'jm-admin__status jm-admin__status--signal',
-}
-
 export function getProjectStatusClass(status: string) {
   return projectStatusClass[status] ?? 'jm-admin__status jm-admin__status--muted'
-}
-
-export function getArticleStatusClass(status: string) {
-  return articleStatusClass[status] ?? 'jm-admin__status jm-admin__status--muted'
 }

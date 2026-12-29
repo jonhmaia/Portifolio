@@ -8,7 +8,7 @@ export function isGalleryPath(path: string) {
 }
 
 export function supportsTheme(path: string) {
-  return path === '/' || path === '/laboratorio' || isGalleryPath(path)
+  return path === '/' || isGalleryPath(path)
 }
 
 export function ThemeProvider({

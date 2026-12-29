@@ -1,23 +1,9 @@
 {
   "nav": {
-    "laboratory": "Laboratório",
     "home": "Home",
     "projects": "Projetos",
-    "blog": "Blog",
     "resume": "Currículo",
     "contact": "Contato"
-  },
-  "blogArticle": {
-    "back": "Voltar ao blog",
-    "readingPrefs": {
-      "toolbar": "Preferências de leitura",
-      "background": "Fundo",
-      "light": "Claro",
-      "dark": "Escuro",
-      "fontSize": "Fonte",
-      "increase": "Aumentar fonte",
-      "decrease": "Diminuir fonte"
-    }
   },
   "actions": {
     "toggleTheme": "Alternar tema"
@@ -35,7 +21,6 @@
     "links": {
       "home": "Home",
       "projects": "Projetos",
-      "blog": "Blog",
       "resume": "Currículo",
       "contact": "Contato",
       "sitemap": "Sitemap",
@@ -70,15 +55,12 @@
   },
   "admin": {
     "sidebar": {
-      "laboratory": "Laboratório",
       "home": "Início",
       "dashboard": "Dashboard",
       "projects": "Projetos",
-      "articles": "Artigos",
       "resume": "Currículo",
       "technologies": "Tecnologias",
       "tags": "Tags",
-      "categories": "Categorias",
       "controlPanel": "Painel de Controle",
       "backToSite": "Voltar ao site",
       "navigationMenu": "Menu de navegação"
@@ -331,27 +313,6 @@
         "invalidCredentials": "Email ou senha incorretos",
         "generic": "Erro ao fazer login. Tente novamente."
       }
-    }
-  },
-  "blog": {
-    "title": "Blog",
-    "subtitle": "Artigos sobre desenvolvimento web, programação, tecnologia e dicas para quem está na área de tecnologia.",
-    "topics": {
-      "practice": "CODE / AI SYSTEMS / CASES",
-      "life": "DICAS / ESTILO DE VIDA",
-      "items": ["CODE", "AI SYSTEMS", "CASES", "DICAS", "ESTILO DE VIDA"]
-    },
-    "empty": {
-      "index": "Em composição / Vol. 01",
-      "indexFiltered": "Sem resultados / Recorte",
-      "title": "Caderno em aberto",
-      "titleFiltered": "Nada neste recorte",
-      "default": "As primeiras notas — código, sistemas de IA, cases, dicas e estilo de vida — ainda estão sendo compostas. Enquanto o feed não entra no ar, o arquivo de projetos já está publicado.",
-      "filtered": "Não há notas com o recorte “{filter}”. Limpe o filtro para voltar ao caderno completo, ou explore os projetos.",
-      "upcoming": "Próximas pautas",
-      "projects": "Ver projetos",
-      "contact": "Falar comigo",
-      "clear": "Ver todas as notas"
     }
   },
   "validation": {

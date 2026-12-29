@@ -1,5 +1,0 @@
-{
-  "description": "Céu e serras do laboratório em nanquim, na composição horizontal.",
-  "sources": ["/nanquim/vale.webp", "/laboratorio/clearing.webp"],
-  "process": "Recomposição dos planos de montanha da página inicial, com pinceladas de nuvens, sombras, névoa e textura do terreno da clareira. Lua aplicada separadamente. Composto com Pillow, NumPy e SciPy."
-}

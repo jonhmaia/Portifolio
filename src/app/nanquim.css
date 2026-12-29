@@ -43,7 +43,7 @@ body:has(.jm-menu-panel[data-state="closed"]) .jm-nav { visibility: hidden; poin
 @media (min-width: 901px) {
   .jm-nav__inner { display: grid; grid-template-columns: 1fr auto 1fr; }
   .jm-nav__actions { justify-self: end; }
-  :is(.jm-nav--home, .jm-nav--lab) .jm-nav__inner {
+  .jm-nav--home .jm-nav__inner {
     grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
     column-gap: 1.5vw;
   }
@@ -82,19 +82,12 @@ body:has(.jm-menu-panel[data-state="closed"]) .jm-nav { visibility: hidden; poin
 .jm-nav__lang-item { cursor: pointer; }
 .jm-nav__lang-item-country { opacity: .76; }
 .jm-nav__lang-item--active { background: var(--ivory); color: var(--ink); }
-html:has(.jm-nav--lab) {
-  --ring: var(--vermilion);
-  scrollbar-color: var(--wash) var(--ink);
-}
-html.light :is(.jm-nav--home, .jm-nav--lab) .jm-nav__link::after {
+html.light .jm-nav--home .jm-nav__link::after {
   background: var(--vermilion);
   mask: var(--brush) center / 100% 100% no-repeat;
 }
-@media (max-height: 690px) {
-  .jm-nav--lab { height: 4rem; }
-}
 
-html.light:has(.jm-nav--home, .jm-nav--lab) {
+html.light:has(.jm-nav--home) {
   --ink: #f6f4ed;
   --ink-raised: #fffdf6;
   --ivory: #132127;
@@ -107,31 +100,17 @@ html.light:has(.jm-nav--home, .jm-nav--lab) {
   --day-logo: brightness(0) invert(11%) sepia(10%) saturate(1580%) hue-rotate(151deg);
   scrollbar-color: var(--wash) var(--ink);
 }
-html.light:has(.jm-nav--lab) {
-  --ink: #faf2e7;
-  --ivory: #090909;
-}
 html.light .jm-nav--home {
   background: linear-gradient(#ecf1edeb, #e9edee88 70%, transparent);
 }
-html.light .jm-nav--lab {
-  background: linear-gradient(color-mix(in srgb, var(--ink) 78%, transparent), transparent);
-}
-html.light :is(.jm-nav--home, .jm-nav--lab).jm-nav--scrolled {
+html.light .jm-nav--home.jm-nav--scrolled {
   background: var(--ink);
   border-color: var(--border);
 }
-html.light:has(.jm-nav--home, .jm-nav--lab) :is(.jm-nav__mark, .jm-menu-panel__mark) { filter: var(--day-logo); }
-html.light:has(.jm-nav--home, .jm-nav--lab) .jm-menu-panel__links a { border-color: var(--border); }
-html.light :is(.jm-nav--home, .jm-nav--lab) .jm-nav__menu { filter: none; }
-html.light :is(.jm-nav--home, .jm-nav--lab) .jm-nav__menu:hover { color: var(--ink); }
-.jm-nav__search {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-}
-.jm-nav__search:hover { color: var(--wash); }
+html.light:has(.jm-nav--home) :is(.jm-nav__mark, .jm-menu-panel__mark) { filter: var(--day-logo); }
+html.light:has(.jm-nav--home) .jm-menu-panel__links a { border-color: var(--border); }
+html.light .jm-nav--home .jm-nav__menu { filter: none; }
+html.light .jm-nav--home .jm-nav__menu:hover { color: var(--ink); }
 .jm-nav__menu { display: none; }
 
 .jm-menu-panel {
@@ -178,21 +157,6 @@ html.light :is(.jm-nav--home, .jm-nav--lab) .jm-nav__menu:hover { color: var(--i
 /* Cover the first paint. The time limit also releases the page if
    hydration is interrupted before the canvas can draw the wash. */
 @media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  /* The loading boundary and the falling flame share the same backdrop.
-     Release the navigation even if hydration is interrupted. */
-  .jm-nav--lab { transition: height .35s var(--ink-ease), opacity .55s ease-out; }
-  .jm-nav--lab ~ footer { transition: opacity .55s ease-out; }
-  html:has([data-lab-opening]) { scrollbar-color: var(--ink) var(--ink); }
-  #top:has([data-lab-opening]) { background: var(--ink); }
-  #top:has([data-lab-opening]) > :is(.jm-nav--lab, footer) {
-    opacity: 0;
-    visibility: hidden;
-    transition: none;
-    animation: lab-safety 0s 4s forwards;
-  }
-  body:has([data-lab-opening]) .jm-menu-panel[data-state="closed"] { visibility: hidden; }
-  @keyframes lab-safety { to { opacity: 1; visibility: visible; } }
-
   .ink-opening {
     position: fixed;
     inset: 0;

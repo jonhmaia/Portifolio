@@ -3,7 +3,6 @@
 import { useTranslations } from 'next-intl'
 import {
   Home,
-  Flame,
   LayoutDashboard,
   FolderKanban,
   FileText,
@@ -27,12 +26,9 @@ function SidebarContent() {
     { name: t('home'), href: '/admin/home', icon: Home, index: '01' },
     { name: t('dashboard'), href: '/admin', icon: LayoutDashboard, index: '02' },
     { name: t('projects'), href: '/admin/projects', icon: FolderKanban, index: '03' },
-    { name: t('articles'), href: '/admin/articles', icon: FileText, index: '04' },
-    { name: t('resume'), href: '/admin/curriculo', icon: FileText, index: '05' },
-    { name: t('technologies'), href: '/admin/technologies', icon: Layers, index: '06' },
-    { name: t('tags'), href: '/admin/tags', icon: Tag, index: '07' },
-    { name: t('categories'), href: '/admin/categories', icon: Layers, index: '08' },
-    { name: t('laboratory'), href: '/admin/laboratorio', icon: Flame, index: '09' },
+    { name: t('resume'), href: '/admin/curriculo', icon: FileText, index: '04' },
+    { name: t('technologies'), href: '/admin/technologies', icon: Layers, index: '05' },
+    { name: t('tags'), href: '/admin/tags', icon: Tag, index: '06' },
   ]
 
   return (

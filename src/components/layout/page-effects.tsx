@@ -12,7 +12,7 @@ export function PageEffects() {
   return (
     <>
       <GalleryPassage />
-      {!gallery && pathname !== '/laboratorio' && <><InkTransition /><InkTrail /></>}
+      {!gallery && <><InkTransition /><InkTrail /></>}
     </>
   )
 }

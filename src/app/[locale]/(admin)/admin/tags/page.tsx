@@ -218,7 +218,7 @@ export default function AdminTagsPage() {
       <AdminPageHeader
         index="07 — Tags"
         title="Tags"
-        description="Gerencie as tags para projetos e artigos"
+        description="Gerencie as tags dos projetos"
         action={
           <Button onClick={openNewDialog}>
             <Plus className="mr-2 h-4 w-4" />

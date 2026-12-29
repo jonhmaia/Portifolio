@@ -61,7 +61,7 @@ export const getCachedProjects = unstable_cache(
     if (error) throw error
     return data || []
   },
-  ['projects'],
+  ['projects', 'collection-v2'],
   { revalidate: CACHE_REVALIDATE_TIME, tags: [PROJECTS_CACHE_TAG] }
 )
 
@@ -88,7 +88,7 @@ export const getCachedProjectBySlug = (slug: string) =>
       if (error) throw error
       return data
     },
-    ['project-by-slug', slug],
+    ['project-by-slug', 'collection-v2', slug],
     {
       revalidate: 3600,
       tags: [PROJECTS_CACHE_TAG, projectSlugCacheTag(slug)],
@@ -107,72 +107,8 @@ export const getCachedSitemapProjects = unstable_cache(
     if (error) throw error
     return (data as SitemapSlugRow[] | null) || []
   },
-  ['sitemap-projects'],
+  ['sitemap-projects', 'collection-v2'],
   { revalidate: CACHE_REVALIDATE_TIME, tags: [PROJECTS_CACHE_TAG] }
-)
-
-/**
- * ARTICLES / BLOG
- */
-export const getCachedArticles = unstable_cache(
-  async () => {
-    const supabase = createPublicClient()
-    const { data, error } = await supabase
-      .from('articles')
-      .select(`
-        *,
-        author:profiles(*),
-        category:categories(*, translations:category_translations(*)),
-        tags:article_tags(
-          tag:tags(*)
-        ),
-        translations:article_translations(*)
-      `)
-      .eq('status', 'published')
-      .order('published_at', { ascending: false, nullsFirst: false })
-      .order('created_at', { ascending: false })
-    if (error) throw error
-    return data || []
-  },
-  ['articles'],
-  { revalidate: CACHE_REVALIDATE_TIME, tags: ['articles'] }
-)
-
-export const getCachedArticleBySlug = async (slug: string) => {
-  const supabase = createPublicClient()
-  const { data, error } = await supabase
-    .from('articles')
-    .select(`
-      *,
-      author:profiles(*),
-      category:categories(*, translations:category_translations(*)),
-      tags:article_tags(
-        tag:tags(*)
-      ),
-      projects:article_projects(
-        project:projects(id, title, slug, cover_image_url)
-      ),
-      translations:article_translations(*)
-    `)
-    .eq('slug', slug)
-    .eq('status', 'published')
-    .single()
-  if (error) throw error
-  return data
-}
-
-export const getCachedSitemapArticles = unstable_cache(
-  async (): Promise<SitemapSlugRow[]> => {
-    const supabase = createPublicClient()
-    const { data, error } = await supabase
-      .from('articles')
-      .select('slug, updated_at')
-      .eq('status', 'published')
-    if (error) throw error
-    return (data as SitemapSlugRow[] | null) || []
-  },
-  ['sitemap-articles'],
-  { revalidate: CACHE_REVALIDATE_TIME, tags: ['articles'] }
 )
 
 /**

@@ -1,5 +1,0 @@
-{
-  "description": "Textura do disco lunar para o céu do laboratório.",
-  "sources": ["/nanquim/nascente.webp"],
-  "process": "Recorte da lua da página inicial. A textura do arco superior cobre os ramos que atravessavam a parte inferior do disco. Tratamento em Pillow e NumPy."
-}

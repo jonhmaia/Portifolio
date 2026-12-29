@@ -1,5 +1,0 @@
-{
-  "description": "Panorama em nanquim para o cabeçalho das fichas do laboratório.",
-  "sources": ["/nanquim/vale.webp", "/galeria/papel.webp"],
-  "process": "Recorte horizontal das serras da página inicial e composição sobre papel com gradação da névoa até o preto quente da ficha. Processado localmente com Pillow e NumPy."
-}
