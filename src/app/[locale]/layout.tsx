@@ -62,7 +62,12 @@ export async function generateMetadata({
   const description = isEnglish
     ? 'I lead engineering teams and build apps from scratch to production, from AI agents to financial automation across five countries.'
     : 'Lidero equipes e desenvolvo apps do zero à produção, de agentes de IA à automação da conciliação financeira em cinco países.'
-  const socialImage = new URL('/og.png', metadataBase).toString()
+  const socialImage = {
+    url: new URL('/maia-social.png', metadataBase).toString(),
+    alt: isEnglish
+      ? 'White Maia logo over a moonlit mountain landscape in ink'
+      : 'Logo branca da Maia sobre montanhas ao luar em nanquim',
+  }
 
   return {
     metadataBase,
@@ -78,7 +83,7 @@ export async function generateMetadata({
       siteName: 'João Maia',
       title,
       description,
-      images: [{ url: socialImage, width: 1734, height: 909, alt: 'Software que move negócios — João Marcos' }],
+      images: [{ ...socialImage, width: 1200, height: 630, type: 'image/png' }],
     },
     twitter: {
       card: 'summary_large_image',
